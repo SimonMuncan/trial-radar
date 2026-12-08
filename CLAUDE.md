@@ -55,6 +55,11 @@ make doctor      # end-to-end smoke test of the local stack
   and run against the local stack.
 - `.env` holds only pinned image digests and is committed.
 
+## Workflow
+
+- Never commit or push; Simon commits himself. Stop after `make check` passes.
+- Agree on the design of each new phase with Simon before writing code.
+
 ## Status
 
 - Done: local dev environment (Floci, Postgres, Ollama, OpenTofu, smoke test),
