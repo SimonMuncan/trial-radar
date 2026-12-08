@@ -30,7 +30,7 @@ os.environ.setdefault("AWS_DEFAULT_REGION", "eu-central-1")
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 OLLAMA_EMBED_MODEL = os.environ.get("OLLAMA_EMBED_MODEL", "nomic-embed-text")
-INFRA_PREFIX = os.environ.get("INFRA_PREFIX", "pyaws-local")
+INFRA_PREFIX = os.environ.get("INFRA_PREFIX", "trialradar-local")
 POSTGRES_ADDR = (
     os.environ.get("POSTGRES_HOST", "localhost"),
     int(os.environ.get("POSTGRES_PORT", "5432")),

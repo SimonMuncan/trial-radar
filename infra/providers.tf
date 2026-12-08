@@ -18,6 +18,7 @@ provider "aws" {
   dynamic "endpoints" {
     for_each = local.emulated ? [var.aws_endpoint] : []
     content {
+      cognitoidp     = endpoints.value
       iam            = endpoints.value
       s3             = endpoints.value
       secretsmanager = endpoints.value

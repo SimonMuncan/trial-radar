@@ -1,7 +1,7 @@
 # Local development stack. Use the Makefile: `make help` lists every command.
 # Image versions are pinned by digest in .env (`make pin`).
 
-name: pyaws
+name: trialradar
 
 services:
   floci:
@@ -14,12 +14,12 @@ services:
     environment:
       FLOCI_HOSTNAME: floci
       FLOCI_STORAGE_MODE: hybrid                    # default is in-memory; hybrid survives restarts
-      FLOCI_SERVICES_DOCKER_NETWORK: pyaws          # spawned containers join this network
+      FLOCI_SERVICES_DOCKER_NETWORK: trialradar     # spawned containers join this network
       FLOCI_SERVICES_BEDROCK_RUNTIME_BACKEND: ${BEDROCK_BACKEND:-stub}
       FLOCI_SERVICES_BEDROCK_RUNTIME_PROXY_URL: http://ollama:11434/v1
       FLOCI_SERVICES_BEDROCK_RUNTIME_PROXY_DEFAULT_MODEL: ${OLLAMA_MODEL:-llama3.2:3b}
     # Health is reported by the image's built-in HEALTHCHECK.
-    networks: [pyaws]
+    networks: [trialradar]
 
   postgres:
     image: ${POSTGRES_IMAGE:-postgres:17}
@@ -36,7 +36,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
-    networks: [pyaws]
+    networks: [trialradar]
 
   ollama:
     image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
@@ -45,7 +45,7 @@ services:
       - "11434:11434"                   # host access for embeddings (Bedrock InvokeModel is not proxied)
     volumes:
       - ollama-models:/root/.ollama
-    networks: [pyaws]
+    networks: [trialradar]
     # GPU (requires NVIDIA Container Toolkit in WSL); CPU is fine for 3B models.
     # deploy:
     #   resources:
@@ -62,11 +62,11 @@ services:
       TF_IN_AUTOMATION: "1"
     volumes:
       - ./infra:/workspace
-    networks: [pyaws]
+    networks: [trialradar]
 
 networks:
-  pyaws:
-    name: pyaws
+  trialradar:
+    name: trialradar
 
 volumes:
   floci-data:

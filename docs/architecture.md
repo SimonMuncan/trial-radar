@@ -133,12 +133,56 @@ FastAPI, so it can move to an asynchronous worker without a rewrite.
   whole flow is testable from the API docs UI. A future frontend would talk to
   Cognito directly; the backend would not change.
 - FastAPI validates every access token itself: signature via the pool's JWKS
-  (keys cached), `iss`, `exp`, `token_use == "access"` and `client_id`. Cognito
-  access tokens carry no `aud` claim.
+  (keys cached), `iss`, `exp` (30 s leeway for clock skew),
+  `token_use == "access"` and `client_id`. Cognito access tokens carry no `aud`
+  claim.
+- The JWKS URL defaults to `{issuer}/.well-known/jwks.json` and can be set
+  separately (`TRIALRADAR_COGNITO_JWKS_URL`). Locally this is required: Floci
+  issues tokens with `iss = http://floci:4566/{poolId}`, and the host `floci`
+  only resolves inside the Docker network, so `make dev` fetches the keys through
+  `localhost:4566`. `make infra` writes these settings to `.env.local`.
 - A user row keyed by `cognito_sub` is created just in time on the first
-  authenticated request.
+  authenticated request. The email is not stored: Cognito owns it, and access
+  tokens do not carry it.
 - Members of the Cognito group `admin` (claim `cognito:groups`) may run
   privileged operations such as triggering ingestion manually.
+- Locally, `TRIALRADAR_COGNITO_AUTO_CONFIRM=true` makes sign-up confirm the user
+  with `AdminConfirmSignUp`, since no email is sent. `/auth/confirm` always
+  requires a code; there is no code-less confirmation path. On AWS the flag is
+  off, and the API Lambda's IAM role is **not** granted
+  `cognito-idp:AdminConfirmSignUp`, so a misconfigured flag fails closed
+  (sign-up errors) instead of skipping email verification.
+- Usernames (emails) are case-insensitive: the pool sets
+  `username_configuration.case_sensitive = false`, which cannot be changed after
+  the pool is created. Floci ignores this setting (it does not store it and
+  treats usernames as case-sensitive), so behavior differs locally.
+- `POST /auth/signup` returns 409 for an existing email, which reveals whether
+  an account exists. Accepted for this project; login errors stay generic
+  (`prevent_user_existence_errors` on the app client).
+- `auth/` holds framework-free token validation only. The `/auth/*` routes live
+  in `api/routers/auth.py` and the FastAPI dependencies (`current_user`,
+  `require_admin`) in `api/deps.py`.
+
+#### Gateway authorizer (planned for the API Gateway phase)
+
+Token checks run in two layers:
+
+- An API Gateway HTTP API **JWT authorizer** (issuer = Cognito issuer,
+  audience = app client ID; for access tokens HTTP API checks `client_id`)
+  rejects missing or invalid tokens before the Lambda runs.
+- FastAPI still validates every token itself, so local development, tests and
+  any invocation that bypasses the gateway behave the same. FastAPI also owns
+  authorization (the `admin` group, user rows). The application never trusts
+  `requestContext` claims alone.
+
+Routes: explicit public routes without the authorizer for `POST /auth/signup`,
+`/auth/confirm`, `/auth/login`, `/auth/refresh` and `GET /health`, `/docs`,
+`/openapi.json`. Everything else goes through `$default` with the JWT
+authorizer.
+
+Local caveat, to verify when `apigw.tf` is built: Floci blocks JWT issuers on
+private addresses unless `FLOCI_SECURITY_ALLOW_PRIVATE_JWT_TARGETS=true`, and
+an HTTP issuer with a hostname may also need Floci TLS.
 
 ## Data Flows
 
@@ -200,7 +244,7 @@ sequenceDiagram
 
 PostgreSQL is the source of truth; vectors are derived and can be rebuilt.
 
-- `users`: `id`, `cognito_sub` (unique), `email`, `created_at`
+- `users`: `id`, `cognito_sub` (unique), `created_at` (no email; Cognito owns it)
 - `trials`: `nct_id` (PK), `current_version`, `first_seen_at`
 - `trial_versions`: `nct_id`, `version`, `content_hash`, `data` (normalized
   JSON), `fetched_at`, `sync_run_id`
@@ -217,8 +261,8 @@ S3 Vectors index: key `{nct_id}#v{version}`; filterable metadata `phase`,
 src/trialradar/
 ├── config.py        settings from environment (pydantic-settings)
 ├── handlers/        Lambda entry points: api, ingest, summary
-├── api/             FastAPI app and routers
-├── auth/            token validation, dependencies, /auth routes
+├── api/             FastAPI app, routers (incl. /auth) and dependencies
+├── auth/            access token validation (framework-free)
 ├── ingest/          ingestion service
 ├── summary/         summary service
 ├── agent/           agent loop and tools
@@ -236,7 +280,8 @@ Layer rules, enforced by import-linter in CI:
 - `ingest` and `summary` must not import each other; they meet only through
   the queue message and the database.
 - `domain` imports nothing from the rest of the package.
-- Only `handlers` and `api` may import FastAPI or Lambda-specific code.
+- Only `handlers` and `api` may import FastAPI or Lambda-specific code;
+  `auth` stays framework-free.
 
 ## Local Development vs AWS
 
@@ -250,8 +295,9 @@ Application code is identical in both; only configuration differs.
 | Database | PostgreSQL in Docker Compose | RDS for PostgreSQL (with RDS Proxy) |
 | LLM | Ollama behind Floci's Bedrock Converse proxy | Bedrock Converse |
 | Embeddings | Ollama `nomic-embed-text` (768 dims), called directly | Bedrock Titan Text Embeddings v2 (1024 dims) |
-| Cognito issuer | `http://floci:4566/{poolId}` (confirm from discovery doc) | `https://cognito-idp.{region}.amazonaws.com/{poolId}` |
-| Email confirmation | `AdminConfirmSignUp` | Cognito email code |
+| Cognito issuer | `http://floci:4566/{poolId}` (confirmed) | `https://cognito-idp.{region}.amazonaws.com/{poolId}` |
+| JWKS URL | `http://localhost:4566/{poolId}/.well-known/jwks.json` (`.env.local`) | derived from the issuer |
+| Email confirmation | auto-confirm at sign-up (`AdminConfirmSignUp`) | Cognito email code |
 | Infrastructure | OpenTofu with `envs/local.tfvars` | Same configuration, real endpoints |
 
 ## Key Decisions
@@ -273,7 +319,8 @@ Application code is identical in both; only configuration differs.
 7. **Reconciliation instead of a transactional outbox.** Simpler, and lost
    messages recover on the next run.
 8. **Cognito with token validation in FastAPI.** Validation does not depend on
-   the gateway, so local runs and tests behave like production.
+   the gateway, so local runs and tests behave like production. A gateway JWT
+   authorizer is added as an outer layer in the API Gateway phase.
 9. **Agent with a time and tool budget.** Keeps requests under the gateway
    timeout; an asynchronous job endpoint is the fallback.
 10. **OpenTofu and Floci.** Infrastructure as code that targets both the local

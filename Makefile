@@ -52,14 +52,16 @@ down: ## Stop containers, keep state
 
 nuke: ## Stop containers and delete all local state (Floci, Postgres, Ollama models, tofu state)
 	$(COMPOSE) --profile llm --profile tools down -v
-	rm -rf infra/.terraform infra/terraform.tfstate infra/terraform.tfstate.backup
+	rm -rf infra/.terraform infra/terraform.tfstate infra/terraform.tfstate.backup .env.local
 
 logs: ## Tail Floci logs
 	$(COMPOSE) logs -f --tail 100 floci
 
-infra: wait ## Provision AWS resources in Floci with OpenTofu
+infra: wait ## Provision AWS resources in Floci with OpenTofu, write .env.local
 	$(TOFU) init -input=false
 	$(TOFU) apply -input=false -auto-approve $(TOFU_VARS)
+	@$(TOFU) output -raw env_local > .env.local
+	@echo "Wrote .env.local (Cognito settings for make dev)"
 
 infra-plan: wait ## Show what `make infra` would change
 	$(TOFU) init -input=false

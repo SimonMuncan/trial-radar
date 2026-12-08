@@ -1,7 +1,7 @@
 variable "project" {
   description = "Short project prefix used in resource names."
   type        = string
-  default     = "pyaws"
+  default     = "trialradar"
 }
 
 variable "environment" {
@@ -17,6 +17,12 @@ variable "region" {
 
 variable "aws_endpoint" {
   description = "Custom AWS endpoint (e.g. Floci). Leave null to target real AWS."
+  type        = string
+  default     = null
+}
+
+variable "host_aws_endpoint" {
+  description = "Emulator endpoint as seen from the host (e.g. http://localhost:4566). Used only to write .env.local for the API run with `make dev`."
   type        = string
   default     = null
 }

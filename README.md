@@ -25,7 +25,7 @@ make check         # lint, type checks, architecture contracts, unit tests
 make dev           # API on http://localhost:8000/docs with reload
 
 make up            # Floci + Postgres (Bedrock returns stub responses)
-make infra         # provision S3 bucket, SQS queue + DLQ, S3 -> SQS notification
+make infra         # provision Cognito, S3, SQS in Floci; writes .env.local for make dev
 make doctor        # end-to-end smoke test of the whole stack
 ```
 

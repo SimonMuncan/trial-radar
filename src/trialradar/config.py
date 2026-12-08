@@ -1,5 +1,8 @@
 """Application settings, read from environment variables prefixed with TRIALRADAR_.
 
+Locally, `make infra` writes the Cognito settings to .env.local, which is read as a
+fallback; real environment variables take precedence. On Lambda the file is absent.
+
 AWS endpoints and credentials are not configured here: boto3 reads AWS_ENDPOINT_URL,
 AWS_DEFAULT_REGION and the credential chain itself, so the same code runs locally
 against Floci and on AWS.
@@ -12,7 +15,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="TRIALRADAR_", extra="ignore")
+    model_config = SettingsConfigDict(
+        env_prefix="TRIALRADAR_", env_file=".env.local", extra="ignore"
+    )
 
     environment: Literal["local", "dev", "prod"] = "local"
 
@@ -22,7 +27,13 @@ class Settings(BaseSettings):
     # Cognito
     cognito_user_pool_id: str = ""
     cognito_client_id: str = ""
-    cognito_issuer: str = ""  # JWKS URL is derived as f"{issuer}/.well-known/jwks.json"
+    cognito_issuer: str = ""
+    # Defaults to f"{issuer}/.well-known/jwks.json". Set locally because the Floci
+    # issuer host (floci) does not resolve outside the Docker network.
+    cognito_jwks_url: str = ""
+    # Confirm users at sign-up without an emailed code. Local only: on AWS the API
+    # role has no cognito-idp:AdminConfirmSignUp, so a wrong value fails closed.
+    cognito_auto_confirm: bool = False
     admin_group: str = "admin"
 
     # Messaging and storage
@@ -39,6 +50,10 @@ class Settings(BaseSettings):
     # Agent budget (keeps API requests under the 30 s HTTP API limit)
     agent_time_budget_seconds: float = 25.0
     agent_max_tool_calls: int = 4
+
+    @property
+    def jwks_url(self) -> str:
+        return self.cognito_jwks_url or f"{self.cognito_issuer}/.well-known/jwks.json"
 
 
 @lru_cache
