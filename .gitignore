@@ -5,6 +5,14 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
+.import_linter_cache/
+*.egg-info/
+build/
+dist/
+.coverage
+.coverage.*
+htmlcov/
+.import_linter_cache/
 
 # OpenTofu / Terraform
 infra/.terraform/
@@ -16,6 +24,7 @@ infra/.terraform.tfstate.lock.info
 # Local overrides and secrets (.env holds only image pins and is committed)
 .env.local
 *.local.env
+.claude/settings.local.json
 
 # Editors / OS
 .idea/

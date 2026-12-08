@@ -1,15 +1,18 @@
-# python-aws-app
+# TrialRadar
 
-Local development environment for a Python service built on AWS (S3, SQS, SES,
-Secrets Manager, S3 Vectors, Bedrock). AWS is emulated locally with
-[Floci](https://github.com/floci-io/floci), so no AWS account is needed for
+Versioned clinical trial data from ClinicalTrials.gov with AI summaries and an
+authenticated query API, built on Python and AWS Lambda. AWS is emulated locally
+with [Floci](https://github.com/floci-io/floci), so no AWS account is needed for
 day-to-day development.
+
+- [Task description](docs/task.md)
+- [Architecture](docs/architecture.md)
 
 ## Prerequisites
 
 - WSL2 (Ubuntu) with Docker (Docker Desktop with WSL integration, or Docker Engine in WSL)
 - `make` (`sudo apt install -y make`)
-- Python 3.12 with `python3.12-venv`, or [uv](https://docs.astral.sh/uv/)
+- [uv](https://docs.astral.sh/uv/) (`curl -LsSf https://astral.sh/uv/install.sh | sh`)
 
 Clone the repo **inside the WSL filesystem** (e.g. `~/code/python-aws-app`), not under
 `/mnt/c`. Bind mounts and file watching are slow and unreliable across the Windows disk.
@@ -17,6 +20,10 @@ Clone the repo **inside the WSL filesystem** (e.g. `~/code/python-aws-app`), not
 ## Quick start
 
 ```bash
+make install       # Python dependencies (uv sync)
+make check         # lint, type checks, architecture contracts, unit tests
+make dev           # API on http://localhost:8000/docs with reload
+
 make up            # Floci + Postgres (Bedrock returns stub responses)
 make infra         # provision S3 bucket, SQS queue + DLQ, S3 -> SQS notification
 make doctor        # end-to-end smoke test of the whole stack
@@ -65,8 +72,9 @@ OpenTofu runs in a container (`make infra`), so it does not need to be installed
 Floci emulates AWS APIs and their behavior (objects are stored, events are delivered,
 SQL runs), but it is not AWS. Things it will not catch:
 
-- **IAM is not enforced.** Policies are accepted but never evaluated, so
-  `AccessDenied` errors only appear on a real AWS deployment.
+- **IAM is permissive by default.** Policies are accepted but not evaluated unless
+  `FLOCI_SERVICES_IAM_ENFORCEMENT_ENABLED=true` is set; enable it when writing
+  IAM policies so `AccessDenied` errors show up locally.
 - **No limits, throttling, or VPC networking.** Load and network behavior must be
   validated in a real AWS environment.
 - **Bedrock `InvokeModel` is always a stub**, even with the Ollama proxy enabled. Only

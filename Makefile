@@ -5,8 +5,7 @@ SHELL := /bin/bash
 -include .env
 
 COMPOSE            := docker compose
-VENV               := .venv
-PY                 := $(VENV)/bin/python
+UV                 := uv run --frozen
 FLOCI_URL          ?= http://localhost:4566
 OLLAMA_MODEL       ?= llama3.2:3b
 OLLAMA_EMBED_MODEL ?= nomic-embed-text
@@ -17,10 +16,27 @@ HOST_UID := $(shell id -u)
 HOST_GID := $(shell id -g)
 export FLOCI_IMAGE OLLAMA_IMAGE POSTGRES_IMAGE TOFU_IMAGE OLLAMA_MODEL OLLAMA_EMBED_MODEL HOST_UID HOST_GID
 
-.PHONY: help up up-llm down nuke logs infra infra-plan infra-destroy doctor pin wait
+.PHONY: help install dev test lint check up up-llm down nuke logs infra infra-plan infra-destroy doctor pin wait uv-check
 
 help: ## List available commands
 	@grep -hE '^[a-z-]+:.*## ' $(firstword $(MAKEFILE_LIST)) | awk -F':.*## ' '{printf "  make %-14s %s\n", $$1, $$2}'
+
+install: uv-check ## Install Python dependencies (uv sync)
+	uv sync --frozen
+
+dev: uv-check ## Run the API locally with reload on http://localhost:8000/docs
+	$(UV) uvicorn trialradar.api.app:create_app --factory --reload --port 8000
+
+test: uv-check ## Run unit tests
+	$(UV) pytest
+
+lint: uv-check ## Ruff, formatting, mypy and architecture contracts
+	$(UV) ruff check .
+	$(UV) ruff format --check .
+	$(UV) mypy
+	$(UV) lint-imports
+
+check: lint test ## Everything CI runs
 
 up: ## Start Floci + Postgres (Bedrock returns stub responses)
 	$(COMPOSE) up -d --wait floci postgres
@@ -52,10 +68,10 @@ infra-plan: wait ## Show what `make infra` would change
 infra-destroy: wait ## Remove provisioned resources from Floci
 	$(TOFU) destroy -input=false -auto-approve $(TOFU_VARS)
 
-doctor: $(VENV)/.installed ## Verify the whole local stack end to end
+doctor: uv-check ## Verify the whole local stack end to end
 	@docker info >/dev/null 2>&1 || { echo "FAIL  Docker daemon not reachable (is Docker running in WSL?)"; exit 1; }
 	@$(MAKE) --no-print-directory wait
-	@$(PY) scripts/smoke_test.py
+	@$(UV) python scripts/smoke_test.py
 
 pin: ## Lock currently pulled images by digest into .env
 	@digest() { d=$$(docker image inspect --format '{{index .RepoDigests 0}}' "$$1" 2>/dev/null); echo "$${d:-$$1}"; }; \
@@ -77,11 +93,5 @@ wait:
 	  echo -n "."; sleep 1; \
 	done; echo " timeout (run 'make up' first)"; exit 1
 
-$(VENV)/.installed: scripts/requirements.txt
-	@if command -v uv >/dev/null; then \
-	  uv venv --allow-existing -q $(VENV) && uv pip install -q -p $(PY) -r scripts/requirements.txt; \
-	else \
-	  python3 -m venv $(VENV) 2>/dev/null || { rm -rf $(VENV); echo "FAIL  python3-venv missing: sudo apt install -y python3.12-venv (or install uv)"; exit 1; }; \
-	  $(PY) -m pip install -q -r scripts/requirements.txt; \
-	fi
-	@touch $@
+uv-check:
+	@command -v uv >/dev/null || { echo "FAIL  uv missing: curl -LsSf https://astral.sh/uv/install.sh | sh"; exit 1; }

@@ -31,7 +31,10 @@ os.environ.setdefault("AWS_DEFAULT_REGION", "eu-central-1")
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 OLLAMA_EMBED_MODEL = os.environ.get("OLLAMA_EMBED_MODEL", "nomic-embed-text")
 INFRA_PREFIX = os.environ.get("INFRA_PREFIX", "pyaws-local")
-POSTGRES_ADDR = (os.environ.get("POSTGRES_HOST", "localhost"), int(os.environ.get("POSTGRES_PORT", "5432")))
+POSTGRES_ADDR = (
+    os.environ.get("POSTGRES_HOST", "localhost"),
+    int(os.environ.get("POSTGRES_PORT", "5432")),
+)
 
 RUN = uuid.uuid4().hex[:8]
 
@@ -115,7 +118,10 @@ def ses() -> str:
     client.send_email(
         Source=sender,
         Destination={"ToAddresses": ["user@example.local"]},
-        Message={"Subject": {"Data": "Verify your account"}, "Body": {"Text": {"Data": "token=abc"}}},
+        Message={
+            "Subject": {"Data": "Verify your account"},
+            "Body": {"Text": {"Data": "token=abc"}},
+        },
     )
     resp = requests.get(f"{ENDPOINT}/_aws/ses", params={"email": sender}, timeout=5)
     resp.raise_for_status()
@@ -137,7 +143,11 @@ def s3_vectors() -> str:
     bucket, index = f"smoke-vectors-{RUN}", "embeddings"
     sv.create_vector_bucket(vectorBucketName=bucket)
     sv.create_index(
-        vectorBucketName=bucket, indexName=index, dataType="float32", dimension=3, distanceMetric="cosine"
+        vectorBucketName=bucket,
+        indexName=index,
+        dataType="float32",
+        dimension=3,
+        distanceMetric="cosine",
     )
     sv.put_vectors(
         vectorBucketName=bucket,
@@ -167,7 +177,9 @@ def ollama_embeddings() -> str:
     except requests.RequestException as exc:
         raise Skip("Ollama not running (make up-llm)") from exc
     resp = requests.post(
-        f"{OLLAMA_URL}/api/embed", json={"model": OLLAMA_EMBED_MODEL, "input": ["hello"]}, timeout=120
+        f"{OLLAMA_URL}/api/embed",
+        json={"model": OLLAMA_EMBED_MODEL, "input": ["hello"]},
+        timeout=120,
     )
     resp.raise_for_status()
     return f"{OLLAMA_EMBED_MODEL}: {len(resp.json()['embeddings'][0])} dims"
@@ -201,7 +213,7 @@ def main() -> int:
             status, detail = "PASS", fn()
         except Skip as exc:
             status, detail = "SKIP", str(exc)
-        except Exception as exc:  # noqa: BLE001 - report every failure, keep going
+        except Exception as exc:
             status, detail, failed = "FAIL", f"{type(exc).__name__}: {exc}", True
         print(f"{status}  {name.ljust(width)}  {detail}")
     return 1 if failed else 0

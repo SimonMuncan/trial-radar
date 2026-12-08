@@ -1,0 +1,65 @@
+# TrialRadar
+
+Python mentorship project (3 weeks): versioned clinical trial data from
+ClinicalTrials.gov, AI summaries, and an authenticated query API on AWS Lambda.
+Simon is the mentee; decisions are agreed with him before a new phase starts.
+
+Read first:
+- `docs/task.md`: what the system must do (requirements only)
+- `docs/architecture.md`: how it is built, all agreed decisions, open questions
+
+## Environment
+
+- Runs in WSL2 (Ubuntu); the repo lives in the WSL filesystem, not under `/mnt/c`.
+- Python via uv. Never use pip or a hand-made venv.
+- AWS is emulated by Floci (`http://localhost:4566`). boto3 picks it up from
+  `AWS_ENDPOINT_URL`; application code never branches on environment.
+- Postgres 17 and optional Ollama run in Docker Compose.
+
+## Commands
+
+```bash
+make install     # uv sync
+make check       # ruff, format, mypy --strict, import-linter, pytest (run before every commit)
+make dev         # API on http://localhost:8000/docs with reload
+make up          # Floci + Postgres      | make up-llm: + Ollama with models
+make infra       # OpenTofu apply against Floci (runs in a container)
+make doctor      # end-to-end smoke test of the local stack
+```
+
+## Architecture rules
+
+- Event-driven serverless: three Lambdas from one image (`handlers/api.py`,
+  `handlers/ingest.py`, `handlers/summary.py`), API Gateway HTTP API, SQS,
+  EventBridge Scheduler, Cognito, S3 Vectors, Bedrock, PostgreSQL.
+- Hexagonal inside `src/trialradar/`:
+  - `domain/` is pure logic, no I/O
+  - services (`ingest/`, `summary/`, `agent/`) depend only on ports in `clients/ports.py`
+  - adapters in `clients/` and `db/`; entry points in `api/` and `handlers/`
+- Handlers are thin: parse the event, call a service, nothing else.
+- `ingest` and `summary` never import each other; they communicate only via the
+  SQS message `{nct_id, version}` and the database. import-linter enforces this.
+- Async everywhere (SQLAlchemy + asyncpg). Wrap boto3 calls in `asyncio.to_thread`.
+  Lambda handlers call `asyncio.run`; the engine uses NullPool on Lambda.
+- API requests must finish under 30 s (HTTP API limit). The agent has a 25 s
+  budget and at most 4 tool calls.
+- Auth: Cognito. FastAPI validates access tokens itself via JWKS
+  (`token_use == "access"`, `client_id`; access tokens have no `aud`).
+
+## Conventions
+
+- Code, comments, docs and commit messages in English.
+- Conventional commits: `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`.
+- Type hints everywhere; `make check` must pass.
+- New behavior comes with unit tests; integration tests are marked `integration`
+  and run against the local stack.
+- `.env` holds only pinned image digests and is committed.
+
+## Status
+
+- Done: local dev environment (Floci, Postgres, Ollama, OpenTofu, smoke test),
+  project skeleton with ports and stubs, architecture doc.
+- Next: Cognito (user pool and app client in OpenTofu, `/auth/*` endpoints,
+  JWKS token validation, just-in-time user rows, `admin` group).
+- `infra/main.tf` still holds the first-draft S3 → SQS baseline; it will be
+  replaced as real resources are added.
