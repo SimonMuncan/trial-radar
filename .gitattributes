@@ -1,0 +1,7 @@
+# Normalize to LF everywhere. Required: the repo lives on a Windows disk but
+# runs in WSL, and CRLF breaks Makefile recipes, shell scripts and compose files.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.pdf binary

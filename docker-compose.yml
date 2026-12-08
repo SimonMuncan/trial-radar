@@ -1,0 +1,74 @@
+# Local development stack. Use the Makefile: `make help` lists every command.
+# Image versions are pinned by digest in .env (`make pin`).
+
+name: pyaws
+
+services:
+  floci:
+    image: ${FLOCI_IMAGE:-floci/floci:latest}
+    ports:
+      - "4566:4566"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock   # Lambda, Athena (DuckDB sidecar), Glue runners
+      - floci-data:/app/data
+    environment:
+      FLOCI_HOSTNAME: floci
+      FLOCI_STORAGE_MODE: hybrid                    # default is in-memory; hybrid survives restarts
+      FLOCI_SERVICES_DOCKER_NETWORK: pyaws          # spawned containers join this network
+      FLOCI_SERVICES_BEDROCK_RUNTIME_BACKEND: ${BEDROCK_BACKEND:-stub}
+      FLOCI_SERVICES_BEDROCK_RUNTIME_PROXY_URL: http://ollama:11434/v1
+      FLOCI_SERVICES_BEDROCK_RUNTIME_PROXY_DEFAULT_MODEL: ${OLLAMA_MODEL:-llama3.2:3b}
+    # Health is reported by the image's built-in HEALTHCHECK.
+    networks: [pyaws]
+
+  postgres:
+    image: ${POSTGRES_IMAGE:-postgres:17}
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app            # local development only
+      POSTGRES_DB: app
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [pyaws]
+
+  ollama:
+    image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
+    profiles: [llm]
+    ports:
+      - "11434:11434"                   # host access for embeddings (Bedrock InvokeModel is not proxied)
+    volumes:
+      - ollama-models:/root/.ollama
+    networks: [pyaws]
+    # GPU (requires NVIDIA Container Toolkit in WSL); CPU is fine for 3B models.
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices: [{ driver: nvidia, count: all, capabilities: [gpu] }]
+
+  tofu:
+    image: ${TOFU_IMAGE:-ghcr.io/opentofu/opentofu:1.8}   # same version Floci's compat suite tests
+    profiles: [tools]
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"           # keep generated files owned by you
+    working_dir: /workspace
+    environment:
+      HOME: /tmp
+      TF_IN_AUTOMATION: "1"
+    volumes:
+      - ./infra:/workspace
+    networks: [pyaws]
+
+networks:
+  pyaws:
+    name: pyaws
+
+volumes:
+  floci-data:
+  postgres-data:
+  ollama-models:

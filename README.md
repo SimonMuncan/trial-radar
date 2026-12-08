@@ -1,0 +1,100 @@
+# python-aws-app
+
+Local development environment for a Python service built on AWS (S3, SQS, SES,
+Secrets Manager, S3 Vectors, Bedrock). AWS is emulated locally with
+[Floci](https://github.com/floci-io/floci), so no AWS account is needed for
+day-to-day development.
+
+## Prerequisites
+
+- WSL2 (Ubuntu) with Docker (Docker Desktop with WSL integration, or Docker Engine in WSL)
+- `make` (`sudo apt install -y make`)
+- Python 3.12 with `python3.12-venv`, or [uv](https://docs.astral.sh/uv/)
+
+Clone the repo **inside the WSL filesystem** (e.g. `~/code/python-aws-app`), not under
+`/mnt/c`. Bind mounts and file watching are slow and unreliable across the Windows disk.
+
+## Quick start
+
+```bash
+make up            # Floci + Postgres (Bedrock returns stub responses)
+make infra         # provision S3 bucket, SQS queue + DLQ, S3 -> SQS notification
+make doctor        # end-to-end smoke test of the whole stack
+```
+
+With a real local LLM behind the Bedrock API:
+
+```bash
+make up-llm        # also starts Ollama and pulls the chat + embedding models
+make doctor
+```
+
+`make help` lists every command.
+
+## Services
+
+| Service  | Address                  | Purpose                                         |
+|----------|--------------------------|-------------------------------------------------|
+| Floci    | `http://localhost:4566`  | AWS API emulator (all AWS SDK calls go here)    |
+| Postgres | `localhost:5432`         | Application database (`app` / `app` / `app`)    |
+| Ollama   | `http://localhost:11434` | LLM backend for Bedrock Converse, embeddings    |
+
+Floci UI: `http://localhost:4566/_floci/ui` · Sent emails: `http://localhost:4566/_aws/ses`
+
+## How the AWS switch works
+
+Application code is identical locally and in AWS. The only difference is the endpoint:
+
+```bash
+# local (inside compose, use http://floci:4566)
+AWS_ENDPOINT_URL=http://localhost:4566
+AWS_ACCESS_KEY_ID=test
+AWS_SECRET_ACCESS_KEY=test
+AWS_DEFAULT_REGION=eu-central-1
+```
+
+boto3 reads `AWS_ENDPOINT_URL` natively. In real AWS it is simply unset and credentials
+come from the IAM role. Never branch on environment in application code.
+
+Infrastructure follows the same rule: `infra/` is a single OpenTofu configuration.
+`envs/local.tfvars` sets `aws_endpoint` to Floci; a real environment leaves it unset.
+OpenTofu runs in a container (`make infra`), so it does not need to be installed.
+
+## Known differences from real AWS
+
+Floci emulates AWS APIs and their behavior (objects are stored, events are delivered,
+SQL runs), but it is not AWS. Things it will not catch:
+
+- **IAM is not enforced.** Policies are accepted but never evaluated, so
+  `AccessDenied` errors only appear on a real AWS deployment.
+- **No limits, throttling, or VPC networking.** Load and network behavior must be
+  validated in a real AWS environment.
+- **Bedrock `InvokeModel` is always a stub**, even with the Ollama proxy enabled. Only
+  `Converse` / `ConverseStream` reach the LLM. Embeddings (Titan via `InvokeModel`)
+  must go through an `Embedder` abstraction: Bedrock in AWS, Ollama locally.
+  Embedding dimensions differ between models, so vector index dimensions are configuration.
+- **Presigned URLs embed the endpoint host.** A URL signed inside compose points to
+  `floci:4566`, which a browser cannot resolve. Sign browser-facing URLs with a client
+  configured for the public endpoint (`http://localhost:4566` locally, unset in AWS).
+
+Before production, deploy at least once to a real (sandbox) AWS account.
+
+## Version pinning
+
+`.env` pins every image by digest so everyone runs identical binaries. It contains no
+secrets and is committed. To upgrade:
+
+```bash
+rm .env && docker compose --profile llm --profile tools pull
+make up-llm && make infra && make doctor   # verify
+make pin                                   # lock the new versions
+```
+
+## Why Floci
+
+LocalStack archived its open-source Community edition on 23 March 2026; the current
+image requires an account and auth token, and the free Hobby plan is restricted to
+non-commercial use. Floci is MIT-licensed, needs no account, and covers the services
+this project needs, including S3 Vectors and a Bedrock proxy to local LLMs. Moto
+remains a good fit for fast in-process unit tests, but it does not deliver
+cross-service events (e.g. S3 -> SQS), so it is not used for integration testing.
