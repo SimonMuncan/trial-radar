@@ -1,8 +1,14 @@
 # TrialRadar
 
-Python mentorship project (3 weeks): versioned clinical trial data from
-ClinicalTrials.gov, AI summaries, and an authenticated query API on AWS Lambda.
-Simon is the mentee; decisions are agreed with him before a new phase starts.
+Python mentorship project (3 weeks). TrialRadar tracks changes in public
+clinical trials from ClinicalTrials.gov and explains what they mean. Users follow
+a preset therapeutic area (rheumatology first), see an overview of its trials,
+ask an AI assistant about them in their own language, and build watchlists, with
+the assistant's help, that show only the significant changes relevant to them,
+each with a short AI explanation. One ingest pipeline per area is shared by all
+users; watchlists are a matching step at its end. Serverless on AWS Lambda with
+an authenticated API. Simon is the mentee; decisions are agreed with him before
+a new phase starts.
 
 Read first:
 - `docs/task.md`: what the system must do (requirements only)
@@ -32,17 +38,18 @@ make doctor      # end-to-end smoke test of the local stack
 ## Architecture rules
 
 - Event-driven serverless: Lambdas from one image (`handlers/api.py`,
-  `handlers/ingest.py`, `handlers/summary.py`, plus `handlers/migrate.py` for
+  `handlers/ingest.py`, `handlers/explain.py`, plus `handlers/migrate.py` for
   deployments), API Gateway HTTP API, SQS, EventBridge Scheduler, Cognito,
   S3 Vectors, Bedrock, PostgreSQL.
 - Floci runs with IAM enforcement and TLS: every Lambda role needs explicit,
   resource-scoped permissions, or the call fails locally with AccessDenied.
 - Hexagonal inside `src/trialradar/`:
   - `domain/` is pure logic, no I/O
-  - services (`ingest/`, `summary/`, `agent/`) depend only on ports in `clients/ports.py`
+  - services (`ingest/`, `explain/`, `agent/`) depend only on ports in `clients/ports.py`
+  - the skeleton's `summary` package and handler become `explain` in phase 2
   - adapters in `clients/` and `db/`; entry points in `api/` and `handlers/`
 - Handlers are thin: parse the event, call a service, nothing else.
-- `ingest` and `summary` never import each other; they communicate only via the
+- `ingest` and `explain` never import each other; they communicate only via the
   SQS message `{nct_id, version}` and the database. import-linter enforces this.
 - Async everywhere (SQLAlchemy + asyncpg). Wrap boto3 calls in `asyncio.to_thread`.
   Lambda handlers call `asyncio.run`; the engine uses NullPool on Lambda.
@@ -73,6 +80,13 @@ make doctor      # end-to-end smoke test of the local stack
   rows, `admin` group), Alembic migrations, API on Lambda behind API Gateway
   (JWT authorizer with access-token scope, api and migrate Lambdas with
   least-privilege roles, content-tagged image).
-- Next: to be agreed with Simon.
+- Product direction changed on 2026-12-09 to change tracking with areas and
+  watchlists (`docs/task.md`, `docs/architecture.md`). Phases:
+  1. Areas and ingest per area with versions (includes measuring real numbers).
+  2. Diff and classification, change explanations.
+  3. Embeddings and the assistant over an area.
+  4. Watchlists via the assistant, matching and the feed.
+  5. Stretch: weekly email digest, minimal frontend.
+- Next: structured JSON logging, then phase 1 (plan agreed with Simon first).
 - `infra/main.tf` still holds the first-draft S3 → SQS baseline; it will be
   replaced as real resources are added.

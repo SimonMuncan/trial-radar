@@ -7,7 +7,7 @@ Status: agreed baseline 2026-12-08; areas, change tracking and watchlists agreed
 
 TrialRadar tracks changes in public clinical trials from ClinicalTrials.gov and
 explains what they mean. Users follow a therapeutic area (a preset set of
-conditions, for example rheumatology), see an overview of its trials, ask an AI
+conditions), see an overview of its trials, ask an AI
 assistant about them in their own language, and build watchlists that show only
 the significant changes relevant to them, each with a short explanation.
 
@@ -28,7 +28,7 @@ implementation.
 ## User Flow
 
 1. Sign up and log in (Cognito).
-2. Follow an area from a preset list, for example rheumatology.
+2. Follow an area from a preset list.
 3. The area's first load starts. As soon as it finishes the user sees the area
    overview: counts by phase, status, sponsor and country.
 4. The user asks the assistant questions about the area in their own language.
@@ -124,11 +124,10 @@ for a three-week project they add ceremony without benefit.
 - An area is a preset: a slug, a name, a list of condition terms (mapped to MeSH
   where possible) and default filters (active statuses: recruiting, not yet
   recruiting, active not recruiting).
-- Presets are seeded by a migration. Start with one or two areas; rheumatology
-  first. Candidate conditions: rheumatoid arthritis, systemic lupus
-  erythematosus, psoriatic arthritis, axial spondyloarthritis, gout, systemic
-  sclerosis, Sjögren's disease, vasculitis, myositis. The final list follows
-  from measured counts (see Feasibility).
+- Presets are data, not documentation: they are defined in code
+  (`src/trialradar/areas/presets.py`) and written to `areas` by an idempotent
+  seed (upsert by slug), so a new area is added without touching the docs. Each
+  preset must stay within the sizing constraints.
 - An area is `active` while at least one user follows it; only active areas are
   synced.
 - Following an area that is not active triggers its first load right away
@@ -150,9 +149,12 @@ for a three-week project they add ceremony without benefit.
 ### Ingestion (`ingest`)
 
 Runs per active area: daily from EventBridge Scheduler, and once on the first
-follow. It fetches the trials that match the area's conditions and default
-filters and were updated since the area's last successful sync (all of them on
-the first load), normalizes them, and stores a new version of a trial only when
+follow. The first load fetches all trials that match the area's conditions and
+default filters (active statuses). Later syncs fetch the area's trials updated
+since its last successful sync **in any status**, and keep those that are
+active or already tracked: a trial that is terminated or completed leaves the
+active statuses, and a status-filtered query would never see that change. It
+normalizes them, and stores a new version of a trial only when
 the `content_hash` of its normalized content changes. Running it twice on the
 same source data creates nothing new.
 
@@ -512,6 +514,7 @@ src/trialradar/
 ├── handlers/        Lambda entry points: api, ingest, explain, migrate
 ├── api/             FastAPI app, routers (incl. /auth) and dependencies
 ├── auth/            access token validation (framework-free)
+├── areas/           area presets (data) and the follow service
 ├── ingest/          ingestion service (fetch, version, diff, enqueue)
 ├── explain/         change explanation and watchlist matching
 ├── agent/           assistant loop and tools
@@ -554,19 +557,21 @@ Application code is identical in both; only configuration differs.
 | Email confirmation | auto-confirm at sign-up (`AdminConfirmSignUp`) | Cognito email code |
 | Infrastructure | OpenTofu with `envs/local.tfvars` | Same configuration, real endpoints |
 
-## Feasibility
+## Sizing Constraints
 
-Rough estimates from the spec; replaced by measured numbers before phase 1:
+Design limits per area. They keep every Lambda invocation well inside its time
+budget and keep watchlists meaningful; they were validated against real
+ClinicalTrials.gov data before phase 1.
 
-- Rheumatology, all registered trials: on the order of 10,000–20,000. Active
-  trials: a few thousand at most.
-- Daily updates among active trials: tens; significant changes: single digits
-  to low tens.
-- First load: up to 1,000 trials per API page, so a few thousand trials take
-  minutes, well within the 15-minute Lambda limit.
-- Storage: tens of KB per trial version, hundreds of MB at most.
-- Embeddings for all trial cards: minutes locally (Ollama on CPU), cents on AWS.
-- LLM calls: only for significant changes and assistant use.
+| Constraint | Limit | Effect |
+|---|---|---|
+| Active trials per area | 5,000 | A preset must stay below it; a first load above it fails its sync run with a clear error instead of running long. |
+| First-load chunk | 2,000 trials (2 API pages) per invocation | A larger first load checkpoints its page token in the sync run and continues in a follow-up invocation. |
+| Daily sync | all statuses, updated since the last sync | Small by nature; no chunking needed below the area limit. |
+| Watchlist preview | exact match count + up to 5 examples; soft limit 200 matches | Above 200 the preview flags the watchlist as broad and the assistant suggests narrowing it; saving is still allowed. 0 matches is flagged too. |
+| Feed backfill for a new watchlist | 30 days | Configurable. |
+
+All limits are settings, so they can follow the data without code changes.
 
 ## Key Decisions
 
