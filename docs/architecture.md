@@ -143,10 +143,18 @@ FastAPI, so it can move to an asynchronous worker without a rewrite.
   only resolves inside the Docker network, so `make dev` fetches the keys through
   `localhost:4566`. `make infra` writes these settings to `.env.local`.
 - A user row keyed by `cognito_sub` is created just in time on the first
-  authenticated request. The email is not stored: Cognito owns it, and access
-  tokens do not carry it.
+  authenticated request (`current_user` dependency; committed before the
+  endpoint runs). The email is not stored: Cognito owns it, and access tokens do
+  not carry it. Each authenticated request costs one indexed SELECT.
+- `GET /auth/me` returns the caller (`id`, `sub`, `groups`, `is_admin`). The API
+  docs offer **Authorize** (HTTP Bearer) for protected endpoints.
+- The app factory builds the token validator and the Cognito adapter, so missing
+  settings stop `make dev` at startup and fail the Lambda at init (Mangum runs
+  with lifespan off, so a startup hook would not run there).
 - Members of the Cognito group `admin` (claim `cognito:groups`) may run
-  privileged operations such as triggering ingestion manually.
+  privileged operations such as triggering ingestion manually (`require_admin`
+  dependency, 403 otherwise). Locally: `make admin EMAIL=...`; the group takes
+  effect with the next login.
 - Locally, `TRIALRADAR_COGNITO_AUTO_CONFIRM=true` makes sign-up confirm the user
   with `AdminConfirmSignUp`, since no email is sent. `/auth/confirm` always
   requires a code; there is no code-less confirmation path. On AWS the flag is
@@ -162,6 +170,11 @@ FastAPI, so it can move to an asynchronous worker without a rewrite.
   an account exists. Login answers 403 for an unconfirmed account, which
   reveals the same. Both are accepted for this project; other login errors stay
   generic (`prevent_user_existence_errors` on the app client).
+- Sign-up checks the password against the pool's policy before calling Cognito
+  and answers 422 with exactly the missing requirements. The rules are mirrored
+  in `auth/passwords.py`; an integration test fails if they drift from the pool.
+  Login does not apply the policy, so a stricter policy never locks out
+  existing users. Cognito remains the final check.
 - Cognito calls use short timeouts (3 s connect, 5 s read, 3 attempts) to stay
   inside the 30 s API Gateway limit. An unreachable Cognito is a 503, like an
   unreachable JWKS.

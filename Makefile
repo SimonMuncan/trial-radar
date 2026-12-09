@@ -23,7 +23,7 @@ HOST_UID := $(shell id -u)
 HOST_GID := $(shell id -g)
 export FLOCI_IMAGE OLLAMA_IMAGE POSTGRES_IMAGE TOFU_IMAGE OLLAMA_MODEL OLLAMA_EMBED_MODEL HOST_UID HOST_GID
 
-.PHONY: help install dev test test-integration lint check migrate migration up up-llm down nuke logs infra infra-plan infra-destroy doctor pin wait uv-check
+.PHONY: help install dev test test-integration lint check migrate migration admin up up-llm down nuke logs infra infra-plan infra-destroy doctor pin wait uv-check
 
 help: ## List available commands
 	@grep -hE '^[a-z-]+:.*## ' $(firstword $(MAKEFILE_LIST)) | awk -F':.*## ' '{printf "  make %-18s %s\n", $$1, $$2}'
@@ -54,6 +54,10 @@ migrate: uv-check ## Apply database migrations (alembic upgrade head)
 migration: uv-check ## Generate a migration from model changes: make migration MSG="add trials"
 	@test -n "$(MSG)" || { echo 'Usage: make migration MSG="describe the change"'; exit 1; }
 	$(UV) python -m trialradar.db.migrate revision -m "$(MSG)"
+
+admin: uv-check ## Add a user to the Cognito admin group: make admin EMAIL=you@example.com
+	@test -n "$(EMAIL)" || { echo 'Usage: make admin EMAIL=you@example.com'; exit 1; }
+	@$(UV) python scripts/add_admin.py "$(EMAIL)"
 
 up: ## Start Floci + Postgres (Bedrock returns stub responses)
 	$(COMPOSE) up -d --wait floci postgres

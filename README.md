@@ -20,15 +20,20 @@ Clone the repo **inside the WSL filesystem** (e.g. `~/code/python-aws-app`), not
 ## Quick start
 
 ```bash
-make install       # Python dependencies (uv sync)
-make check         # lint, type checks, architecture contracts, unit tests
-make dev           # API on http://localhost:8000/docs with reload
+make install           # Python dependencies (uv sync)
+make check             # lint, type checks, architecture contracts, unit tests
 
-make up            # Floci + Postgres (Bedrock returns stub responses)
-make infra         # provision Cognito, S3, SQS in Floci; writes .env.local for make dev
-make migrate       # create or upgrade the database schema (Alembic)
-make doctor        # end-to-end smoke test of the whole stack
+make up                # Floci + Postgres (Bedrock returns stub responses)
+make infra             # provision Cognito, S3, SQS in Floci; writes .env.local
+make migrate           # create or upgrade the database schema (Alembic)
+make dev               # API on http://localhost:8000/docs with reload
+
+make test-integration  # integration tests against the local stack
+make doctor            # end-to-end smoke test of the whole stack
 ```
+
+`make dev` needs `.env.local` from `make infra`: the API refuses to start without
+its Cognito settings.
 
 With a real local LLM behind the Bedrock API:
 
@@ -38,6 +43,31 @@ make doctor
 ```
 
 `make help` lists every command.
+
+## Authentication
+
+Users live in a Cognito user pool (on Floci locally). Every endpoint except
+`/health`, `/docs` and the `/auth` sign-up and login endpoints needs a Cognito
+access token.
+
+In the API docs (`http://localhost:8000/docs`):
+
+1. `POST /auth/signup` with an email and password. Locally the account is
+   confirmed at once (no email is sent); on AWS, confirm with the emailed code
+   through `POST /auth/confirm`.
+2. `POST /auth/login` and copy `access_token`.
+3. Click **Authorize**, paste the token, and call `GET /auth/me`.
+4. When the access token expires (60 minutes), `POST /auth/refresh` with the
+   `refresh_token` (valid 30 days).
+
+Admins are members of the Cognito group `admin`:
+
+```bash
+make admin EMAIL=you@example.com   # then log in again: groups are read from the token
+```
+
+Emails are case-insensitive (`You@Example.com` and `you@example.com` are the same
+user). Design details: [architecture](docs/architecture.md#authentication).
 
 ## Services
 

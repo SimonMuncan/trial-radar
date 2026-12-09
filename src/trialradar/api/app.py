@@ -1,12 +1,19 @@
-"""FastAPI application factory. Routers are added here as features land."""
+"""FastAPI application factory. Routers are added here as features land.
+
+Adapters are built here (not in a lifespan hook): Mangum runs with lifespan off,
+and building them in the factory makes missing settings fail at startup in both
+uvicorn and Lambda.
+"""
 
 from fastapi import FastAPI
 
+from trialradar.api.deps import init_dependencies
 from trialradar.api.errors import register_error_handlers
 from trialradar.api.routers import auth, health
 
 
 def create_app() -> FastAPI:
+    init_dependencies()
     app = FastAPI(
         title="TrialRadar",
         version="0.1.0",

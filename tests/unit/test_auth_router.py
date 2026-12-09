@@ -169,3 +169,36 @@ def test_oversized_refresh_token_is_rejected_before_cognito(
 
     assert response.status_code == 422
     assert identity.calls == []
+
+
+def test_signup_with_weak_password_lists_missing_requirements(
+    client: TestClient, identity: FakeIdentityProvider
+) -> None:
+    response = client.post("/auth/signup", json={"email": "a@example.com", "password": "short"})
+
+    assert response.status_code == 422
+    error = response.json()["detail"][0]
+    assert error["loc"] == ["body", "password"]
+    assert error["msg"] == (
+        "Password requirements not met: at least 12 characters, "
+        "an uppercase letter (A-Z), a number (0-9)."
+    )
+    assert identity.calls == []
+
+
+def test_login_does_not_apply_the_signup_password_policy(
+    client: TestClient, identity: FakeIdentityProvider
+) -> None:
+    """A policy change must not lock out users with older passwords."""
+    response = client.post("/auth/login", json={"email": "a@example.com", "password": "short"})
+
+    assert response.status_code == 200
+    assert identity.calls == [("login", "a@example.com", "short")]
+
+
+def test_signup_password_requirements_are_documented(client: TestClient) -> None:
+    schema = client.get("/openapi.json").json()["components"]["schemas"]["SignUpRequest"]
+
+    assert schema["properties"]["password"]["description"].startswith(
+        "Requirements: at least 12 characters"
+    )

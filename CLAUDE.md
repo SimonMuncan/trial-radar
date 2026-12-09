@@ -63,8 +63,9 @@ make doctor      # end-to-end smoke test of the local stack
 ## Status
 
 - Done: local dev environment (Floci, Postgres, Ollama, OpenTofu, smoke test),
-  project skeleton with ports and stubs, architecture doc.
-- Next: Cognito (user pool and app client in OpenTofu, `/auth/*` endpoints,
-  JWKS token validation, just-in-time user rows, `admin` group).
+  project skeleton with ports and stubs, architecture doc, Cognito auth (user
+  pool in OpenTofu, `/auth/*` endpoints, JWKS validation, just-in-time user
+  rows, `admin` group), Alembic migrations.
+- Next: to be agreed with Simon.
 - `infra/main.tf` still holds the first-draft S3 → SQS baseline; it will be
   replaced as real resources are added.
