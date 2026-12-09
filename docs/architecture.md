@@ -199,9 +199,14 @@ Routes: explicit public routes without the authorizer for `POST /auth/signup`,
 `/openapi.json`. Everything else goes through `$default` with the JWT
 authorizer.
 
-Local caveat, to verify when `apigw.tf` is built: Floci blocks JWT issuers on
-private addresses unless `FLOCI_SECURITY_ALLOW_PRIVATE_JWT_TARGETS=true`, and
-an HTTP issuer with a hostname may also need Floci TLS.
+Locally (verified on Floci 2.6.0): the JWT authorizer only fetches keys from a
+private issuer over HTTPS, or over HTTP with a literal IP address. Floci
+therefore runs with `FLOCI_TLS_ENABLED=true` and
+`FLOCI_SECURITY_ALLOW_PRIVATE_JWT_TARGETS=true`; tokens then carry the issuer
+`https://floci:4566/{poolId}`. Plain HTTP keeps working on the same port, so
+boto3, OpenTofu and the host-side JWKS fetch (`http://localhost:4566`) are
+unchanged. Like AWS, the authorizer also accepts ID tokens (their `aud` is the
+client ID); FastAPI rejects them.
 
 ## Data Flows
 
@@ -336,7 +341,7 @@ Application code is identical in both; only configuration differs.
 | Database | PostgreSQL in Docker Compose | RDS for PostgreSQL (with RDS Proxy) |
 | LLM | Ollama behind Floci's Bedrock Converse proxy | Bedrock Converse |
 | Embeddings | Ollama `nomic-embed-text` (768 dims), called directly | Bedrock Titan Text Embeddings v2 (1024 dims) |
-| Cognito issuer | `http://floci:4566/{poolId}` (confirmed) | `https://cognito-idp.{region}.amazonaws.com/{poolId}` |
+| Cognito issuer | `https://floci:4566/{poolId}` (Floci TLS on; verified) | `https://cognito-idp.{region}.amazonaws.com/{poolId}` |
 | JWKS URL | `http://localhost:4566/{poolId}/.well-known/jwks.json` (`.env.local`) | derived from the issuer |
 | Email confirmation | auto-confirm at sign-up (`AdminConfirmSignUp`) | Cognito email code |
 | Infrastructure | OpenTofu with `envs/local.tfvars` | Same configuration, real endpoints |
@@ -382,9 +387,11 @@ Application code is identical in both; only configuration differs.
 - **S3 Vectors writes** are batched (up to 500 vectors per call).
 - **Embedding dimensions differ** between local and AWS models, so the index
   dimension is a per-environment variable.
-- **Floci differs from AWS.** IAM is permissive by default (enforcement can be
-  enabled), and Bedrock `InvokeModel` is always a stub, so local embeddings go
-  to Ollama directly.
+- **Floci differs from AWS.** Bedrock `InvokeModel` is always a stub, so local
+  embeddings go to Ollama directly. IAM enforcement is on
+  (`FLOCI_SERVICES_IAM_ENFORCEMENT_ENABLED=true`): Lambda role credentials are
+  checked against their policies, down to resource ARNs, so a missing
+  permission fails locally. The host's `test`/`test` keys keep full access.
 - **Event loops on Lambda.** Worker handlers call `asyncio.run` per invocation,
   and asyncpg connections are bound to the loop that opened them. On Lambda the
   engine uses `NullPool` so no connection outlives its loop; RDS Proxy keeps
@@ -398,3 +405,6 @@ Application code is identical in both; only configuration differs.
 - *Open:* which therapeutic area to ingest.
 - *Open:* whether to embed only summaries or also eligibility criteria.
 - *Open:* AWS account for a final deployment (sandbox) and RDS sizing.
+- *Open:* source of `TRIALRADAR_DATABASE_URL` on AWS (Secrets Manager or RDS
+  IAM auth). Locally it is a plain environment variable from OpenTofu; the
+  Lambda reads the same variable name in both environments.

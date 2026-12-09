@@ -61,10 +61,18 @@ resource "aws_cognito_user_group" "admin" {
 }
 
 locals {
-  # Floci issues tokens with iss = <endpoint>/<poolId>; AWS uses the regional host.
+  # Floci with TLS issues tokens with iss = https://<hostname>:4566/<poolId>;
+  # AWS uses the regional host.
   cognito_issuer = (
     local.emulated
-    ? "${var.aws_endpoint}/${aws_cognito_user_pool.users.id}"
+    ? "${var.emulated_issuer_base}/${aws_cognito_user_pool.users.id}"
     : "https://cognito-idp.${var.region}.amazonaws.com/${aws_cognito_user_pool.users.id}"
   )
+}
+
+check "emulated_issuer_base_set" {
+  assert {
+    condition     = !local.emulated || var.emulated_issuer_base != null
+    error_message = "Set emulated_issuer_base (e.g. https://floci:4566) when aws_endpoint is set."
+  }
 }

@@ -21,6 +21,12 @@ variable "aws_endpoint" {
   default     = null
 }
 
+variable "emulated_issuer_base" {
+  description = "Base of the Cognito issuer on the emulator (Floci with TLS: https://floci:4566). Ignored on AWS."
+  type        = string
+  default     = null
+}
+
 variable "host_aws_endpoint" {
   description = "Emulator endpoint as seen from the host (e.g. http://localhost:4566). Used only to write .env.local for the API run with `make dev`."
   type        = string

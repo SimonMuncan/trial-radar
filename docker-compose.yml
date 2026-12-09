@@ -15,6 +15,13 @@ services:
       FLOCI_HOSTNAME: floci
       FLOCI_STORAGE_MODE: hybrid                    # default is in-memory; hybrid survives restarts
       FLOCI_SERVICES_DOCKER_NETWORK: trialradar     # spawned containers join this network
+      # Policies are evaluated for Lambda role credentials (host test/test keys keep full access).
+      FLOCI_SERVICES_IAM_ENFORCEMENT_ENABLED: "true"
+      # HTTPS next to plain HTTP on the same port. Cognito tokens then carry an
+      # https://floci:4566 issuer, which the API Gateway JWT authorizer accepts.
+      FLOCI_TLS_ENABLED: "true"
+      # Lets the JWT authorizer fetch keys from Floci's own (private) address.
+      FLOCI_SECURITY_ALLOW_PRIVATE_JWT_TARGETS: "true"
       FLOCI_SERVICES_BEDROCK_RUNTIME_BACKEND: ${BEDROCK_BACKEND:-stub}
       FLOCI_SERVICES_BEDROCK_RUNTIME_PROXY_URL: http://ollama:11434/v1
       FLOCI_SERVICES_BEDROCK_RUNTIME_PROXY_DEFAULT_MODEL: ${OLLAMA_MODEL:-llama3.2:3b}
@@ -51,6 +58,28 @@ services:
     #   resources:
     #     reservations:
     #       devices: [{ driver: nvidia, count: all, capabilities: [gpu] }]
+
+  floci-ui:
+    image: ${FLOCI_UI_IMAGE:-floci/floci-ui:0.9.0}
+    profiles: [ui]
+    ports:
+      - "4500:4500"
+    environment:
+      PORT: 4500
+      FLOCI_CLOUD: aws
+      FLOCI_HOSTNAME: floci
+      FLOCI_ENDPOINT: http://floci:4566
+      FLOCI_INFO_URL: http://floci:4566/_floci/info
+      AWS_ENDPOINT_URL: http://floci:4566
+      AWS_REGION: eu-central-1            # must match the resources' region, or the UI shows nothing
+      AWS_DEFAULT_REGION: eu-central-1
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      AWS_SESSION_TOKEN: test
+    depends_on:
+      floci:
+        condition: service_healthy
+    networks: [trialradar]
 
   tofu:
     image: ${TOFU_IMAGE:-ghcr.io/opentofu/opentofu:1.8}   # same version Floci's compat suite tests

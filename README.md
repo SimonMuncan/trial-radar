@@ -76,8 +76,9 @@ user). Design details: [architecture](docs/architecture.md#authentication).
 | Floci    | `http://localhost:4566`  | AWS API emulator (all AWS SDK calls go here)    |
 | Postgres | `localhost:5432`         | Application database (`app` / `app` / `app`)    |
 | Ollama   | `http://localhost:11434` | LLM backend for Bedrock Converse, embeddings    |
+| Floci UI | `http://localhost:4500`  | Browse resources (`make up-ui`, region `eu-central-1`) |
 
-Floci UI: `http://localhost:4566/_floci/ui` · Sent emails: `http://localhost:4566/_aws/ses`
+Built-in Floci UI: `http://localhost:4566/_floci/ui` · Sent emails: `http://localhost:4566/_aws/ses`
 
 ## How the AWS switch works
 
@@ -103,9 +104,13 @@ OpenTofu runs in a container (`make infra`), so it does not need to be installed
 Floci emulates AWS APIs and their behavior (objects are stored, events are delivered,
 SQL runs), but it is not AWS. Things it will not catch:
 
-- **IAM is permissive by default.** Policies are accepted but not evaluated unless
-  `FLOCI_SERVICES_IAM_ENFORCEMENT_ENABLED=true` is set; enable it when writing
-  IAM policies so `AccessDenied` errors show up locally.
+- **IAM is enforced for Lambda roles.** `FLOCI_SERVICES_IAM_ENFORCEMENT_ENABLED=true`
+  makes Floci check role policies (down to resource ARNs), so a missing permission
+  fails locally with `AccessDenied`. The host's `test`/`test` keys keep full access,
+  so `make infra` and the tests are unaffected.
+- **TLS is on** (`FLOCI_TLS_ENABLED=true`, self-signed) so the API Gateway JWT
+  authorizer accepts Floci's Cognito issuer (`https://floci:4566/<poolId>`). Plain
+  `http://localhost:4566` keeps working for everything else.
 - **No limits, throttling, or VPC networking.** Load and network behavior must be
   validated in a real AWS environment.
 - **Bedrock `InvokeModel` is always a stub**, even with the Ollama proxy enabled. Only

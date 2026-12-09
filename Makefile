@@ -21,9 +21,9 @@ export AWS_SECRET_ACCESS_KEY ?= test
 
 HOST_UID := $(shell id -u)
 HOST_GID := $(shell id -g)
-export FLOCI_IMAGE OLLAMA_IMAGE POSTGRES_IMAGE TOFU_IMAGE OLLAMA_MODEL OLLAMA_EMBED_MODEL HOST_UID HOST_GID
+export FLOCI_IMAGE FLOCI_UI_IMAGE OLLAMA_IMAGE POSTGRES_IMAGE TOFU_IMAGE OLLAMA_MODEL OLLAMA_EMBED_MODEL HOST_UID HOST_GID
 
-.PHONY: help install dev test test-integration lint check migrate migration admin up up-llm down nuke logs infra infra-plan infra-destroy doctor pin wait uv-check
+.PHONY: help install dev test test-integration lint check migrate migration admin up up-llm up-ui down nuke logs infra infra-plan infra-destroy doctor pin wait uv-check
 
 help: ## List available commands
 	@grep -hE '^[a-z-]+:.*## ' $(firstword $(MAKEFILE_LIST)) | awk -F':.*## ' '{printf "  make %-18s %s\n", $$1, $$2}'
@@ -68,11 +68,15 @@ up-llm: ## Start Floci + Postgres + Ollama (real LLM behind Bedrock) and pull mo
 	$(COMPOSE) exec -T ollama ollama pull $(OLLAMA_MODEL)
 	$(COMPOSE) exec -T ollama ollama pull $(OLLAMA_EMBED_MODEL)
 
+up-ui: ## Start the Floci web UI on http://localhost:4500 (region eu-central-1)
+	$(COMPOSE) --profile ui up -d floci-ui
+	@echo "Floci UI: http://localhost:4500"
+
 down: ## Stop containers, keep state
-	$(COMPOSE) --profile llm --profile tools down
+	$(COMPOSE) --profile llm --profile ui --profile tools down
 
 nuke: ## Stop containers and delete all local state (Floci, Postgres, Ollama models, tofu state)
-	$(COMPOSE) --profile llm --profile tools down -v
+	$(COMPOSE) --profile llm --profile ui --profile tools down -v
 	rm -rf infra/.terraform infra/terraform.tfstate infra/terraform.tfstate.backup .env.local
 
 logs: ## Tail Floci logs
@@ -104,6 +108,7 @@ pin: ## Lock currently pulled images by digest into .env
 	  echo "POSTGRES_IMAGE=$$(digest $${POSTGRES_IMAGE:-postgres:17})"; \
 	  echo "OLLAMA_IMAGE=$$(digest $${OLLAMA_IMAGE:-ollama/ollama:latest})"; \
 	  echo "TOFU_IMAGE=$$(digest $${TOFU_IMAGE:-ghcr.io/opentofu/opentofu:1.8})"; \
+	  echo "FLOCI_UI_IMAGE=$$(digest $${FLOCI_UI_IMAGE:-floci/floci-ui:0.9.0})"; \
 	  echo "OLLAMA_MODEL=$(OLLAMA_MODEL)"; \
 	  echo "OLLAMA_EMBED_MODEL=$(OLLAMA_EMBED_MODEL)"; \
 	} > .env.tmp && mv .env.tmp .env
