@@ -7,6 +7,7 @@ uvicorn and Lambda.
 
 from fastapi import FastAPI
 
+from trialradar.api.access_log import AccessLogMiddleware
 from trialradar.api.deps import init_dependencies
 from trialradar.api.errors import register_error_handlers
 from trialradar.api.routers import auth, health
@@ -20,6 +21,7 @@ def create_app() -> FastAPI:
         description="Versioned clinical trial data with AI summaries.",
     )
     register_error_handlers(app)
+    app.add_middleware(AccessLogMiddleware)
     app.include_router(health.router)
     app.include_router(auth.router)
     return app

@@ -1,5 +1,7 @@
 """Translate expected service errors into HTTP responses."""
 
+import logging
+
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
@@ -15,6 +17,8 @@ from trialradar.clients.ports import (
     UserNotConfirmedError,
 )
 
+logger = logging.getLogger(__name__)
+
 IDENTITY_STATUS: dict[type[IdentityError], int] = {
     UserExistsError: 409,
     InvalidSignUpError: 400,
@@ -29,6 +33,9 @@ IDENTITY_STATUS: dict[type[IdentityError], int] = {
 
 async def identity_error_handler(_request: Request, exc: Exception) -> JSONResponse:
     status = next((code for kind, code in IDENTITY_STATUS.items() if isinstance(exc, kind)), 500)
+    if status >= 500:
+        # The client only sees the status; the cause belongs in the log.
+        logger.warning("Identity provider error", exc_info=exc)
     return JSONResponse(status_code=status, content={"detail": str(exc)})
 
 

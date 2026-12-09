@@ -14,10 +14,13 @@ module of the package imports a library that logs at import time.
 import logging
 
 # Libraries whose INFO output is noise: Alembic announces every plugin it loads,
-# botocore where it found credentials and endpoints on every cold start.
+# botocore where it found credentials and endpoints on every cold start, Mangum
+# a plain access line that ours replaces (its unhandled-error record is ERROR
+# and stays).
 QUIET_LOGGERS = {
     "alembic.runtime.plugins": logging.WARNING,
     "botocore": logging.WARNING,
+    "mangum.http": logging.WARNING,
 }
 
 

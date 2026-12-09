@@ -4,16 +4,18 @@ Adapters are created once per process. Tests replace any of these through
 app.dependency_overrides.
 """
 
+import logging
 import uuid
 from collections.abc import AsyncIterator
 from dataclasses import dataclass
 from functools import lru_cache
 from typing import Annotated
 
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from trialradar.api.access_log import remember_user_id
 from trialradar.auth.tokens import (
     InvalidTokenError,
     Principal,
@@ -25,6 +27,8 @@ from trialradar.clients.ports import IdentityProvider
 from trialradar.config import get_settings
 from trialradar.db.session import session_scope
 from trialradar.db.users import get_or_create_user
+
+logger = logging.getLogger(__name__)
 
 
 @lru_cache
@@ -94,6 +98,7 @@ async def current_principal(
             status.HTTP_401_UNAUTHORIZED, "Invalid or expired token.", UNAUTHORIZED_HEADERS
         ) from exc
     except TokenValidationUnavailableError as exc:
+        logger.warning("Token validation unavailable", exc_info=exc)
         raise HTTPException(
             status.HTTP_503_SERVICE_UNAVAILABLE, "Token validation is unavailable."
         ) from exc
@@ -111,6 +116,7 @@ class CurrentUser:
 
 
 async def current_user(
+    request: Request,
     principal: Annotated[Principal, Depends(current_principal)],
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> CurrentUser:
@@ -120,6 +126,7 @@ async def current_user(
     """
     user = await get_or_create_user(session, principal.sub)
     await session.commit()
+    remember_user_id(request.scope, user.id)
     return CurrentUser(id=user.id, sub=principal.sub, groups=principal.groups)
 
 
