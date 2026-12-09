@@ -15,6 +15,7 @@ import logging
 
 from alembic import command
 from alembic.config import Config
+from alembic.script import ScriptDirectory
 
 SCRIPT_LOCATION = "trialradar:migrations"
 
@@ -42,6 +43,11 @@ def upgrade(database_url: str | None = None, revision: str = "head") -> None:
     raise RuntimeError(
         "upgrade() cannot run inside an event loop; use `await asyncio.to_thread(upgrade)`"
     )
+
+
+def head_revision() -> str | None:
+    """The newest revision shipped in the package (what upgrade() moves to)."""
+    return ScriptDirectory.from_config(alembic_config()).get_current_head()
 
 
 def _with_ruff_format(config: Config) -> Config:

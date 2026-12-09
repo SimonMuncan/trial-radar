@@ -24,7 +24,7 @@ make install           # Python dependencies (uv sync)
 make check             # lint, type checks, architecture contracts, unit tests
 
 make up                # Floci + Postgres (Bedrock returns stub responses)
-make infra             # provision Cognito, S3, SQS in Floci; writes .env.local
+make infra             # build the Lambda image, provision Cognito, S3, SQS in Floci; writes .env.local
 make migrate           # create or upgrade the database schema (Alembic)
 make dev               # API on http://localhost:8000/docs with reload
 

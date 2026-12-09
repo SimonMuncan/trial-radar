@@ -9,3 +9,4 @@ infra
 docs
 tests
 scripts
+.env*

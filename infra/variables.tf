@@ -32,3 +32,8 @@ variable "host_aws_endpoint" {
   type        = string
   default     = null
 }
+
+variable "image_uri" {
+  description = "Lambda container image. Locally a content-ID tag written by `make image` (infra/image.auto.tfvars); on AWS an ECR image URI."
+  type        = string
+}

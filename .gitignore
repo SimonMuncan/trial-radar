@@ -20,6 +20,7 @@ infra/*.tfstate
 infra/*.tfstate.*
 infra/*.tfplan
 infra/.terraform.tfstate.lock.info
+infra/image.auto.tfvars
 
 # Local overrides and secrets (.env holds only image pins and is committed)
 .env.local
