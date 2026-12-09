@@ -506,6 +506,33 @@ IAM does not govern, so the api role needs no permission for them (verified on
 Floci with enforcement on). Settings reach the Lambdas as `TRIALRADAR_*`
 environment variables from OpenTofu; `database_url` is a sensitive variable.
 
+## Logging
+
+- **Format:** Lambda's built-in JSON log format (`logging_config` in
+  `infra/lambda.tf`): every Python `logging` record is one JSON line with
+  `timestamp`, `level`, `message`, `logger` and `requestId`, plus any `extra=`
+  fields as top-level keys. An exception is one record with `errorType`,
+  `errorMessage` and `stackTrace`. No logging library and no formatter of our
+  own. Application level from the `log_level` variable (default `INFO`); system
+  level `INFO`, which keeps the platform `REPORT` line (duration, memory, init)
+  on AWS. Locally, uvicorn and the migrate CLI print plain text.
+- **Access line:** the API logs one record per request (`trialradar.access`):
+  `method`, `route` (the template, never the raw path or query string),
+  `status`, `duration_ms`, `api_request_id` (API Gateway's id, linking the
+  gateway to the Lambda's `requestId`) and `user_id` when authenticated.
+- **Errors:** every 5xx has its cause in the log: Cognito or JWKS outages as a
+  WARNING with the exception, unhandled errors as one ERROR record from Mangum
+  plus the access line with status 500. Expected 4xx results get no extra line.
+- **Never logged:** the Cognito `sub`, emails, tokens, passwords, query strings
+  or request bodies. A user appears only as our internal `users.id`. A unit test
+  runs the auth flow and searches every log record for these values.
+- **Correlation:** the ingest run id (`sync_runs.id`) travels as an SQS message
+  attribute and is logged by both ingest and explain, so one change can be
+  traced end to end (see Ingestion).
+- **Noise:** `trialradar/logs.py` mutes libraries that log at INFO without
+  value (Alembic plugins, botocore, Mangum's own access line). It runs when the
+  `trialradar` package is imported, because Alembic logs while it is imported.
+
 ## Code Structure
 
 ```
@@ -634,7 +661,8 @@ All limits are settings, so they can follow the data without code changes.
   resolves to `127.0.0.1`; without internet access the name does not resolve.
   `make dev` and direct Lambda invokes work offline.
 - **Floci differs from AWS.** Bedrock `InvokeModel` is always a stub, so local
-  embeddings go to Ollama directly. IAM enforcement is on
+  embeddings go to Ollama directly. Floci writes no platform log lines (`START`,
+  `END`, `REPORT`), so durations and cold starts are visible only on AWS. IAM enforcement is on
   (`FLOCI_SERVICES_IAM_ENFORCEMENT_ENABLED=true`): Lambda role credentials are
   checked against their policies, down to resource ARNs, so a missing
   permission fails locally. The host's `test`/`test` keys keep full access.

@@ -5,6 +5,7 @@ commands, environment, IAM policies and network: the api Lambda reaches
 Cognito (Floci) and PostgreSQL from its own container.
 """
 
+import base64
 import contextlib
 import json
 import os
@@ -72,6 +73,25 @@ def call_api(method: str, path: str, **kwargs: Any) -> tuple[int, Any]:
     return result["statusCode"], body
 
 
+def call_api_with_log(method: str, path: str, **kwargs: Any) -> tuple[Any, list[dict[str, Any]]]:
+    """The response body and the invocation's log lines, each parsed as JSON."""
+    response = boto3.client("lambda").invoke(
+        FunctionName=API_FUNCTION,
+        Payload=json.dumps(http_event(method, path, **kwargs)).encode(),
+        LogType="Tail",
+    )
+    assert "FunctionError" not in response
+    result = json.loads(response["Payload"].read())
+    tail = base64.b64decode(response["LogResult"]).decode().splitlines()
+    lines = [json.loads(line) for line in tail if line.strip()]  # fails on any non-JSON line
+    return json.loads(result["body"]), lines
+
+
+def access_line(lines: list[dict[str, Any]]) -> dict[str, Any]:
+    [line] = [entry for entry in lines if entry.get("logger") == "trialradar.access"]
+    return line
+
+
 @pytest.fixture
 def email() -> Iterator[str]:
     address = f"lambda-{uuid.uuid4().hex[:8]}@example.com"
@@ -100,9 +120,13 @@ def test_api_lambda_signs_up_logs_in_and_reads_the_database(email: str) -> None:
     status, tokens = call_api("POST", "/auth/login", body={"email": email, "password": PASSWORD})
     assert status == 200, tokens
 
-    status, me = call_api("GET", "/auth/me", token=tokens["access_token"])
-    assert status == 200, me
+    me, lines = call_api_with_log("GET", "/auth/me", token=tokens["access_token"])
     assert me["sub"] == signup["user_sub"]
+
+    line = access_line(lines)
+    assert (line["route"], line["status"], line["user_id"]) == ("/auth/me", 200, me["id"])
+    assert me["sub"] not in json.dumps(lines)
+    assert email not in json.dumps(lines)
 
 
 def test_api_lambda_rejects_requests_without_token() -> None:
@@ -116,3 +140,14 @@ def test_migrate_lambda_never_runs_twice_at_once() -> None:
     concurrency = boto3.client("lambda").get_function_concurrency(FunctionName=MIGRATE_FUNCTION)
 
     assert concurrency["ReservedConcurrentExecutions"] == 1
+
+
+def test_api_lambda_logs_one_json_access_line_per_request() -> None:
+    _, lines = call_api_with_log("GET", "/health")
+
+    line = access_line(lines)
+    assert line["level"] == "INFO"
+    assert (line["method"], line["route"], line["status"]) == ("GET", "/health", 200)
+    assert line["requestId"]  # added by the Lambda runtime
+    assert line["api_request_id"]  # API Gateway's id from the event
+    assert "user_id" not in line  # unauthenticated; the runtime drops null fields

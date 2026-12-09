@@ -63,6 +63,9 @@ make doctor      # end-to-end smoke test of the local stack
 - Code, comments, docs and commit messages in English.
 - Conventional commits: `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`.
 - Type hints everywhere; `make check` must pass.
+- Logs: one JSON record per event via `logging` with `extra=` fields. Never log
+  the Cognito sub, emails, tokens, passwords, query strings or request bodies;
+  a user appears only as `users.id`.
 - New behavior comes with unit tests; integration tests are marked `integration`
   and run against the local stack.
 - `.env` holds only pinned image digests and is committed.
@@ -79,7 +82,8 @@ make doctor      # end-to-end smoke test of the local stack
   pool in OpenTofu, `/auth/*` endpoints, JWKS validation, just-in-time user
   rows, `admin` group), Alembic migrations, API on Lambda behind API Gateway
   (JWT authorizer with access-token scope, api and migrate Lambdas with
-  least-privilege roles, content-tagged image).
+  least-privilege roles, content-tagged image), structured JSON logging
+  (access line per request, 5xx causes).
 - Product direction changed on 2026-12-09 to change tracking with areas and
   watchlists (`docs/task.md`, `docs/architecture.md`). Phases:
   1. Areas and ingest per area with versions (includes measuring real numbers).
@@ -87,6 +91,6 @@ make doctor      # end-to-end smoke test of the local stack
   3. Embeddings and the assistant over an area.
   4. Watchlists via the assistant, matching and the feed.
   5. Stretch: weekly email digest, minimal frontend.
-- Next: structured JSON logging, then phase 1 (plan agreed with Simon first).
+- Next: phase 1 (plan agreed with Simon first).
 - `infra/main.tf` still holds the first-draft S3 → SQS baseline; it will be
   replaced as real resources are added.

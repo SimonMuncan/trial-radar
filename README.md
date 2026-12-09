@@ -67,6 +67,28 @@ echo "$API/docs"                    # open in a browser: the same Swagger UI, th
 - The URL uses public DNS (`*.localhost.floci.io` → `127.0.0.1`), so it needs
   internet access. `make dev` works offline.
 
+### Logs
+
+The Lambdas log JSON, one record per line: one access line per API request
+(`method`, `route`, `status`, `duration_ms`, `user_id` when authenticated), the
+cause of every 5xx, and a crash as one record with its stack trace. Emails,
+tokens, passwords and request bodies are never logged.
+
+- Floci UI (`make up-ui`, http://localhost:4500) → CloudWatch Logs →
+  `/aws/lambda/trialradar-local-api` (or `-migrate`).
+- `make migrate-lambda` prints the migrate Lambda's log tail.
+- From the terminal, the last 20 records of the api Lambda:
+
+  ```bash
+  AWS_ENDPOINT_URL=http://localhost:4566 AWS_DEFAULT_REGION=eu-central-1 \
+  AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test uv run --frozen python -c "
+  import boto3
+  for e in boto3.client('logs').filter_log_events(logGroupName='/aws/lambda/trialradar-local-api')['events'][-20:]:
+      print(e['message'])"
+  ```
+
+`make dev` prints uvicorn's plain-text access log instead.
+
 ## Authentication
 
 Users live in a Cognito user pool (on Floci locally). Every endpoint except
@@ -134,6 +156,8 @@ SQL runs), but it is not AWS. Things it will not catch:
 - **TLS is on** (`FLOCI_TLS_ENABLED=true`, self-signed) so the API Gateway JWT
   authorizer accepts Floci's Cognito issuer (`https://floci:4566/<poolId>`). Plain
   `http://localhost:4566` keeps working for everything else.
+- **No platform log lines.** Floci writes no `START`/`END`/`REPORT` lines, so
+  Lambda durations, memory and cold starts are visible only on AWS.
 - **No limits, throttling, or VPC networking.** Load and network behavior must be
   validated in a real AWS environment.
 - **Bedrock `InvokeModel` is always a stub**, even with the Ollama proxy enabled. Only
