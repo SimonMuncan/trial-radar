@@ -18,6 +18,7 @@ provider "aws" {
   dynamic "endpoints" {
     for_each = local.emulated ? [var.aws_endpoint] : []
     content {
+      apigatewayv2   = endpoints.value
       cognitoidp     = endpoints.value
       iam            = endpoints.value
       lambda         = endpoints.value

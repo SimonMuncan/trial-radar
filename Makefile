@@ -100,6 +100,7 @@ infra: wait image ## Build the image, provision AWS resources in Floci, write .e
 	$(TOFU) apply -input=false -auto-approve $(TOFU_VARS)
 	@$(TOFU) output -raw env_local > .env.local
 	@echo "Wrote .env.local (Cognito settings for make dev)"
+	@grep "^API_URL=" .env.local || true
 
 infra-plan: wait image ## Show what `make infra` would change
 	$(TOFU) init -input=false
