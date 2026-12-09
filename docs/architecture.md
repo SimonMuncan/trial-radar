@@ -135,7 +135,8 @@ FastAPI, so it can move to an asynchronous worker without a rewrite.
 - FastAPI validates every access token itself: signature via the pool's JWKS
   (keys cached), `iss`, `exp` (30 s leeway for clock skew),
   `token_use == "access"` and `client_id`. Cognito access tokens carry no `aud`
-  claim.
+  claim. Only RS256 is accepted. A bad token is a 401; an unreachable JWKS is a
+  503, so an outage is never reported to clients as an invalid token.
 - The JWKS URL defaults to `{issuer}/.well-known/jwks.json` and can be set
   separately (`TRIALRADAR_COGNITO_JWKS_URL`). Locally this is required: Floci
   issues tokens with `iss = http://floci:4566/{poolId}`, and the host `floci`
@@ -244,6 +245,8 @@ sequenceDiagram
 
 PostgreSQL is the source of truth; vectors are derived and can be rebuilt.
 
+The schema is managed by Alembic; see Database Migrations.
+
 - `users`: `id`, `cognito_sub` (unique), `created_at` (no email; Cognito owns it)
 - `trials`: `nct_id` (PK), `current_version`, `first_seen_at`
 - `trial_versions`: `nct_id`, `version`, `content_hash`, `data` (normalized
@@ -254,6 +257,24 @@ PostgreSQL is the source of truth; vectors are derived and can be rebuilt.
 
 S3 Vectors index: key `{nct_id}#v{version}`; filterable metadata `phase`,
 `status`, `conditions`, `countries`; non-filterable metadata `summary`.
+
+## Database Migrations
+
+- Alembic scripts live inside the package (`src/trialradar/migrations/`), and
+  Alembic is configured in code (`trialradar.db.migrate`, script location
+  `trialradar:migrations`). There is no `alembic.ini`, so the Lambda image ships
+  the migrations automatically.
+- Locally: `make migrate` applies them; `make migration MSG="..."` generates a
+  revision from model changes. An integration test fails when models and
+  migrations drift apart.
+- On AWS (implemented in the deployment phase): a fourth Lambda from the same
+  image, `trialradar.handlers.migrate.handler`, runs `alembic upgrade head`. The
+  deploy pipeline invokes it explicitly **before** the new API version goes
+  live. Reserved concurrency 1, so two migrations never run at once.
+- Migrations must be backward compatible (expand/contract): the running API
+  version keeps working against the migrated schema. A breaking change is split
+  into an expand migration (add the new shape), a deploy that uses it, and a
+  later contract migration (remove the old shape).
 
 ## Code Structure
 
@@ -268,12 +289,14 @@ src/trialradar/
 ├── agent/           agent loop and tools
 ├── domain/          pure logic (hashing, versioning)
 ├── clients/         ports and adapters for external services
-└── db/              SQLAlchemy models and session
+├── db/              SQLAlchemy models, session, repositories, Alembic config
+└── migrations/      Alembic environment and revision scripts
 ```
 
-All three Lambda functions use the same image and differ only in the handler
+All Lambda functions use the same image and differ only in the handler
 command: `trialradar.handlers.api.handler`,
-`trialradar.handlers.ingest.handler`, `trialradar.handlers.summary.handler`.
+`trialradar.handlers.ingest.handler`, `trialradar.handlers.summary.handler`,
+and (deployment phase) `trialradar.handlers.migrate.handler`.
 
 Layer rules, enforced by import-linter in CI:
 

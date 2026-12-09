@@ -16,10 +16,10 @@ HOST_UID := $(shell id -u)
 HOST_GID := $(shell id -g)
 export FLOCI_IMAGE OLLAMA_IMAGE POSTGRES_IMAGE TOFU_IMAGE OLLAMA_MODEL OLLAMA_EMBED_MODEL HOST_UID HOST_GID
 
-.PHONY: help install dev test lint check up up-llm down nuke logs infra infra-plan infra-destroy doctor pin wait uv-check
+.PHONY: help install dev test test-integration lint check migrate migration up up-llm down nuke logs infra infra-plan infra-destroy doctor pin wait uv-check
 
 help: ## List available commands
-	@grep -hE '^[a-z-]+:.*## ' $(firstword $(MAKEFILE_LIST)) | awk -F':.*## ' '{printf "  make %-14s %s\n", $$1, $$2}'
+	@grep -hE '^[a-z-]+:.*## ' $(firstword $(MAKEFILE_LIST)) | awk -F':.*## ' '{printf "  make %-18s %s\n", $$1, $$2}'
 
 install: uv-check ## Install Python dependencies (uv sync)
 	uv sync --frozen
@@ -37,6 +37,16 @@ lint: uv-check ## Ruff, formatting, mypy and architecture contracts
 	$(UV) lint-imports
 
 check: lint test ## Everything CI runs
+
+test-integration: uv-check ## Run integration tests against the local stack (make up, make infra)
+	$(UV) pytest -m integration
+
+migrate: uv-check ## Apply database migrations (alembic upgrade head)
+	$(UV) python -m trialradar.db.migrate upgrade
+
+migration: uv-check ## Generate a migration from model changes: make migration MSG="add trials"
+	@test -n "$(MSG)" || { echo 'Usage: make migration MSG="describe the change"'; exit 1; }
+	$(UV) python -m trialradar.db.migrate revision -m "$(MSG)"
 
 up: ## Start Floci + Postgres (Bedrock returns stub responses)
 	$(COMPOSE) up -d --wait floci postgres
