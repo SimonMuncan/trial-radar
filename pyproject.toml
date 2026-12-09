@@ -86,9 +86,10 @@ forbidden_modules = [
 ]
 
 [[tool.importlinter.contracts]]
-name = "Services do not depend on web or Lambda entry points"
+name = "Services and auth do not depend on web or Lambda entry points"
 type = "forbidden"
 source_modules = [
+    "trialradar.auth",
     "trialradar.ingest",
     "trialradar.summary",
     "trialradar.agent",
