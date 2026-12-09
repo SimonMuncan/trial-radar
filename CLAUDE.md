@@ -23,15 +23,20 @@ make install     # uv sync
 make check       # ruff, format, mypy --strict, import-linter, pytest (run before every commit)
 make dev         # API on http://localhost:8000/docs with reload
 make up          # Floci + Postgres      | make up-llm: + Ollama with models
-make infra       # OpenTofu apply against Floci (runs in a container)
+make infra       # build image + OpenTofu apply against Floci; writes .env.local (incl. API_URL)
+make migrate     # Alembic upgrade from the host | make migrate-lambda: via the migrate Lambda
+make test-integration  # integration tests against the local stack (Floci, Postgres, gateway)
 make doctor      # end-to-end smoke test of the local stack
 ```
 
 ## Architecture rules
 
-- Event-driven serverless: three Lambdas from one image (`handlers/api.py`,
-  `handlers/ingest.py`, `handlers/summary.py`), API Gateway HTTP API, SQS,
-  EventBridge Scheduler, Cognito, S3 Vectors, Bedrock, PostgreSQL.
+- Event-driven serverless: Lambdas from one image (`handlers/api.py`,
+  `handlers/ingest.py`, `handlers/summary.py`, plus `handlers/migrate.py` for
+  deployments), API Gateway HTTP API, SQS, EventBridge Scheduler, Cognito,
+  S3 Vectors, Bedrock, PostgreSQL.
+- Floci runs with IAM enforcement and TLS: every Lambda role needs explicit,
+  resource-scoped permissions, or the call fails locally with AccessDenied.
 - Hexagonal inside `src/trialradar/`:
   - `domain/` is pure logic, no I/O
   - services (`ingest/`, `summary/`, `agent/`) depend only on ports in `clients/ports.py`
@@ -65,7 +70,9 @@ make doctor      # end-to-end smoke test of the local stack
 - Done: local dev environment (Floci, Postgres, Ollama, OpenTofu, smoke test),
   project skeleton with ports and stubs, architecture doc, Cognito auth (user
   pool in OpenTofu, `/auth/*` endpoints, JWKS validation, just-in-time user
-  rows, `admin` group), Alembic migrations.
+  rows, `admin` group), Alembic migrations, API on Lambda behind API Gateway
+  (JWT authorizer with access-token scope, api and migrate Lambdas with
+  least-privilege roles, content-tagged image).
 - Next: to be agreed with Simon.
 - `infra/main.tf` still holds the first-draft S3 → SQS baseline; it will be
   replaced as real resources are added.

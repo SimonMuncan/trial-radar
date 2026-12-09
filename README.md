@@ -24,8 +24,8 @@ make install           # Python dependencies (uv sync)
 make check             # lint, type checks, architecture contracts, unit tests
 
 make up                # Floci + Postgres (Bedrock returns stub responses)
-make infra             # build the Lambda image, provision Cognito, S3, SQS in Floci; writes .env.local
-make migrate           # create or upgrade the database schema (Alembic)
+make infra             # build the image; deploy Cognito, Lambdas, API Gateway to Floci; write .env.local
+make migrate           # create or upgrade the database schema (or: make migrate-lambda)
 make dev               # API on http://localhost:8000/docs with reload
 
 make test-integration  # integration tests against the local stack
@@ -43,6 +43,29 @@ make doctor
 ```
 
 `make help` lists every command.
+
+## API on Lambda + API Gateway
+
+`make infra` also deploys the API the way it runs on AWS: the image as two
+Lambdas (`api`, `migrate`) behind an API Gateway HTTP API. It prints the URL and
+writes it to `.env.local`:
+
+```bash
+make infra                          # ... API_URL=http://<apiId>.execute-api.localhost.floci.io:4566
+make migrate-lambda                 # run migrations through the migrate Lambda
+API=$(grep ^API_URL= .env.local | cut -d= -f2)
+curl $API/health                    # public
+curl $API/auth/me                   # 401 {"message":"Unauthorized"}: rejected by the gateway
+echo "$API/docs"                    # open in a browser: the same Swagger UI, through the gateway
+```
+
+- Every route except sign-up, confirm, login, refresh, `/health`, `/docs` and
+  `/openapi.json` needs an **access token**. The gateway checks it first (ID
+  tokens get 403), and FastAPI checks it again.
+- After a code change, `make infra` rebuilds the image; the Lambdas update only
+  when the image content changed.
+- The URL uses public DNS (`*.localhost.floci.io` → `127.0.0.1`), so it needs
+  internet access. `make dev` works offline.
 
 ## Authentication
 

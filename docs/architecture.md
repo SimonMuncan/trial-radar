@@ -10,7 +10,8 @@ schedule and versions it, **summary** turns each new trial version into an AI
 summary and a vector embedding, and **api** serves an authenticated FastAPI
 application with an AI agent. The three functions never call each other
 directly; they communicate through an SQS queue and share one PostgreSQL
-database.
+database. A fourth function from the same image, **migrate**, applies database
+migrations during deployment.
 
 Inside the code, the design is a pragmatic hexagonal (ports and adapters)
 architecture: business logic depends on interfaces, and every AWS or external
@@ -182,13 +183,15 @@ FastAPI, so it can move to an asynchronous worker without a rewrite.
   in `api/routers/auth.py` and the FastAPI dependencies (`current_user`,
   `require_admin`) in `api/deps.py`.
 
-#### Gateway authorizer (planned for the API Gateway phase)
+#### Gateway authorizer (`infra/apigw.tf`)
 
 Token checks run in two layers:
 
 - An API Gateway HTTP API **JWT authorizer** (issuer = Cognito issuer,
   audience = app client ID; for access tokens HTTP API checks `client_id`)
-  rejects missing or invalid tokens before the Lambda runs.
+  rejects missing or invalid tokens before the Lambda runs. The `$default`
+  route also requires the scope `aws.cognito.signin.user.admin`, which only
+  access tokens carry, so ID tokens are rejected at the gateway (403).
 - FastAPI still validates every token itself, so local development, tests and
   any invocation that bypasses the gateway behave the same. FastAPI also owns
   authorization (the `admin` group, user rows). The application never trusts
@@ -205,8 +208,14 @@ therefore runs with `FLOCI_TLS_ENABLED=true` and
 `FLOCI_SECURITY_ALLOW_PRIVATE_JWT_TARGETS=true`; tokens then carry the issuer
 `https://floci:4566/{poolId}`. Plain HTTP keeps working on the same port, so
 boto3, OpenTofu and the host-side JWKS fetch (`http://localhost:4566`) are
-unchanged. Like AWS, the authorizer also accepts ID tokens (their `aud` is the
-client ID); FastAPI rejects them.
+unchanged. Without the scope requirement the authorizer would accept ID tokens
+too (their `aud` is the client ID), on Floci as on AWS; FastAPI rejects them
+either way.
+
+Who answered is visible in the body: gateway rejections are
+`{"message": "Unauthorized"}` (401) or `{"message": "Forbidden"}` (403);
+FastAPI always answers `{"detail": ...}`. The integration tests use this to
+prove a rejected request never reached the Lambda.
 
 ## Data Flows
 
@@ -290,14 +299,42 @@ S3 Vectors index: key `{nct_id}#v{version}`; filterable metadata `phase`,
 - Locally: `make migrate` applies them; `make migration MSG="..."` generates a
   revision from model changes. An integration test fails when models and
   migrations drift apart.
-- On AWS (implemented in the deployment phase): a fourth Lambda from the same
-  image, `trialradar.handlers.migrate.handler`, runs `alembic upgrade head`. The
-  deploy pipeline invokes it explicitly **before** the new API version goes
-  live. Reserved concurrency 1, so two migrations never run at once.
+- Deployed: the migrate Lambda from the same image,
+  `trialradar.handlers.migrate.handler`, runs `alembic upgrade head` and returns
+  the head revision (`make migrate-lambda`). The deploy flow invokes it
+  explicitly **before** the new API version goes live. Reserved concurrency 1,
+  so two migrations never run at once. The handler is synchronous because
+  Alembic's environment runs its own event loop.
 - Migrations must be backward compatible (expand/contract): the running API
   version keeps working against the migrated schema. A breaking change is split
   into an expand migration (add the new shape), a deploy that uses it, and a
   later contract migration (remove the old shape).
+
+## Deployment
+
+`make infra` deploys everything from one OpenTofu configuration
+(`envs/local.tfvars` locally):
+
+1. `make image` builds the image and tags it by content ID
+   (`trialradar-app:<id>`), written to the git-ignored
+   `infra/image.auto.tfvars`. The Dockerfile's base images are pinned by digest
+   and the build has no provenance attestation, so the ID changes only when the
+   code or dependencies change, and OpenTofu updates the Lambdas only then.
+2. OpenTofu applies Cognito, the Lambdas (`infra/lambda.tf`) and the HTTP API
+   (`infra/apigw.tf`), and writes `.env.local` including `API_URL`.
+3. `make migrate-lambda` runs the migrations through the migrate Lambda.
+
+Functions (same image, different `image_config.command`):
+
+| Function | Handler | Timeout | Concurrency | Role permissions |
+|---|---|---|---|---|
+| `api` | `handlers.api.handler` | 29 s (gateway limit 30 s) | unreserved | own log group; `cognito-idp:AdminConfirmSignUp` on the pool only when `cognito_auto_confirm` (local) |
+| `migrate` | `handlers.migrate.handler` | 300 s | reserved 1 | own log group |
+
+`SignUp`, `ConfirmSignUp` and `InitiateAuth` are public Cognito operations that
+IAM does not govern, so the api role needs no permission for them (verified on
+Floci with enforcement on). Settings reach the Lambdas as `TRIALRADAR_*`
+environment variables from OpenTofu; `database_url` is a sensitive variable.
 
 ## Code Structure
 
@@ -319,7 +356,7 @@ src/trialradar/
 All Lambda functions use the same image and differ only in the handler
 command: `trialradar.handlers.api.handler`,
 `trialradar.handlers.ingest.handler`, `trialradar.handlers.summary.handler`,
-and (deployment phase) `trialradar.handlers.migrate.handler`.
+and `trialradar.handlers.migrate.handler`.
 
 Layer rules, enforced by import-linter in CI:
 
@@ -337,7 +374,9 @@ Application code is identical in both; only configuration differs.
 | Concern | Local | AWS |
 |---|---|---|
 | AWS services | Floci emulator | AWS |
-| API | `uvicorn` with reload; Lambda path tested via Floci | Lambda + HTTP API |
+| API | `uvicorn` with reload (`make dev`), and Lambda + HTTP API on Floci (`API_URL`) | Lambda + HTTP API |
+| Gateway URL | `http://{apiId}.execute-api.localhost.floci.io:4566` | `https://{apiId}.execute-api.{region}.amazonaws.com` |
+| Lambda image | local tag `trialradar-app:<content id>` | ECR image URI |
 | Database | PostgreSQL in Docker Compose | RDS for PostgreSQL (with RDS Proxy) |
 | LLM | Ollama behind Floci's Bedrock Converse proxy | Bedrock Converse |
 | Embeddings | Ollama `nomic-embed-text` (768 dims), called directly | Bedrock Titan Text Embeddings v2 (1024 dims) |
@@ -355,7 +394,7 @@ Application code is identical in both; only configuration differs.
    synchronous timeout or response streaming is needed.
 3. **Mangum as the ASGI adapter.** Pure Python, no layer or extension, works the
    same locally and on AWS.
-4. **One container image, three functions.** One build and one deploy; shared
+4. **One container image, all functions.** One build and one deploy; shared
    code needs no separate packaging.
 5. **S3 Vectors for embeddings.** Chosen to learn a vector store beyond pgvector.
    Accepted cost: two-step retrieval (vectors, then PostgreSQL) instead of a
@@ -366,7 +405,7 @@ Application code is identical in both; only configuration differs.
    messages recover on the next run.
 8. **Cognito with token validation in FastAPI.** Validation does not depend on
    the gateway, so local runs and tests behave like production. A gateway JWT
-   authorizer is added as an outer layer in the API Gateway phase.
+   authorizer is the outer layer (`infra/apigw.tf`).
 9. **Agent with a time and tool budget.** Keeps requests under the gateway
    timeout; an asynchronous job endpoint is the fallback.
 10. **OpenTofu and Floci.** Infrastructure as code that targets both the local
@@ -387,6 +426,9 @@ Application code is identical in both; only configuration differs.
 - **S3 Vectors writes** are batched (up to 500 vectors per call).
 - **Embedding dimensions differ** between local and AWS models, so the index
   dimension is a per-environment variable.
+- **Local gateway URL needs DNS.** `*.localhost.floci.io` is public DNS that
+  resolves to `127.0.0.1`; without internet access the name does not resolve.
+  `make dev` and direct Lambda invokes work offline.
 - **Floci differs from AWS.** Bedrock `InvokeModel` is always a stub, so local
   embeddings go to Ollama directly. IAM enforcement is on
   (`FLOCI_SERVICES_IAM_ENFORCEMENT_ENABLED=true`): Lambda role credentials are
