@@ -156,10 +156,15 @@ FastAPI, so it can move to an asynchronous worker without a rewrite.
 - Usernames (emails) are case-insensitive: the pool sets
   `username_configuration.case_sensitive = false`, which cannot be changed after
   the pool is created. Floci ignores this setting (it does not store it and
-  treats usernames as case-sensitive), so behavior differs locally.
+  treats usernames as case-sensitive), so the API also trims and lowercases
+  every email before calling Cognito. Local and AWS then behave the same.
 - `POST /auth/signup` returns 409 for an existing email, which reveals whether
-  an account exists. Accepted for this project; login errors stay generic
-  (`prevent_user_existence_errors` on the app client).
+  an account exists. Login answers 403 for an unconfirmed account, which
+  reveals the same. Both are accepted for this project; other login errors stay
+  generic (`prevent_user_existence_errors` on the app client).
+- Cognito calls use short timeouts (3 s connect, 5 s read, 3 attempts) to stay
+  inside the 30 s API Gateway limit. An unreachable Cognito is a 503, like an
+  unreachable JWKS.
 - `auth/` holds framework-free token validation only. The `/auth/*` routes live
   in `api/routers/auth.py` and the FastAPI dependencies (`current_user`,
   `require_admin`) in `api/deps.py`.

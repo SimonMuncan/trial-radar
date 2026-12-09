@@ -37,6 +37,12 @@ class VectorMatch:
 
 
 @dataclass(frozen=True, slots=True)
+class SignUpResult:
+    user_sub: str
+    confirmed: bool
+
+
+@dataclass(frozen=True, slots=True)
 class TokenSet:
     access_token: str
     expires_in: int
@@ -88,17 +94,61 @@ class VectorStore(Protocol):
     ) -> list[VectorMatch]: ...
 
 
-class IdentityProvider(Protocol):
-    """User sign-up and login (Cognito)."""
+class IdentityError(Exception):
+    """Base for expected identity provider failures. The message is safe to show
+    to the API caller; anything else from the provider is an internal error."""
 
-    async def sign_up(self, email: str, password: str) -> str:
-        """Create a user and return its subject (sub)."""
+    default_message = "Identity provider error."
+
+    def __init__(self, message: str | None = None) -> None:
+        super().__init__(message or self.default_message)
+
+
+class UserExistsError(IdentityError):
+    default_message = "An account with this email already exists."
+
+
+class InvalidSignUpError(IdentityError):
+    default_message = "Sign-up rejected: check the email and password requirements."
+
+
+class InvalidCodeError(IdentityError):
+    default_message = "The confirmation code is invalid or has expired."
+
+
+class InvalidCredentialsError(IdentityError):
+    default_message = "Incorrect email or password."
+
+
+class UserNotConfirmedError(IdentityError):
+    default_message = "The account is not confirmed yet."
+
+
+class UnsupportedChallengeError(IdentityError):
+    default_message = "Login requires a step this API does not support."
+
+
+class TooManyRequestsError(IdentityError):
+    default_message = "Too many requests. Try again later."
+
+
+class IdentityUnavailableError(IdentityError):
+    default_message = "The identity service is unavailable. Try again later."
+
+
+class IdentityProvider(Protocol):
+    """User sign-up and login (Cognito). Raises IdentityError subclasses."""
+
+    async def sign_up(self, email: str, password: str) -> SignUpResult:
+        """Create a user. Confirmed at once only when auto-confirm is enabled (local)."""
         ...
 
-    async def confirm(self, email: str, code: str | None = None) -> None:
-        """Confirm with an emailed code, or administratively when code is None (local only)."""
+    async def confirm(self, email: str, code: str) -> None:
+        """Confirm a user with the code sent by email."""
         ...
 
     async def login(self, email: str, password: str) -> TokenSet: ...
 
-    async def refresh(self, refresh_token: str) -> TokenSet: ...
+    async def refresh(self, refresh_token: str) -> TokenSet:
+        """New access and ID tokens. Cognito does not rotate the refresh token."""
+        ...

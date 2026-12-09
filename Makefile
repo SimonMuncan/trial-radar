@@ -12,6 +12,13 @@ OLLAMA_EMBED_MODEL ?= nomic-embed-text
 TOFU               := $(COMPOSE) run --rm tofu
 TOFU_VARS          := -var-file=envs/local.tfvars
 
+# boto3 in make targets talks to Floci with dummy credentials, never real AWS.
+# Values already set in the environment win.
+export AWS_ENDPOINT_URL      ?= $(FLOCI_URL)
+export AWS_DEFAULT_REGION    ?= eu-central-1
+export AWS_ACCESS_KEY_ID     ?= test
+export AWS_SECRET_ACCESS_KEY ?= test
+
 HOST_UID := $(shell id -u)
 HOST_GID := $(shell id -g)
 export FLOCI_IMAGE OLLAMA_IMAGE POSTGRES_IMAGE TOFU_IMAGE OLLAMA_MODEL OLLAMA_EMBED_MODEL HOST_UID HOST_GID
