@@ -24,7 +24,7 @@ HOST_UID := $(shell id -u)
 HOST_GID := $(shell id -g)
 export FLOCI_IMAGE FLOCI_UI_IMAGE OLLAMA_IMAGE POSTGRES_IMAGE TOFU_IMAGE OLLAMA_MODEL OLLAMA_EMBED_MODEL HOST_UID HOST_GID
 
-.PHONY: help install dev test test-integration lint check migrate migration admin image up up-llm up-ui down nuke logs infra infra-plan infra-destroy doctor pin wait uv-check
+.PHONY: help install dev test test-integration lint check migrate migration migrate-lambda admin image up up-llm up-ui down nuke logs infra infra-plan infra-destroy doctor pin wait uv-check
 
 help: ## List available commands
 	@grep -hE '^[a-z-]+:.*## ' $(firstword $(MAKEFILE_LIST)) | awk -F':.*## ' '{printf "  make %-18s %s\n", $$1, $$2}'
@@ -55,6 +55,9 @@ migrate: uv-check ## Apply database migrations (alembic upgrade head)
 migration: uv-check ## Generate a migration from model changes: make migration MSG="add trials"
 	@test -n "$(MSG)" || { echo 'Usage: make migration MSG="describe the change"'; exit 1; }
 	$(UV) python -m trialradar.db.migrate revision -m "$(MSG)"
+
+migrate-lambda: uv-check ## Run migrations through the migrate Lambda (as the deploy flow will)
+	@$(UV) python scripts/invoke_lambda.py $$($(TOFU) output -raw migrate_function_name 2>/dev/null)
 
 admin: uv-check ## Add a user to the Cognito admin group: make admin EMAIL=you@example.com
 	@test -n "$(EMAIL)" || { echo 'Usage: make admin EMAIL=you@example.com'; exit 1; }

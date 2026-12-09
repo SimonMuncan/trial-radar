@@ -37,3 +37,15 @@ variable "image_uri" {
   description = "Lambda container image. Locally a content-ID tag written by `make image` (infra/image.auto.tfvars); on AWS an ECR image URI."
   type        = string
 }
+
+variable "database_url" {
+  description = "PostgreSQL URL for the Lambdas (TRIALRADAR_DATABASE_URL). Locally the Compose database; on AWS its source is still open (docs/architecture.md)."
+  type        = string
+  sensitive   = true
+}
+
+variable "cognito_auto_confirm" {
+  description = "Confirm sign-ups without an emailed code. Local only: also grants the api role cognito-idp:AdminConfirmSignUp."
+  type        = bool
+  default     = false
+}

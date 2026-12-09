@@ -20,6 +20,8 @@ provider "aws" {
     content {
       cognitoidp     = endpoints.value
       iam            = endpoints.value
+      lambda         = endpoints.value
+      logs           = endpoints.value
       s3             = endpoints.value
       secretsmanager = endpoints.value
       ses            = endpoints.value

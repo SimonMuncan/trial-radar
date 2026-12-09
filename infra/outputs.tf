@@ -32,6 +32,14 @@ output "env_local" {
     TRIALRADAR_COGNITO_CLIENT_ID=${aws_cognito_user_pool_client.api.id}
     TRIALRADAR_COGNITO_ISSUER=${local.cognito_issuer}
     TRIALRADAR_COGNITO_JWKS_URL=${var.host_aws_endpoint}/${aws_cognito_user_pool.users.id}/.well-known/jwks.json
-    TRIALRADAR_COGNITO_AUTO_CONFIRM=true
+    TRIALRADAR_COGNITO_AUTO_CONFIRM=${var.cognito_auto_confirm}
   EOT
+}
+
+output "api_function_name" {
+  value = aws_lambda_function.api.function_name
+}
+
+output "migrate_function_name" {
+  value = aws_lambda_function.migrate.function_name
 }
