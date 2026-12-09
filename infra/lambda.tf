@@ -116,6 +116,13 @@ resource "aws_lambda_function" "api" {
     command = ["trialradar.handlers.api.handler"]
   }
 
+  logging_config {
+    log_format            = "JSON"
+    log_group             = aws_cloudwatch_log_group.api.name
+    application_log_level = var.log_level
+    system_log_level      = "INFO" # keeps the REPORT line: duration, memory, init
+  }
+
   environment {
     variables = local.api_environment
   }
@@ -136,6 +143,13 @@ resource "aws_lambda_function" "migrate" {
 
   image_config {
     command = ["trialradar.handlers.migrate.handler"]
+  }
+
+  logging_config {
+    log_format            = "JSON"
+    log_group             = aws_cloudwatch_log_group.migrate.name
+    application_log_level = var.log_level
+    system_log_level      = "INFO"
   }
 
   environment {

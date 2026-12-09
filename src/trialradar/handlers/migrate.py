@@ -8,12 +8,9 @@ own event loop, so this handler must not run inside one (see db.migrate.upgrade)
 A failed migration raises, so the invocation reports a FunctionError.
 """
 
-import logging
 from typing import Any
 
 from trialradar.db.migrate import head_revision, upgrade
-
-logging.getLogger("alembic").setLevel(logging.INFO)
 
 
 def handler(event: Any, context: Any) -> dict[str, str | None]:

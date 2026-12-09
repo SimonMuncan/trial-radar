@@ -49,3 +49,14 @@ variable "cognito_auto_confirm" {
   type        = bool
   default     = false
 }
+
+variable "log_level" {
+  description = "Application log level of the Lambdas (JSON logs; docs/architecture.md, Logging)."
+  type        = string
+  default     = "INFO"
+
+  validation {
+    condition     = contains(["TRACE", "DEBUG", "INFO", "WARN", "ERROR", "FATAL"], var.log_level)
+    error_message = "log_level must be one of TRACE, DEBUG, INFO, WARN, ERROR, FATAL."
+  }
+}
