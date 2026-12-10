@@ -32,6 +32,7 @@ make up          # Floci + Postgres      | make up-llm: + Ollama with models
 make infra       # build image + OpenTofu apply against Floci; writes .env.local (incl. API_URL)
 make migrate     # Alembic upgrade from the host | make migrate-lambda: via the migrate Lambda
 make test-integration  # integration tests against the local stack (Floci, Postgres, gateway)
+make test-live   # contract tests against the public ClinicalTrials.gov API (needs internet)
 make doctor      # end-to-end smoke test of the local stack
 ```
 
@@ -69,6 +70,8 @@ make doctor      # end-to-end smoke test of the local stack
 - New behavior comes with unit tests; integration tests are marked `integration`
   and run against the local stack.
 - `.env` holds only pinned image digests and is committed.
+- Migrations: a committed migration may be edited only while it is not pushed;
+  once pushed, every change is a new migration.
 
 ## Workflow
 
