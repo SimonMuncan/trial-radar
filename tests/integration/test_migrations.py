@@ -25,6 +25,7 @@ SCHEMA_QUERIES = {
 USERS_REVISION = "011bd1730a07"
 TOPICS_REVISION = "03ba460dbaf7"
 NULLABLE_STATUS_REVISION = "f5e0e8659981"
+FROZEN_QUERY_REVISION = "9b5c32b69bae"
 
 TOPICS = {
     "tables": {"users", "topics", "bundles", "bundle_topics", "user_topics", "user_bundles"},
@@ -34,11 +35,13 @@ TOPICS = {
     "set_updated_at": {"set_updated_at"},
 }
 
-HEAD = {
+TRIALS = {
     **TOPICS,
     "tables": TOPICS["tables"] | {"trials", "trial_topics", "trial_versions", "sync_runs"},
     "triggers": TOPICS["triggers"] | {"trials_set_updated_at"},
 }
+
+HEAD = {**TRIALS, "tables": TRIALS["tables"] | {"sync_run_trials"}}
 
 USERS_ONLY = {
     "tables": {"users"},
@@ -79,6 +82,9 @@ def test_upgrade_downgrade_upgrade_round_trip(empty_database_url: str) -> None:
 def test_each_revision_downgrades_only_its_own_objects(empty_database_url: str) -> None:
     upgrade(empty_database_url)
     config = alembic_config(empty_database_url)
+
+    command.downgrade(config, FROZEN_QUERY_REVISION)
+    assert schema(empty_database_url) == TRIALS
 
     command.downgrade(config, TOPICS_REVISION)
     assert schema(empty_database_url) == TOPICS
