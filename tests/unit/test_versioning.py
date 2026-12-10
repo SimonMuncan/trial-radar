@@ -14,6 +14,7 @@ from trialradar.domain.versioning import (
     content_hash,
     decide_version,
     normalize,
+    snapshot,
     topic_ids,
     trial_facts,
 )
@@ -232,20 +233,33 @@ def test_key_order_does_not_change_the_hash(study: dict[str, Any], seed: int) ->
     assert study_hash(shuffled) == study_hash(study)
 
 
-@pytest.mark.parametrize(
-    ("module", "field"),
-    [
-        ("contactsLocationsModule", "locations"),
-        ("conditionsModule", "conditions"),
-        ("conditionsModule", "keywords"),
-    ],
-)
+SET_LIKE_LISTS = [
+    ("contactsLocationsModule", "locations"),
+    ("conditionsModule", "conditions"),
+    ("conditionsModule", "keywords"),
+]
+
+# Only fixtures with at least two items can show that order does not matter;
+# the others are not collected (rather than skipped).
+SHUFFLE_CASES = [
+    pytest.param(nct_id, module, field, id=f"{nct_id}-{field}")
+    for module, field in SET_LIKE_LISTS
+    for nct_id in NCT_IDS
+    if len(protocol(load(nct_id)).get(module, {}).get(field) or []) >= 2
+]
+
+
+def test_every_set_like_list_has_a_fixture_to_shuffle() -> None:
+    covered = {case.values[2] for case in SHUFFLE_CASES}
+    assert covered == {field for _, field in SET_LIKE_LISTS}
+
+
+@pytest.mark.parametrize(("nct_id", "module", "field"), SHUFFLE_CASES)
 def test_order_of_set_like_lists_does_not_change_the_hash(
-    study: dict[str, Any], module: str, field: str
+    nct_id: str, module: str, field: str
 ) -> None:
-    values = protocol(study).get(module, {}).get(field)
-    if not values or len(values) < 2:
-        pytest.skip(f"no {field} to shuffle")
+    study = load(nct_id)
+    values = protocol(study)[module][field]
     shuffled = copy.deepcopy(study)
     random.Random(7).shuffle(protocol(shuffled)[module][field])
     assert protocol(shuffled)[module][field] != values
@@ -546,3 +560,33 @@ def test_a_real_study_with_null_derived_and_contacts_sections() -> None:
     assert facts.countries == ()
     assert facts.overall_status == "COMPLETED"
     assert normalize(study)["protocolSection"]["contactsLocationsModule"] is None
+
+
+# snapshot
+
+
+def test_snapshot_bundles_what_storage_needs(study: dict[str, Any]) -> None:
+    result = snapshot(study)
+
+    assert result.nct_id == protocol(study)["identificationModule"]["nctId"]
+    assert result.normalized == normalize(study)
+    assert result.content_hash == study_hash(study)
+    assert result.facts == trial_facts(study)
+    assert result.topic_ids == topic_ids(study)
+    assert result.derived == study["derivedSection"]
+
+
+@pytest.mark.parametrize("nct_id", [None, "", "NCT123", "nct01711359", 1711359])
+def test_snapshot_rejects_a_study_without_a_valid_nct_id(nct_id: Any) -> None:
+    study = load("NCT07231211")
+    protocol(study)["identificationModule"]["nctId"] = nct_id
+
+    with pytest.raises(ValueError):
+        snapshot(study)
+
+
+def test_snapshot_without_derived_section() -> None:
+    study = load("NCT07231211")
+    study["derivedSection"] = None
+
+    assert snapshot(study).derived is None

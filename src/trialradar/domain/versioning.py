@@ -38,6 +38,7 @@ Any value in the source JSON may be null, so lookups use `x.get(key) or {}`
 
 import hashlib
 import json
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date
@@ -199,4 +200,38 @@ def trial_facts(study: Mapping[str, Any]) -> TrialFacts:
             )
         ),
         last_update_posted=_full_date((status.get("lastUpdatePostDateStruct") or {}).get("date")),
+    )
+
+
+@dataclass(frozen=True, slots=True)
+class TrialSnapshot:
+    """Everything storage needs from one fetched study, computed without I/O."""
+
+    nct_id: str
+    normalized: dict[str, Any]
+    content_hash: str
+    facts: TrialFacts
+    topic_ids: frozenset[str]
+    # The source's derivedSection, stored beside the trial (never hashed).
+    derived: dict[str, Any] | None
+
+
+NCT_ID_PATTERN = re.compile(r"NCT\d{8}")
+
+
+def snapshot(study: Mapping[str, Any]) -> TrialSnapshot:
+    """Prepare a study for storage. Raises ValueError without a valid NCT ID."""
+    identification = (study.get("protocolSection") or {}).get("identificationModule") or {}
+    nct_id = identification.get("nctId")
+    if not isinstance(nct_id, str) or not NCT_ID_PATTERN.fullmatch(nct_id):
+        raise ValueError(f"study without a valid NCT ID: {nct_id!r}")
+    normalized = normalize(study)
+    derived = study.get("derivedSection")
+    return TrialSnapshot(
+        nct_id=nct_id,
+        normalized=normalized,
+        content_hash=content_hash(normalized),
+        facts=trial_facts(study),
+        topic_ids=topic_ids(study),
+        derived=dict(derived) if isinstance(derived, Mapping) else None,
     )
