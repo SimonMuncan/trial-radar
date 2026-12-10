@@ -194,3 +194,37 @@ async def test_a_drifted_tracked_trial_is_refetched_by_the_backfill(factory: Fac
     assert derived == recoded["derivedSection"]
     assert versions == [1], "MeSH is not hashed: no new version"
     assert source.calls[-1] == (TrialQuery(nct_ids=("NCT01711359",)), None)
+
+
+async def test_plan_daily_twice_in_a_row_starts_nothing_twice(factory: Factory) -> None:
+    """A Scheduler retry or a `make plan` next to the scheduled one is harmless."""
+    async with factory() as session:
+        await session.execute(insert(Topic).values(mesh_id="D006073", term="Gout"))
+        user_id = await session.scalar(insert(User).values(cognito_sub="sub-2").returning(User.id))
+        await session.execute(insert(UserTopic).values(user_id=user_id, mesh_id="D006073"))
+        await session.execute(insert(PendingFetch).values(nct_id="NCT01711359", reason="missing"))
+        await session.commit()
+    await add_succeeded(factory, "first_load", RA, datetime(2026, 12, 9, 6, tzinfo=UTC))
+    queue = ListQueue()
+    service = IngestService(ScriptedSource(), SqlSyncRepository(factory), queue, LIMITS)
+
+    first = await service.plan_daily()
+    runs_after_first = await running_runs(factory)
+    sent_after_first = list(queue.sent)
+    second = await service.plan_daily()
+
+    assert (first.first_loads, first.daily_started, first.catalog_started) == (1, True, True)
+    assert first.backfill_started
+    assert sorted(runs_after_first) == ["backfill", "catalog", "daily", "first_load:D006073"]
+    assert (second.resumed, second.first_loads) == (0, 0)
+    assert not (second.daily_started or second.catalog_started or second.backfill_started)
+    assert await running_runs(factory) == runs_after_first
+    assert queue.sent == sent_after_first, "no message sent twice"
+
+
+async def running_runs(factory: Factory) -> list[str]:
+    async with factory() as session:
+        rows = await session.execute(
+            select(SyncRun.kind, SyncRun.topic_id).where(SyncRun.status == "running")
+        )
+        return sorted(f"{kind}:{topic}" if topic else kind for kind, topic in rows)
