@@ -11,6 +11,7 @@ against Floci and on AWS.
 from functools import lru_cache
 from typing import Literal
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -40,6 +41,19 @@ class Settings(BaseSettings):
     # Cost guard: a topic whose study_count (all statuses, incl. narrower terms)
     # exceeds it cannot be followed directly.
     topic_max_studies: int = 25_000
+
+    # ClinicalTrials.gov API v2 (no key; public rate limit applies)
+    ctgov_base_url: str = "https://clinicaltrials.gov/api/v2"
+    # Studies per page: the unit of work of one ingest invocation. The API's
+    # maximum is 1,000; a full page is ~18 MB of JSON.
+    ctgov_page_size: int = Field(default=1_000, ge=1, le=1_000)
+    # Per attempt. A full page takes ~2 s; the rest is headroom.
+    ctgov_timeout_seconds: float = Field(default=30.0, gt=0)
+    # Attempts per page on timeouts, 429 and 5xx, and the total time spent
+    # waiting between them. Worst case per page: attempts x timeout + budget,
+    # which must stay well below the ingest function timeout.
+    ctgov_max_attempts: int = Field(default=3, ge=1)
+    ctgov_retry_budget_seconds: float = Field(default=20.0, ge=0)
 
     # Messaging and storage
     summary_queue_url: str = ""

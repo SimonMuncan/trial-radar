@@ -42,7 +42,10 @@ packages = ["src/trialradar"]
 testpaths = ["tests"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
-markers = ["integration: requires the local stack (make up)"]
+markers = [
+    "integration: requires the local stack (make up)",
+    "live: calls the public ClinicalTrials.gov API (needs internet)",
+]
 addopts = "-m 'not integration'"
 
 [tool.ruff]

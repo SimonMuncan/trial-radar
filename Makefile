@@ -24,7 +24,7 @@ HOST_UID := $(shell id -u)
 HOST_GID := $(shell id -g)
 export FLOCI_IMAGE FLOCI_UI_IMAGE OLLAMA_IMAGE POSTGRES_IMAGE TOFU_IMAGE OLLAMA_MODEL OLLAMA_EMBED_MODEL HOST_UID HOST_GID
 
-.PHONY: help install dev test test-integration lint check migrate migration migrate-lambda admin image up up-llm up-ui down nuke logs infra infra-plan infra-destroy doctor pin wait uv-check
+.PHONY: help install dev test test-integration test-live lint check migrate migration migrate-lambda admin image up up-llm up-ui down nuke logs infra infra-plan infra-destroy doctor pin wait uv-check
 
 help: ## List available commands
 	@grep -hE '^[a-z-]+:.*## ' $(firstword $(MAKEFILE_LIST)) | awk -F':.*## ' '{printf "  make %-18s %s\n", $$1, $$2}'
@@ -46,8 +46,11 @@ lint: uv-check ## Ruff, formatting, mypy and architecture contracts
 
 check: lint test ## Everything CI runs
 
-test-integration: uv-check ## Run integration tests against the local stack (make up, make infra)
-	$(UV) pytest -m integration
+test-integration: uv-check ## Run integration tests against the local stack (make up, make infra); no internet
+	$(UV) pytest -m "integration and not live"
+
+test-live: uv-check ## Run contract tests against the public ClinicalTrials.gov API (needs internet)
+	$(UV) pytest -m live
 
 migrate: uv-check ## Apply database migrations (alembic upgrade head)
 	$(UV) python -m trialradar.db.migrate upgrade
