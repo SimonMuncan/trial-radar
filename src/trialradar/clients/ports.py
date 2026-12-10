@@ -8,10 +8,14 @@ All I/O is async. boto3 is synchronous, so AWS adapters wrap its calls in
 `asyncio.to_thread` to keep the event loop free.
 """
 
+import enum
+import uuid
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
-from datetime import date
-from typing import Any, Protocol
+from datetime import date, datetime
+from typing import Any, Literal, Protocol
+
+from trialradar.domain.versioning import TrialSnapshot
 
 
 @dataclass(frozen=True, slots=True)
@@ -78,6 +82,140 @@ class TrialPage:
     next_page_token: str | None
     # The total number of matching studies; only on the first page.
     total_count: int | None
+
+
+RunKind = Literal["first_load", "daily", "catalog"]
+
+
+@dataclass(frozen=True, slots=True)
+class SyncRun:
+    """A sync run as stored: its frozen query and its page checkpoint."""
+
+    id: uuid.UUID
+    kind: RunKind
+    topic_id: str | None
+    status: Literal["running", "succeeded", "failed"]
+    query: TrialQuery
+    started_at: datetime
+    heartbeat_at: datetime
+    next_page_seq: int
+    page_token: str | None
+    total_count: int | None
+    fetched: int
+    new_versions: int
+
+
+class KeepRule(enum.Enum):
+    """Which fetched trials a page stores."""
+
+    # Every trial (first load of a topic, reconciliation by NCT ID).
+    ALL = "all"
+    # Trials already tracked, or mapping to a followed topic (daily run).
+    FOLLOWED_OR_TRACKED = "followed_or_tracked"
+
+
+@dataclass(frozen=True, slots=True)
+class FinishedRun:
+    run: SyncRun
+    # Distinct trials the run fetched (stored or skipped), however often a
+    # trial appeared: compare with run.total_count.
+    distinct_trials: int
+
+
+@dataclass(frozen=True, slots=True)
+class SavePageResult:
+    # False when the run was no longer at this page (duplicate or stale
+    # message) or no longer running; nothing was written.
+    applied: bool
+    stored: int = 0
+    new_versions: int = 0
+    # Fetched but not stored (KeepRule.FOLLOWED_OR_TRACKED).
+    skipped: int = 0
+    # Set when this was the last page: the run finished in the same transaction.
+    finished: FinishedRun | None = None
+
+
+class SyncAlreadyRunning(Exception):
+    """A run of this topic (first load) or global kind is already running."""
+
+
+class SyncRepository(Protocol):
+    """Sync runs, trials and their versions. Every method is one transaction."""
+
+    async def start_run(
+        self, kind: RunKind, topic_id: str | None, query: TrialQuery, stale_before: datetime
+    ) -> SyncRun:
+        """Start a run with its frozen query. A running run of the same topic or
+        global kind whose heartbeat is older than `stale_before` is marked failed
+        first. Raises SyncAlreadyRunning when a live one exists."""
+        ...
+
+    async def get_run(self, run_id: uuid.UUID) -> SyncRun | None: ...
+
+    async def save_page(
+        self,
+        run_id: uuid.UUID,
+        page_seq: int,
+        snapshots: Sequence[TrialSnapshot],
+        *,
+        next_page_token: str | None,
+        total_count: int | None,
+        keep: KeepRule,
+    ) -> SavePageResult:
+        """Store a page and advance the checkpoint, atomically, if the run is
+        running and at `page_seq`; otherwise write nothing. Without a next page
+        token this is the last page and the run finishes in the same
+        transaction (see finish_run), so a run never sits at a checkpoint whose
+        missing token could be mistaken for "start from the first page"."""
+        ...
+
+    async def restart_run(self, run_id: uuid.UUID, page_seq: int) -> bool:
+        """After an invalid page token: the next page is a first page again
+        (no token), under the next page_seq. False if not at `page_seq`."""
+        ...
+
+    async def finish_run(self, run_id: uuid.UUID) -> FinishedRun | None:
+        """Mark a running run succeeded; a first load also sets its topic's
+        loaded_at to the run's start. Returns the distinct trials it saw (the
+        per-run record is deleted), or None if it was not running."""
+        ...
+
+    async def fail_run(self, run_id: uuid.UUID, error: str) -> bool:
+        """Mark a running run failed with its error. False if not running."""
+        ...
+
+    async def daily_watermark(self) -> datetime | None:
+        """Start of the last successful daily run, else of the earliest
+        successful first load, else None (nothing loaded yet)."""
+        ...
+
+    async def followed_topic_ids(self) -> frozenset[str]: ...
+
+    async def topics_to_load(self) -> list[str]:
+        """Followed topics never loaded (loaded_at IS NULL) with no running run."""
+        ...
+
+    async def claim_stale_runs(self, stale_before: datetime) -> list[SyncRun]:
+        """Running runs whose heartbeat is older than `stale_before`, claimed for
+        resuming: their heartbeat is set to now in the same statement, so two
+        planners never resume the same run and a new start does not take it
+        over."""
+        ...
+
+
+@dataclass(frozen=True, slots=True)
+class PageTask:
+    """One message on the ingest queue: fetch and store page `page_seq` of a run.
+    The page token is not in the message: the run's checkpoint holds it."""
+
+    sync_run_id: uuid.UUID
+    page_seq: int
+
+
+class IngestQueue(Protocol):
+    """The ingest queue (SQS); its consumer is IngestService.handle_page."""
+
+    async def send_page(self, task: PageTask) -> None: ...
 
 
 @dataclass(frozen=True, slots=True)

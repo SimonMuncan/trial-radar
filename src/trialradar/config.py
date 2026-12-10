@@ -8,10 +8,11 @@ AWS_DEFAULT_REGION and the credential chain itself, so the same code runs locall
 against Floci and on AWS.
 """
 
+import math
 from functools import lru_cache
-from typing import Literal
+from typing import Literal, Self
 
-from pydantic import Field
+from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -42,6 +43,28 @@ class Settings(BaseSettings):
     # exceeds it cannot be followed directly.
     topic_max_studies: int = 25_000
 
+    # A running sync run whose heartbeat (last saved page) is older than this is
+    # stale: the daily plan resumes it from its checkpoint, and a new start of
+    # the same topic or kind takes it over. Rule: it must exceed the ingest
+    # queue's visibility timeout x maxReceiveCount (1,080 s x 5 = 5,400 s), the
+    # longest SQS keeps retrying one page before the DLQ; otherwise a page that
+    # is still being retried would look dead and run twice.
+    sync_stale_after_seconds: int = Field(default=7_200, gt=0)
+
+    # A duplicate of a run's last saved page re-sends the next page's message
+    # (it may have been lost when the function died between commit and send),
+    # but only once the run has been quiet this long: otherwise every ordinary
+    # duplicate would double the rest of the chain. Must exceed the worst case
+    # of one page (~110 s) and stay below the queue's visibility timeout.
+    sync_resend_after_seconds: int = Field(default=300, gt=0)
+    # Page limits per run kind (a run's restarts count): a runaway chain fails
+    # instead of paging forever. A first load holds at most topic_max_studies
+    # trials (25 pages of 1,000) and must survive one restart from its last
+    # page, so its limit is checked below to be at least twice that; a day has
+    # ~1,250 updates.
+    sync_max_pages_first_load: int = Field(default=60, gt=0)
+    sync_max_pages_daily: int = Field(default=60, gt=0)
+
     # ClinicalTrials.gov API v2 (no key; public rate limit applies)
     ctgov_base_url: str = "https://clinicaltrials.gov/api/v2"
     # Studies per page: the unit of work of one ingest invocation. The API's
@@ -69,6 +92,19 @@ class Settings(BaseSettings):
     # Agent budget (keeps API requests under the 30 s HTTP API limit)
     agent_time_budget_seconds: float = 25.0
     agent_max_tool_calls: int = 4
+
+    @model_validator(mode="after")
+    def _first_load_fits_its_page_limit(self) -> Self:
+        pages = math.ceil(self.topic_max_studies / self.ctgov_page_size)
+        # One full restart (an invalid token on the last page) re-reads every page.
+        required = 2 * pages
+        if self.sync_max_pages_first_load < required:
+            raise ValueError(
+                f"sync_max_pages_first_load ({self.sync_max_pages_first_load}) must be at "
+                f"least {required}: {pages} pages of {self.ctgov_page_size} for "
+                f"topic_max_studies ({self.topic_max_studies}), twice for one restart"
+            )
+        return self
 
     @property
     def jwks_url(self) -> str:
