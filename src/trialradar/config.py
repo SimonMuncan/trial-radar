@@ -36,6 +36,11 @@ class Settings(BaseSettings):
     cognito_auto_confirm: bool = False
     admin_group: str = "admin"
 
+    # Ingestion
+    # Cost guard: a topic whose study_count (all statuses, incl. narrower terms)
+    # exceeds it cannot be followed directly.
+    topic_max_studies: int = 25_000
+
     # Messaging and storage
     summary_queue_url: str = ""
     vector_bucket: str = ""
