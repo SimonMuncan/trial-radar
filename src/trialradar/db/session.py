@@ -40,6 +40,11 @@ def _session_factory() -> async_sessionmaker[AsyncSession]:
     return async_sessionmaker(bind=get_engine(), expire_on_commit=False)
 
 
+def get_session_factory() -> async_sessionmaker[AsyncSession]:
+    """Sessions for adapters that manage their own transactions (db.sync)."""
+    return _session_factory()
+
+
 @asynccontextmanager
 async def session_scope() -> AsyncIterator[AsyncSession]:
     """Transactional scope: commit on success, roll back on error."""
