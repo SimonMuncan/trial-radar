@@ -101,10 +101,16 @@ def email() -> Iterator[str]:
         cognito.admin_delete_user(UserPoolId=get_settings().cognito_user_pool_id, Username=address)
 
 
-def test_migrate_lambda_reports_the_head_revision() -> None:
+def test_migrate_lambda_reports_the_head_revision_and_seeds_presets() -> None:
+    from trialradar.bundles.presets import PRESETS
     from trialradar.db.migrate import head_revision
 
-    assert invoke(MIGRATE_FUNCTION, {}) == {"status": "ok", "revision": head_revision()}
+    result = invoke(MIGRATE_FUNCTION, {})
+
+    assert result["status"] == "ok"
+    assert result["revision"] == head_revision()
+    # All presets on a fresh database, none once they exist (insert-only seed).
+    assert result["bundles_seeded"] in {0, len(PRESETS)}
 
 
 def test_api_lambda_serves_health() -> None:

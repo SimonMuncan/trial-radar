@@ -1,4 +1,5 @@
-"""Lambda entry point that applies database migrations (alembic upgrade head).
+"""Lambda entry point that applies database migrations (alembic upgrade head)
+and then inserts missing bundle presets.
 
 Invoked explicitly by the deploy flow (`make migrate-lambda` locally) before a new
 API version goes live; reserved concurrency 1 keeps two runs from overlapping.
@@ -10,9 +11,10 @@ A failed migration raises, so the invocation reports a FunctionError.
 
 from typing import Any
 
-from trialradar.db.migrate import head_revision, upgrade
+from trialradar.db.migrate import head_revision, seed, upgrade
 
 
-def handler(event: Any, context: Any) -> dict[str, str | None]:
+def handler(event: Any, context: Any) -> dict[str, str | int | None]:
     upgrade()
-    return {"status": "ok", "revision": head_revision()}
+    seeded = seed()
+    return {"status": "ok", "revision": head_revision(), "bundles_seeded": seeded}
