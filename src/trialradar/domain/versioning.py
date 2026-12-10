@@ -219,12 +219,17 @@ class TrialSnapshot:
 NCT_ID_PATTERN = re.compile(r"NCT\d{8}")
 
 
-def snapshot(study: Mapping[str, Any]) -> TrialSnapshot:
-    """Prepare a study for storage. Raises ValueError without a valid NCT ID."""
+def _nct_id(study: Mapping[str, Any]) -> str:
     identification = (study.get("protocolSection") or {}).get("identificationModule") or {}
     nct_id = identification.get("nctId")
     if not isinstance(nct_id, str) or not NCT_ID_PATTERN.fullmatch(nct_id):
         raise ValueError(f"study without a valid NCT ID: {nct_id!r}")
+    return nct_id
+
+
+def snapshot(study: Mapping[str, Any]) -> TrialSnapshot:
+    """Prepare a study for storage. Raises ValueError without a valid NCT ID."""
+    nct_id = _nct_id(study)
     normalized = normalize(study)
     derived = study.get("derivedSection")
     return TrialSnapshot(
@@ -235,3 +240,28 @@ def snapshot(study: Mapping[str, Any]) -> TrialSnapshot:
         topic_ids=topic_ids(study),
         derived=dict(derived) if isinstance(derived, Mapping) else None,
     )
+
+
+@dataclass(frozen=True, slots=True)
+class CatalogEntry:
+    """One study of the weekly catalog scan: its NCT ID and the topics it maps
+    to, with their terms. The keys are exactly topic_ids(study)."""
+
+    nct_id: str
+    # MeSH id -> term, for the condition descriptors and their ancestors.
+    topics: Mapping[str, str]
+
+
+def catalog_entry(study: Mapping[str, Any]) -> CatalogEntry:
+    """A catalog page's study (NCT ID and condition MeSH only). Raises
+    ValueError without a valid NCT ID. A term missing in the source falls
+    back to the MeSH id."""
+    nct_id = _nct_id(study)
+    derived = study.get("derivedSection") or {}
+    browse = derived.get("conditionBrowseModule") or {}
+    topics: dict[str, str] = {}
+    for term in [*(browse.get("meshes") or []), *(browse.get("ancestors") or [])]:
+        if isinstance(term, dict) and term.get("id"):
+            mesh_id = str(term["id"])
+            topics[mesh_id] = str(term.get("term") or topics.get(mesh_id) or mesh_id)
+    return CatalogEntry(nct_id=nct_id, topics=topics)

@@ -11,6 +11,7 @@ import pytest
 
 from trialradar.domain.versioning import (
     HASH_VERSION,
+    catalog_entry,
     content_hash,
     decide_version,
     normalize,
@@ -590,3 +591,46 @@ def test_snapshot_without_derived_section() -> None:
     study["derivedSection"] = None
 
     assert snapshot(study).derived is None
+
+
+# Catalog entries
+
+
+def test_a_catalog_entry_maps_to_the_same_topics_as_the_snapshot(
+    study: dict[str, Any],
+) -> None:
+    entry = catalog_entry(study)
+
+    assert entry.nct_id == protocol(study)["identificationModule"]["nctId"]
+    assert frozenset(entry.topics) == topic_ids(study)
+
+
+def test_a_catalog_entry_carries_terms_of_meshes_and_ancestors() -> None:
+    entry = catalog_entry(
+        {
+            "protocolSection": {"identificationModule": {"nctId": "NCT00651235"}},
+            "derivedSection": {
+                "conditionBrowseModule": {
+                    "meshes": [{"id": "D008382", "term": "Marfan Syndrome"}],
+                    "ancestors": [{"id": "D001847", "term": "Bone Diseases"}, {"id": "D009140"}],
+                }
+            },
+        }
+    )
+
+    assert entry.topics == {
+        "D008382": "Marfan Syndrome",
+        "D001847": "Bone Diseases",
+        "D009140": "D009140",
+    }
+
+
+def test_a_catalog_entry_without_mesh_has_no_topics() -> None:
+    entry = catalog_entry({"protocolSection": {"identificationModule": {"nctId": "NCT07231211"}}})
+
+    assert entry.topics == {}
+
+
+def test_a_catalog_entry_needs_a_valid_nct_id() -> None:
+    with pytest.raises(ValueError):
+        catalog_entry({"protocolSection": {"identificationModule": {"nctId": "x"}}})
