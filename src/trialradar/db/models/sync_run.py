@@ -22,8 +22,9 @@ from trialradar.db.models.base import Base
 class SyncRun(Base):
     """One sync. Its id is the correlation id on every log line.
 
-    A first load syncs one topic (`topic_id`); the daily and catalog runs are
-    global and have no topic.
+    A first load syncs one topic (`topic_id`); the daily, catalog and backfill
+    runs are global and have no topic. A backfill fetches the NCT IDs frozen in
+    its query, in batches.
 
     A run advances one API page per message: `next_page_seq` and `page_token`
     are its checkpoint, `heartbeat_at` tells reconciliation it is still moving.
@@ -31,7 +32,7 @@ class SyncRun(Base):
 
     __tablename__ = "sync_runs"
     __table_args__ = (
-        CheckConstraint("kind IN ('first_load', 'daily', 'catalog')", name="kind"),
+        CheckConstraint("kind IN ('first_load', 'daily', 'catalog', 'backfill')", name="kind"),
         CheckConstraint("status IN ('running', 'succeeded', 'failed')", name="status"),
         CheckConstraint(
             "(kind = 'first_load') = (topic_id IS NOT NULL)", name="topic_only_for_first_load"

@@ -26,6 +26,7 @@ USERS_REVISION = "011bd1730a07"
 TOPICS_REVISION = "03ba460dbaf7"
 NULLABLE_STATUS_REVISION = "f5e0e8659981"
 FROZEN_QUERY_REVISION = "9b5c32b69bae"
+DISTINCT_TRIALS_REVISION = "d23b0d905a35"
 
 TOPICS = {
     "tables": {"users", "topics", "bundles", "bundle_topics", "user_topics", "user_bundles"},
@@ -41,7 +42,12 @@ TRIALS = {
     "triggers": TOPICS["triggers"] | {"trials_set_updated_at"},
 }
 
-HEAD = {**TRIALS, "tables": TRIALS["tables"] | {"sync_run_trials"}}
+DISTINCT_TRIALS = {**TRIALS, "tables": TRIALS["tables"] | {"sync_run_trials"}}
+
+HEAD = {
+    **DISTINCT_TRIALS,
+    "tables": DISTINCT_TRIALS["tables"] | {"catalog_topics", "pending_fetch"},
+}
 
 USERS_ONLY = {
     "tables": {"users"},
@@ -82,6 +88,9 @@ def test_upgrade_downgrade_upgrade_round_trip(empty_database_url: str) -> None:
 def test_each_revision_downgrades_only_its_own_objects(empty_database_url: str) -> None:
     upgrade(empty_database_url)
     config = alembic_config(empty_database_url)
+
+    command.downgrade(config, DISTINCT_TRIALS_REVISION)
+    assert schema(empty_database_url) == DISTINCT_TRIALS
 
     command.downgrade(config, FROZEN_QUERY_REVISION)
     assert schema(empty_database_url) == TRIALS
@@ -129,3 +138,18 @@ def test_freezing_the_query_backfills_existing_runs_both_ways(empty_database_url
     command.downgrade(config, NULLABLE_STATUS_REVISION)
     since = execute(url, "SELECT kind, since_date::text FROM sync_runs ORDER BY kind")
     assert since == [("daily", "2026-12-08"), ("first_load", None)]
+
+
+KIND_CHECK = (
+    "SELECT pg_get_constraintdef(oid) FROM pg_constraint WHERE conname = 'ck_sync_runs_kind'"
+)
+
+
+def test_backfill_runs_are_allowed_only_from_their_revision(empty_database_url: str) -> None:
+    upgrade(empty_database_url)
+    ((head,),) = execute(empty_database_url, KIND_CHECK)
+    command.downgrade(alembic_config(empty_database_url), DISTINCT_TRIALS_REVISION)
+    ((before,),) = execute(empty_database_url, KIND_CHECK)
+
+    assert "backfill" in head
+    assert "backfill" not in before and "catalog" in before
