@@ -28,7 +28,7 @@ dev = [
     "pytest-randomly>=5.1.0",
     "requests>=2.32",
     "ruff>=0.8",
-    "types-boto3[cognito-idp]>=1.40",
+    "types-boto3[cognito-idp,sqs]>=1.40",
     "uvicorn[standard]>=0.32",
 ]
 

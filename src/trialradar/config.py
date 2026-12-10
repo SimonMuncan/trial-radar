@@ -99,6 +99,9 @@ class Settings(BaseSettings):
     ctgov_retry_budget_seconds: float = Field(default=20.0, ge=0)
 
     # Messaging and storage
+    # The ingest queue: page chains, the daily plan (EventBridge Scheduler) and
+    # manual starts (make plan, make catalog). Set by OpenTofu on the Lambda.
+    ingest_queue_url: str = ""
     summary_queue_url: str = ""
     vector_bucket: str = ""
     vector_index: str = "trial-summaries"

@@ -1624,7 +1624,7 @@ dev = [
     { name = "pytest-randomly" },
     { name = "requests" },
     { name = "ruff" },
-    { name = "types-boto3", extra = ["cognito-idp"] },
+    { name = "types-boto3", extra = ["cognito-idp", "sqs"] },
     { name = "uvicorn", extra = ["standard"] },
 ]
 
@@ -1653,7 +1653,7 @@ dev = [
     { name = "pytest-randomly", specifier = ">=5.1.0" },
     { name = "requests", specifier = ">=2.32" },
     { name = "ruff", specifier = ">=0.8" },
-    { name = "types-boto3", extras = ["cognito-idp"], specifier = ">=1.40" },
+    { name = "types-boto3", extras = ["cognito-idp", "sqs"], specifier = ">=1.40" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.32" },
 ]
 
@@ -1674,6 +1674,9 @@ wheels = [
 cognito-idp = [
     { name = "types-boto3-cognito-idp" },
 ]
+sqs = [
+    { name = "types-boto3-sqs" },
+]
 
 [[package]]
 name = "types-boto3-cognito-idp"
@@ -1682,6 +1685,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/7f/cd/93fa50f3bc7a5d598822734ec569fa01037a3d9ab697604840ec790b540a/types_boto3_cognito_idp-1.44.7.tar.gz", hash = "sha256:959e2f09da83a54c82e85f6f4d0ceaf93e2b4b4558c662f1817298b6a0370932", size = 62696, upload-time = "2026-11-20T00:01:28.446Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ec/bc/ba99473a44444dc7b0b81311992a6210d9895e2f7ad16b4059a8f0a7f0f7/types_boto3_cognito_idp-1.44.7-py3-none-any.whl", hash = "sha256:1e06fcf9a379d9056d1fc1ced89314cdbfe1c6269fec022bf5ee02f56c969711", size = 69413, upload-time = "2026-11-20T00:01:26.516Z" },
+]
+
+[[package]]
+name = "types-boto3-sqs"
+version = "1.44.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/4b/7f/28d0dc2ecbf21f1c3faac501364729770f48777429244ff8f7352b972831/types_boto3_sqs-1.44.0.tar.gz", hash = "sha256:a352a79796c3e07bb2a41790a5758b9edf887caef400332e191d3708806e2f16", size = 23435, upload-time = "2026-11-10T22:50:24Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/69/8e/6d7d2ddfa04c6c8f4c63fbd610569a741d6f8baace1cc73753641ca5d720/types_boto3_sqs-1.44.0-py3-none-any.whl", hash = "sha256:7de7c82037f67bbe98977d1e1ed7799238ea390af427b5fdba865f9514b6507d", size = 33561, upload-time = "2026-11-10T22:50:21.872Z" },
 ]
 
 [[package]]
