@@ -1,24 +1,11 @@
-"""Lambda entry point for ingestion, triggered by EventBridge Scheduler."""
+"""Lambda entry point for ingestion: consumes the ingest queue (page messages
+and the daily plan message from EventBridge Scheduler) and calls IngestService.
 
-import asyncio
+Wired with its adapters (ClinicalTrials.gov, Postgres, SQS) in phase 1 step 6.
+"""
+
 from typing import Any
 
-from trialradar.ingest.service import IngestService
 
-
-def build_service() -> IngestService:
-    """Wire the service with its adapters. Implemented with the ClinicalTrials.gov adapter."""
-    raise NotImplementedError
-
-
-async def run() -> dict[str, int]:
-    result = await build_service().run()
-    return {
-        "fetched": result.fetched,
-        "new_versions": result.new_versions,
-        "reenqueued": result.reenqueued,
-    }
-
-
-def handler(event: dict[str, Any], context: Any) -> dict[str, int]:
-    return asyncio.run(run())
+def handler(event: dict[str, Any], context: Any) -> dict[str, Any]:
+    raise NotImplementedError("the ingest Lambda is wired in phase 1 step 6")
