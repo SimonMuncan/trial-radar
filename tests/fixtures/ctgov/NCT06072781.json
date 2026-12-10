@@ -1,0 +1,2839 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT06072781",
+      "orgStudyIdInfo": {
+        "id": "VS-6766-301"
+      },
+      "secondaryIdInfos": [
+        {
+          "id": "GOG-3097",
+          "type": "OTHER",
+          "domain": "The GOG Foundation, Inc."
+        },
+        {
+          "id": "ENGOT-ov81",
+          "type": "OTHER",
+          "domain": "ENGOT"
+        }
+      ],
+      "organization": {
+        "fullName": "Verastem, Inc.",
+        "class": "INDUSTRY"
+      },
+      "briefTitle": "A Study of Avutometinib (VS-6766) + Defactinib (VS-6063) in Recurrent Low-Grade Serous Ovarian Cancer",
+      "officialTitle": "A Phase 3, Randomized, Open-Label Study of Combination Therapy With Avutometinib Plus Defactinib Versus Investigator's Choice of Treatment in Patients With Recurrent Low-Grade Serous Ovarian Cancer (LGSOC) (RAMP 301)",
+      "acronym": "RAMP 301"
+    },
+    "statusModule": {
+      "statusVerifiedDate": "2026-10",
+      "overallStatus": "RECRUITING",
+      "expandedAccessInfo": {
+        "hasExpandedAccess": false
+      },
+      "startDateStruct": {
+        "date": "2024-03-18",
+        "type": "ACTUAL"
+      },
+      "primaryCompletionDateStruct": {
+        "date": "2028-10-15",
+        "type": "ESTIMATED"
+      },
+      "completionDateStruct": {
+        "date": "2031-02-09",
+        "type": "ESTIMATED"
+      },
+      "studyFirstSubmitDate": "2023-10-02",
+      "studyFirstSubmitQcDate": "2023-10-02",
+      "studyFirstPostDateStruct": {
+        "date": "2023-10-10",
+        "type": "ACTUAL"
+      },
+      "lastUpdateSubmitDate": "2026-10-30",
+      "lastUpdatePostDateStruct": {
+        "date": "2026-11-02",
+        "type": "ACTUAL"
+      }
+    },
+    "sponsorCollaboratorsModule": {
+      "responsibleParty": {
+        "type": "SPONSOR"
+      },
+      "leadSponsor": {
+        "name": "Verastem, Inc.",
+        "class": "INDUSTRY"
+      },
+      "collaborators": [
+        {
+          "name": "GOG Foundation",
+          "class": "NETWORK"
+        },
+        {
+          "name": "European Network of Gynaecological Oncological Trial Groups (ENGOT)",
+          "class": "OTHER"
+        },
+        {
+          "name": "Australia New Zealand Gynaecological Oncology Group",
+          "class": "OTHER"
+        },
+        {
+          "name": "Korean Gynecologic Oncology Group",
+          "class": "OTHER"
+        }
+      ]
+    },
+    "oversightModule": {
+      "oversightHasDmc": true,
+      "isFdaRegulatedDrug": true,
+      "isFdaRegulatedDevice": false
+    },
+    "descriptionModule": {
+      "briefSummary": "This study will assess the safety and efficacy of avutometinib (VS-6766) in combination with defactinib versus Investigator's choice of treatments (ICT) in subjects with recurrent LGSOC who have progressed on a prior platinum-based therapy.",
+      "detailedDescription": "This international, randomized, open-label, Phase 3 study will compare the investigational combination of avutometinib plus defactinib versus Investigator's Choice of Treatments (ICT) in patients with recurrent LGSOC who have progressed on a prior platinum-based therapy. Avutometinib and defactinib are both types of drugs called kinase inhibitors. Kinase inhibitors block cancer cell growth. The study will compare the progression-free survival (PFS) of the combination of avutometinib plus defactinib versus ICT. The study will also evaluate the effect of the combination on safety, overall survival, other efficacy endpoints, and health-related quality of life and disease related symptoms. The study is being conducted by gynecological cancer specialists. Patients who are eligible and agree to participate in this study will be treated with either a combination of avutometinib with defactinib, or with one of four standard of care NCCN and ESMO treatment recommendations for recurrent LGSOC, and then with subsequent follow up appointments. Patients who originally received one of the standards of care treatments who are determined to have progressive disease may be eligible to crossover to receive the investigational combination avutometinib plus defactinib.Avutometinib and defactinib are investigational drugs that have not been approved by the U.S. Food and Drug Administration (FDA)"
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Low Grade Serous Ovarian Cancer"
+      ],
+      "keywords": [
+        "Low Grade Serous Ovarian Cancer",
+        "KRAS",
+        "KRAS wt",
+        "KRAS mt"
+      ]
+    },
+    "designModule": {
+      "studyType": "INTERVENTIONAL",
+      "phases": [
+        "PHASE3"
+      ],
+      "designInfo": {
+        "allocation": "RANDOMIZED",
+        "interventionModel": "CROSSOVER",
+        "primaryPurpose": "TREATMENT",
+        "maskingInfo": {
+          "masking": "NONE"
+        }
+      },
+      "enrollmentInfo": {
+        "count": 270,
+        "type": "ESTIMATED"
+      }
+    },
+    "armsInterventionsModule": {
+      "armGroups": [
+        {
+          "label": "avutometinib + defactinib",
+          "type": "EXPERIMENTAL",
+          "description": "Avutometinib 3.2 mg, PO, twice weekly for 21 days on, 7 days off in a 28-day (4 weeks) cycle in combination with defactinib 200 mg, PO, twice daily for 21 days on, 7 days off in a 28-day(4 week) cycle.",
+          "interventionNames": [
+            "Drug: avutometinib",
+            "Drug: Defactinib"
+          ]
+        },
+        {
+          "label": "Investigator Choice of Treatment (ICT)",
+          "type": "ACTIVE_COMPARATOR",
+          "description": "Patients will receive one of the following therapies as determined by the Investigator:\n\n* Pegylated liposomal doxorubicin: 40 mg/m2 IV on Day 1 of each 28-day (4 week) cycle.\n* Paclitaxel: 80 mg/m2 IV on Days 1, 8, and 15 of each 28-day (4 week) cycle.\n* Anastrozole: 1 mg, PO, once daily of each 28-day (4 week) cycle.\n* Letrozole: 2.5 mg, PO, once daily of each 28-day (4 week) cycle.",
+          "interventionNames": [
+            "Drug: Pegylated liposomal doxorubicin",
+            "Drug: Paclitaxel",
+            "Drug: Letrozole",
+            "Drug: Anastrozole"
+          ]
+        }
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "avutometinib",
+          "description": "Avutometinib: administered orally",
+          "armGroupLabels": [
+            "avutometinib + defactinib"
+          ],
+          "otherNames": [
+            "avutometinib (VS-6766)"
+          ]
+        },
+        {
+          "type": "DRUG",
+          "name": "Defactinib",
+          "description": "Defactinib: administered orally",
+          "armGroupLabels": [
+            "avutometinib + defactinib"
+          ],
+          "otherNames": [
+            "defactinib (VS-6063)"
+          ]
+        },
+        {
+          "type": "DRUG",
+          "name": "Pegylated liposomal doxorubicin",
+          "description": "administered intravenously",
+          "armGroupLabels": [
+            "Investigator Choice of Treatment (ICT)"
+          ],
+          "otherNames": [
+            "Caelyx, Doxil, Lipodox"
+          ]
+        },
+        {
+          "type": "DRUG",
+          "name": "Paclitaxel",
+          "description": "administered intravenously",
+          "armGroupLabels": [
+            "Investigator Choice of Treatment (ICT)"
+          ],
+          "otherNames": [
+            "Nov-Onxol, Onxol, Navaplus, Taxol"
+          ]
+        },
+        {
+          "type": "DRUG",
+          "name": "Letrozole",
+          "description": "administered orally",
+          "armGroupLabels": [
+            "Investigator Choice of Treatment (ICT)"
+          ],
+          "otherNames": [
+            "Femara"
+          ]
+        },
+        {
+          "type": "DRUG",
+          "name": "Anastrozole",
+          "description": "administered orally",
+          "armGroupLabels": [
+            "Investigator Choice of Treatment (ICT)"
+          ],
+          "otherNames": [
+            "Arimidex"
+          ]
+        }
+      ]
+    },
+    "outcomesModule": {
+      "primaryOutcomes": [
+        {
+          "measure": "Progression Free Survival (PFS) per blinded independent central review (BICR)",
+          "description": "Progression-free survival (PFS) according to RECIST version 1.1, per blinded independent central review (BICR)",
+          "timeFrame": "Up to 24 months"
+        }
+      ],
+      "secondaryOutcomes": [
+        {
+          "measure": "Overall Survival (OS)",
+          "description": "From the time of first dose of study intervention to PD as assessed per RECIST 1.1 or death from any cause",
+          "timeFrame": "Up to 5 years"
+        },
+        {
+          "measure": "Progression Free Survival (PFS) per investigator assessment",
+          "description": "Progression-free survival (PFS) according to RECIST version 1.1, per blinded independent central review (BICR)",
+          "timeFrame": "24 months"
+        },
+        {
+          "measure": "Objective response rate (ORR)",
+          "description": "From the time of first dose of study intervention to PD as assessed per RECIST 1.1 by Investigator or death from any cause",
+          "timeFrame": "12 months"
+        },
+        {
+          "measure": "Duration of Response (DOR)",
+          "description": "From the time of first dose of study intervention to PD as assessed per RECIST 1.1 by Investigator or death from any cause",
+          "timeFrame": "12 months"
+        },
+        {
+          "measure": "Disease Control Rate (DCR)",
+          "description": "CR+PR+Stable disease",
+          "timeFrame": "6 months"
+        },
+        {
+          "measure": "Frequency and severity adverse events (AEs) and Serious Adverse Events (SAEs)",
+          "description": "Count of AE and SAEs by grade, based on the National Cancer Institute Common Terminology Criteria for Adverse Events (NCI CTCAE) grading scale",
+          "timeFrame": "25 months"
+        },
+        {
+          "measure": "Area under the plasma concentration-time curve (AUC) of avutometinib, defactinib and relative metabolites",
+          "description": "Area under plasma Concentration (AUC) 0 to t",
+          "timeFrame": "5 months"
+        },
+        {
+          "measure": "Maximum plasma concentration (Cmax) of avutometinib, defactinib and relative metabolites",
+          "description": "maximum plasma concentration",
+          "timeFrame": "5 months"
+        },
+        {
+          "measure": "To assess the health-related quality of life and disease based on European Organization for Research and Treatment of Cancer (EORTC) Quality of life Questionnaire Core module C30 (QLQ-C30).",
+          "description": "The EORTC QLQ-C30 is a validated questionnaire to assess the quality of life of ovarian cancer patients.",
+          "timeFrame": "24 months"
+        },
+        {
+          "measure": "To assess the health-related quality of life and disease based on European Organization for Research and Treatment of Cancer (EORTC) Quality of life Questionnaire Ovarian Cancer module OV28 (QLQ-OV28).",
+          "description": "The EORTC QLQ-OV28 is a validated questionnaire to assess the quality of life of ovarian cancer patients.",
+          "timeFrame": "24 months"
+        },
+        {
+          "measure": "To assess the health-related quality of life and disease based on EuroQol-5 Dimension 5-level (EQ-5D-5L)",
+          "description": "The EuroQol-5 Dimension 5-level (EQ-5D-5L) is a validated questionnaire used to measure a patient's overall health.",
+          "timeFrame": "24 months"
+        }
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\nPatients may be eligible for inclusion in the study if they meet the following criteria:\n\n1. Histologically proven LGSOC (ovarian, fallopian, peritoneal)\n2. Documented mutational status of KRAS by a validated tumor-tissue based diagnostic test.\n3. Suitable for treatment with at least one of the Investigator's Choice of Treatments:pegylated liposomal doxorubicin, paclitaxel, letrozole, anastrozole.\n4. Progression or recurrence of LGSOC after at least one prior systemic therapy for metastatic disease.\n5. Measurable disease according to RECIST v1.1.\n6. An Eastern Cooperative Group (ECOG) performance status ≤ 1.\n7. Adequate organ function.\n8. Adequate recovery from toxicities related to prior treatments.\n9. For patients with reproductive potential, a negative pregnancy test must be confirmed and agreement to use highly effective method of contraceptive.\n10. Willingness to comply with the scheduled visits, treatment plan, laboratory tests and other study procedures.\n\nExclusion Criteria:\n\nPatients will be excluded from the study if they meet any of the following criteria:\n\n1. Systemic anti-cancer therapy within 4 weeks of the first dose of study therapy.\n2. Co-existing high-grade serous ovarian cancer or mixed histology.\n3. Prior treatment with avutometinib, defactinib, or other FAK inhibitors.\n4. History of prior malignancy with recurrence \\<3 years from the time of enrollment.\n5. Major surgery within 4 weeks, minor surgery within 1 week, or palliative radiotherapy within 1 week of the first dose of study intervention.\n6. Symptomatic brain metastases requiring steroids or other interventions, known leptomeningeal metastases, or spinal cord compression.\n7. An active skin disorder that has required systemic therapy within one year of the first dose of study intervention.\n8. History of medically significant rhabdomyolysis.\n9. For subjects with prior MEK or RAF exposure, Grade 4 toxicity is deemed related to the MEK inhibitor.\n10. Symptomatic bowel obstruction within 3 months of the first dose of study intervention\n11. Concurrent ocular disorders.\n12. Concurrent heart disease or severe obstructive pulmonary disease.\n13. Active or past medical history of interstitial lung disease/pneumonitis, including drug-induced or radiation pneumonitis, pulmonary fibrosis, or adult respiratory distress syndrome (ARDS).\n14. Subjects with the inability to swallow oral medications.\n15. History of hypersensitivity to any of the active agents or ingredients of study intervention: peanut, soya, polyoxyl castor oil, etcetc.). Prior hypersensitivity to anthracyclines or anthracenediones if the use of pegylated liposomal doxorubicin (PLD) is planned.\n16. Pregnant or breastfeeding.\n17. Active, uncontrolled infection (bacterial, viral, or fungal) requiring systemic therapy.",
+      "healthyVolunteers": false,
+      "sex": "FEMALE",
+      "genderBased": true,
+      "minimumAge": "18 Years",
+      "stdAges": [
+        "ADULT",
+        "OLDER_ADULT"
+      ]
+    },
+    "contactsLocationsModule": {
+      "centralContacts": [
+        {
+          "name": "Verastem Call Center",
+          "role": "CONTACT",
+          "phone": "781-292-4204",
+          "email": "RAMP301TrialSupport@verastem.com"
+        }
+      ],
+      "overallOfficials": [
+        {
+          "name": "Rachel Grisham, MD",
+          "affiliation": "GOG Foundation",
+          "role": "PRINCIPAL_INVESTIGATOR"
+        },
+        {
+          "name": "Susana Banerjee, MBBS, MA, PhD",
+          "affiliation": "European Network of Gynaecological Oncological Trial Groups (ENGOT)",
+          "role": "PRINCIPAL_INVESTIGATOR"
+        },
+        {
+          "name": "Yang Liu Verastem Medical Monitor",
+          "affiliation": "RAMP301@verastem.com",
+          "role": "STUDY_DIRECTOR"
+        }
+      ],
+      "locations": [
+        {
+          "facility": "HonorHealth",
+          "status": "RECRUITING",
+          "city": "Phoenix",
+          "state": "Arizona",
+          "zip": "85016",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Nathan Solod",
+              "role": "CONTACT",
+              "email": "nsolod@honorhealth.com"
+            },
+            {
+              "name": "Lyndsay Willmott, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 33.44838,
+            "lon": -112.07404
+          }
+        },
+        {
+          "facility": "University of Arkansas",
+          "status": "RECRUITING",
+          "city": "Little Rock",
+          "state": "Arkansas",
+          "zip": "72205",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Kathryn Allen",
+              "role": "CONTACT",
+              "email": "KGAllen@uams.edu"
+            },
+            {
+              "name": "Heather Williams, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 34.74648,
+            "lon": -92.28959
+          }
+        },
+        {
+          "facility": "UCLA Health",
+          "status": "RECRUITING",
+          "city": "Los Angeles",
+          "state": "California",
+          "zip": "90095",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Chika Obiora",
+              "role": "CONTACT",
+              "email": "CObiora@mednet.ucla.edu"
+            },
+            {
+              "name": "Ritu Salani, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 34.05223,
+            "lon": -118.24368
+          }
+        },
+        {
+          "facility": "UC Davis",
+          "status": "RECRUITING",
+          "city": "Sacramento",
+          "state": "California",
+          "zip": "95817",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Leslie Garcia",
+              "role": "CONTACT",
+              "email": "lesgarcia@ucdavis.edu"
+            },
+            {
+              "name": "Hui Amy Chen, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 38.58157,
+            "lon": -121.4944
+          }
+        },
+        {
+          "facility": "University of California, San Francisco",
+          "status": "ACTIVE_NOT_RECRUITING",
+          "city": "San Francisco",
+          "state": "California",
+          "zip": "94143",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 37.77493,
+            "lon": -122.41942
+          }
+        },
+        {
+          "facility": "Yale University",
+          "status": "RECRUITING",
+          "city": "New Haven",
+          "state": "Connecticut",
+          "zip": "06520",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Lisa Baker",
+              "role": "CONTACT",
+              "email": "lisa.baker@yale.edu"
+            },
+            {
+              "name": "Alessandro Santin, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 41.30815,
+            "lon": -72.92816
+          }
+        },
+        {
+          "facility": "Florida Cancer Specialists - South",
+          "status": "RECRUITING",
+          "city": "Fort Myers",
+          "state": "Florida",
+          "zip": "33901",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Christina Caruso",
+              "role": "CONTACT",
+              "email": "clinicaltrials@flcancer.com"
+            },
+            {
+              "name": "Elizabeth Guancial, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 26.62168,
+            "lon": -81.84059
+          }
+        },
+        {
+          "facility": "Mount Sinai",
+          "status": "RECRUITING",
+          "city": "Miami Beach",
+          "state": "Florida",
+          "zip": "33140",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Antonio Ramirez Riderelli",
+              "role": "CONTACT",
+              "email": "Antonio.RamirezRiderelli@msmc.com"
+            },
+            {
+              "name": "Brian Slomovitz, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 25.79065,
+            "lon": -80.13005
+          }
+        },
+        {
+          "facility": "AdventHealth",
+          "status": "RECRUITING",
+          "city": "Orlando",
+          "state": "Florida",
+          "zip": "32804",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Karla Hernandez-Cruz",
+              "role": "CONTACT",
+              "email": "Karla.Hernandez-Cruz@AdventHealth.com"
+            },
+            {
+              "name": "Robert Holloway, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 28.53834,
+            "lon": -81.37924
+          }
+        },
+        {
+          "facility": "Moffitt Cancer Center",
+          "status": "RECRUITING",
+          "city": "Tampa",
+          "state": "Florida",
+          "zip": "33612",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Tiffany Shiles",
+              "role": "CONTACT",
+              "email": "tiffany.shiles@moffitt.org"
+            },
+            {
+              "name": "Jenny Newman",
+              "role": "CONTACT",
+              "email": "jennifer.newman@moffitt.org"
+            },
+            {
+              "name": "Hye Sook Chon, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 27.94752,
+            "lon": -82.45843
+          }
+        },
+        {
+          "facility": "Florida Cancer Specialists Research East",
+          "status": "RECRUITING",
+          "city": "West Palm Beach",
+          "state": "Florida",
+          "zip": "33401",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Mary Jo Luser",
+              "role": "CONTACT",
+              "email": "clinicaltrials@flcancer.com"
+            },
+            {
+              "name": "Bradley Monk, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 26.71534,
+            "lon": -80.05337
+          }
+        },
+        {
+          "facility": "Winship Cancer Institute at Emory University",
+          "status": "RECRUITING",
+          "city": "Atlanta",
+          "state": "Georgia",
+          "zip": "30322",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Syed Ahsan",
+              "role": "CONTACT",
+              "email": "syed.atif.ahsan@emory.edu"
+            },
+            {
+              "name": "Susan Modesitt, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 33.749,
+            "lon": -84.38798
+          }
+        },
+        {
+          "facility": "NorthShore University HealthSystem",
+          "status": "RECRUITING",
+          "city": "Evanston",
+          "state": "Illinois",
+          "zip": "60201",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Michele Britto",
+              "role": "CONTACT",
+              "email": "mbritto@northshore.org"
+            },
+            {
+              "name": "Mary Tilley Jenkins-Vogel, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 42.04114,
+            "lon": -87.69006
+          }
+        },
+        {
+          "facility": "Louisiana State University",
+          "status": "RECRUITING",
+          "city": "New Orleans",
+          "state": "Louisiana",
+          "zip": "70112",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Alex Yates",
+              "role": "CONTACT",
+              "email": "ayate2@lsuhsc.edu"
+            },
+            {
+              "name": "Amelia Jernigan, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 29.95465,
+            "lon": -90.07507
+          }
+        },
+        {
+          "facility": "Sidney Kimmel Comprehensive Cancer Center at Johns Hopkins",
+          "status": "RECRUITING",
+          "city": "Baltimore",
+          "state": "Maryland",
+          "zip": "21287",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Faith Too",
+              "role": "CONTACT",
+              "email": "ftoo1@jhmi.edu"
+            },
+            {
+              "role": "CONTACT",
+              "email": "HopkinsGynTrials@jhmi.edu"
+            },
+            {
+              "name": "Stephanie Gaillard, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 39.29038,
+            "lon": -76.61219
+          }
+        },
+        {
+          "facility": "Karmanos Cancer Center",
+          "status": "RECRUITING",
+          "city": "Detroit",
+          "state": "Michigan",
+          "zip": "48201",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Elizabeth Linnik",
+              "role": "CONTACT",
+              "email": "linnike@karmanos.org"
+            },
+            {
+              "name": "Robert Morris, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 42.33143,
+            "lon": -83.04575
+          }
+        },
+        {
+          "facility": "Minnesota Oncology Hematology",
+          "status": "RECRUITING",
+          "city": "Minneapolis",
+          "state": "Minnesota",
+          "zip": "55404",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Kayla McDonald",
+              "role": "CONTACT",
+              "email": "kayla.mcdonald1@usoncology.com"
+            },
+            {
+              "name": "Lauren Bollinger, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 44.97997,
+            "lon": -93.26384
+          }
+        },
+        {
+          "facility": "Washington University School of Medicine",
+          "status": "RECRUITING",
+          "city": "St Louis",
+          "state": "Missouri",
+          "zip": "63110",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Linda Odibo",
+              "role": "CONTACT",
+              "email": "odibol@wustl.edu"
+            },
+            {
+              "name": "Premal Thaker, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 38.62727,
+            "lon": -90.19789
+          }
+        },
+        {
+          "facility": "Roswell Park Cancer Institute",
+          "status": "ACTIVE_NOT_RECRUITING",
+          "city": "Buffalo",
+          "state": "New York",
+          "zip": "14263",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 42.88645,
+            "lon": -78.87837
+          }
+        },
+        {
+          "facility": "Memorial Sloan Kettering Cancer Center",
+          "status": "RECRUITING",
+          "city": "New York",
+          "state": "New York",
+          "zip": "10065",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Rachel Grisham",
+              "role": "CONTACT",
+              "phone": "6468884653"
+            },
+            {
+              "name": "Rachel Grisham, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 40.71427,
+            "lon": -74.00597
+          }
+        },
+        {
+          "facility": "Atrium Health",
+          "status": "RECRUITING",
+          "city": "Charlotte",
+          "state": "North Carolina",
+          "zip": "28203",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Melani Terry",
+              "role": "CONTACT",
+              "email": "Melani.Terry@atriumhealth.org"
+            },
+            {
+              "name": "Erin Crane, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 35.22709,
+            "lon": -80.84313
+          }
+        },
+        {
+          "facility": "Cleveland Clinic Foundation",
+          "status": "RECRUITING",
+          "city": "Cleveland",
+          "state": "Ohio",
+          "zip": "44195",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Jacqueline Ludwig",
+              "role": "CONTACT",
+              "email": "ludwigj@ccf.org"
+            },
+            {
+              "name": "Peter Rose, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 41.4995,
+            "lon": -81.69541
+          }
+        },
+        {
+          "facility": "Ohio State",
+          "status": "RECRUITING",
+          "city": "Hilliard",
+          "state": "Ohio",
+          "zip": "43026",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Jordyn Burks",
+              "role": "CONTACT",
+              "email": "Jordyn.Burks@osumc.edu"
+            },
+            {
+              "name": "Christa Nagel, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 40.0334,
+            "lon": -83.15825
+          }
+        },
+        {
+          "facility": "University of Oklahoma Medical Center",
+          "status": "RECRUITING",
+          "city": "Oklahoma City",
+          "state": "Oklahoma",
+          "zip": "73104",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Liz Barrett",
+              "role": "CONTACT",
+              "email": "Elizabeth-Barrett@ouhsc.edu"
+            },
+            {
+              "name": "Christina Washington, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 35.46756,
+            "lon": -97.51643
+          }
+        },
+        {
+          "facility": "Willamette Valley Cancer Institute",
+          "status": "RECRUITING",
+          "city": "Eugene",
+          "state": "Oregon",
+          "zip": "97401",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Jeanne Scahffer",
+              "role": "CONTACT",
+              "email": "jeanne.schaffer@usoncology.com"
+            },
+            {
+              "name": "Charles Anderson, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 44.05207,
+            "lon": -123.08675
+          }
+        },
+        {
+          "facility": "Northwest Cancer Specialists",
+          "status": "RECRUITING",
+          "city": "Portland",
+          "state": "Oregon",
+          "zip": "97227",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Jennifer Thompson",
+              "role": "CONTACT",
+              "email": "Jennifer.Thompson@usoncology.com"
+            },
+            {
+              "name": "Erin Salinas, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 45.52345,
+            "lon": -122.67621
+          }
+        },
+        {
+          "facility": "Asplundh Cancer Pavilion | Jefferson Health",
+          "status": "RECRUITING",
+          "city": "Philadelphia",
+          "state": "Pennsylvania",
+          "zip": "19090",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Ashley Douglas",
+              "role": "CONTACT",
+              "email": "ashley.douglas.2@jefferson.edu"
+            },
+            {
+              "name": "Mitchell Edelson, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 39.95238,
+            "lon": -75.16362
+          }
+        },
+        {
+          "facility": "Allegheny Health Network",
+          "status": "RECRUITING",
+          "city": "Pittsburgh",
+          "state": "Pennsylvania",
+          "zip": "15224",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Thomas Krivak",
+              "role": "CONTACT",
+              "phone": "412-578-1116",
+              "phoneExt": "2",
+              "email": "thomas.krivak@ahn.org"
+            },
+            {
+              "name": "Thomas Krivak, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 40.44062,
+            "lon": -79.99589
+          }
+        },
+        {
+          "facility": "Texas Oncology Central",
+          "status": "RECRUITING",
+          "city": "Austin",
+          "state": "Texas",
+          "zip": "78731",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Michelle Owens",
+              "role": "CONTACT",
+              "email": "michelle.owens@usoncology.com"
+            },
+            {
+              "name": "Lynn Knowles, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 30.26715,
+            "lon": -97.74306
+          }
+        },
+        {
+          "facility": "Texas Oncology-Fort Worth Cancer Center",
+          "status": "RECRUITING",
+          "city": "Fort Worth",
+          "state": "Texas",
+          "zip": "76104",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Nori Sullivan",
+              "role": "CONTACT",
+              "email": "nori.sullivan@usoncology.com"
+            },
+            {
+              "name": "Noelle Cloven, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 32.72541,
+            "lon": -97.32085
+          }
+        },
+        {
+          "facility": "Houston Methodist",
+          "status": "RECRUITING",
+          "city": "Houston",
+          "state": "Texas",
+          "zip": "77030",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Konny Chan Fong",
+              "role": "CONTACT",
+              "phone": "346-238-5815",
+              "email": "klchanfong@houstonmethodist.org"
+            },
+            {
+              "name": "Aparna Kamat, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 29.76328,
+            "lon": -95.36327
+          }
+        },
+        {
+          "facility": "MD Anderson Cancer Center",
+          "status": "RECRUITING",
+          "city": "Houston",
+          "state": "Texas",
+          "zip": "77030",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Kelly Rangel",
+              "role": "CONTACT",
+              "phone": "(713) 745-2553",
+              "email": "kshea@mdanderson.org"
+            },
+            {
+              "name": "Lauren Cobb, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 29.76328,
+            "lon": -95.36327
+          }
+        },
+        {
+          "facility": "Texas Oncology",
+          "status": "RECRUITING",
+          "city": "San Antonio",
+          "state": "Texas",
+          "zip": "78229",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Shannon Syring",
+              "role": "CONTACT",
+              "email": "shannon.syring@usoncology.com"
+            },
+            {
+              "name": "Antonio Santillan Gomez, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 29.42412,
+            "lon": -98.49363
+          }
+        },
+        {
+          "facility": "Texas Oncology",
+          "status": "RECRUITING",
+          "city": "The Woodlands",
+          "state": "Texas",
+          "zip": "77380",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Christina Genthon",
+              "role": "CONTACT",
+              "email": "Christina.Genthon@usoncology.com"
+            },
+            {
+              "name": "Sandra Thornton",
+              "role": "CONTACT",
+              "email": "Sandra.Thornton@usoncology.com"
+            },
+            {
+              "name": "Christine Lee, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 30.15799,
+            "lon": -95.48938
+          }
+        },
+        {
+          "facility": "Texas Oncology",
+          "status": "RECRUITING",
+          "city": "Tyler",
+          "state": "Texas",
+          "zip": "75702",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Shelly Maxfield",
+              "role": "CONTACT",
+              "email": "shelly.maxfield@usoncology.com"
+            },
+            {
+              "name": "Anna M Priebe, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 32.35126,
+            "lon": -95.30106
+          }
+        },
+        {
+          "facility": "Intermountain Medical Center",
+          "status": "RECRUITING",
+          "city": "Murray",
+          "state": "Utah",
+          "zip": "84107",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Stacy Howard",
+              "role": "CONTACT",
+              "email": "stacy.howard@imail.org"
+            },
+            {
+              "name": "Ying Ning, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 40.66689,
+            "lon": -111.88799
+          }
+        },
+        {
+          "facility": "University of Virginia Health System",
+          "status": "RECRUITING",
+          "city": "Charlottesville",
+          "state": "Virginia",
+          "zip": "22908",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Alexa Pittaro",
+              "role": "CONTACT",
+              "email": "AMP7BSH@uvahealth.org"
+            },
+            {
+              "name": "Kari Ring, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 38.02931,
+            "lon": -78.47668
+          }
+        },
+        {
+          "facility": "Virginia Cancer Specialists, PC",
+          "status": "RECRUITING",
+          "city": "Gainesville",
+          "state": "Virginia",
+          "zip": "20155",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Monica Cochrane",
+              "role": "CONTACT",
+              "email": "monica.cochrane@usoncology.com"
+            },
+            {
+              "name": "Robert Marsh, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 38.79567,
+            "lon": -77.61388
+          }
+        },
+        {
+          "facility": "Prince of Wales Hospital",
+          "status": "RECRUITING",
+          "city": "Randwick",
+          "state": "New South Wales",
+          "zip": "2031",
+          "country": "Australia",
+          "contacts": [
+            {
+              "name": "Kaye Kongrak",
+              "role": "CONTACT",
+              "email": "Kamonwan.Kongrak@health.nsw.gov.au"
+            },
+            {
+              "name": "Yeh Chen Lee, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": -33.91439,
+            "lon": 151.24895
+          }
+        },
+        {
+          "facility": "Icon Cancer Centre Wesley",
+          "status": "RECRUITING",
+          "city": "Auchenflower",
+          "state": "Queensland",
+          "zip": "4066",
+          "country": "Australia",
+          "contacts": [
+            {
+              "name": "Amy Morrow",
+              "role": "CONTACT",
+              "email": "researchwesley@icon.team"
+            },
+            {
+              "name": "Jeffrey Goh, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": -27.47443,
+            "lon": 152.99213
+          }
+        },
+        {
+          "facility": "Cancer Research South Australia",
+          "status": "RECRUITING",
+          "city": "Adelaide",
+          "state": "South Australia",
+          "zip": "5000",
+          "country": "Australia",
+          "contacts": [
+            {
+              "name": "Vineet Kwatra, MD",
+              "role": "CONTACT",
+              "email": "vkwatra@crsa.au"
+            },
+            {
+              "name": "Meena Okera, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": -34.92866,
+            "lon": 138.59863
+          }
+        },
+        {
+          "facility": "Peter MacCallum Cancer Centre",
+          "status": "RECRUITING",
+          "city": "Melbourne",
+          "state": "Victoria",
+          "zip": "3000",
+          "country": "Australia",
+          "contacts": [
+            {
+              "name": "Nicole Marsh",
+              "role": "CONTACT",
+              "email": "nicole.marsh@petermac.org"
+            },
+            {
+              "name": "Sumitra Ananda, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": -37.814,
+            "lon": 144.96332
+          }
+        },
+        {
+          "facility": "Sir Charles Gairdner Hospital",
+          "status": "RECRUITING",
+          "city": "Nedlands",
+          "state": "Western Australia",
+          "zip": "6009",
+          "country": "Australia",
+          "contacts": [
+            {
+              "name": "Jolanta Damas",
+              "role": "CONTACT",
+              "email": "Jolanta.Damas1@health.wa.gov.au"
+            },
+            {
+              "name": "Tarek Meniawy, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": -31.98184,
+            "lon": 115.8073
+          }
+        },
+        {
+          "facility": "UZA",
+          "status": "RECRUITING",
+          "city": "Edegem",
+          "zip": "2650",
+          "country": "Belgium",
+          "contacts": [
+            {
+              "name": "Griet Wyers",
+              "role": "CONTACT",
+              "phone": "+ 32 3 821 57 43",
+              "email": "griet.wyers@uza.be"
+            },
+            {
+              "name": "Konstantinos Papadimitriou, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 51.15662,
+            "lon": 4.44504
+          }
+        },
+        {
+          "facility": "University Hospital Ghent",
+          "status": "RECRUITING",
+          "city": "Ghent",
+          "zip": "9000",
+          "country": "Belgium",
+          "contacts": [
+            {
+              "name": "Hannelore Denys, MD",
+              "role": "CONTACT",
+              "phone": "+32 9 332 26 92",
+              "email": "Hannelore.denys@ugent.be"
+            },
+            {
+              "name": "Hannelore Denys, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 51.05,
+            "lon": 3.71667
+          }
+        },
+        {
+          "facility": "Princess Margaret Cancer Center",
+          "status": "RECRUITING",
+          "city": "Toronto",
+          "state": "Ontario",
+          "zip": "M5G 1X6",
+          "country": "Canada",
+          "contacts": [
+            {
+              "name": "Valerie Bowering",
+              "role": "CONTACT",
+              "email": "valerie.bowering@uhn.ca"
+            },
+            {
+              "name": "Amit Oza, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 43.65333,
+            "lon": -79.38389
+          }
+        },
+        {
+          "facility": "Centre Hospitalier de l'Universite de Montreal (CHUM)",
+          "status": "RECRUITING",
+          "city": "Montreal",
+          "state": "Quebec",
+          "zip": "H2X 0C1",
+          "country": "Canada",
+          "contacts": [
+            {
+              "name": "Nathalie Grenier",
+              "role": "CONTACT",
+              "email": "nathalie.grenier.chum@ssss.gouv.qc.ca"
+            },
+            {
+              "name": "Diane Provencher, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 45.50884,
+            "lon": -73.58781
+          }
+        },
+        {
+          "facility": "McGill University Health Centre",
+          "status": "RECRUITING",
+          "city": "Montreal",
+          "state": "Quebec",
+          "zip": "H4A 3J1",
+          "country": "Canada",
+          "contacts": [
+            {
+              "name": "Phuong Nam Nathalie Nguyen",
+              "role": "CONTACT",
+              "email": "phuong-nam.nguyen@muhc.mcgill.ca"
+            },
+            {
+              "name": "Lucy Gilbert, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 45.50884,
+            "lon": -73.58781
+          }
+        },
+        {
+          "facility": "British of Columbia",
+          "status": "RECRUITING",
+          "city": "Vancouver",
+          "zip": "V5Z 4E6",
+          "country": "Canada",
+          "contacts": [
+            {
+              "name": "Fran Topp, RN",
+              "role": "CONTACT",
+              "email": "ftopp@bccancer.bc.ca"
+            },
+            {
+              "name": "Anna Tinker, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 49.24966,
+            "lon": -123.11934
+          }
+        },
+        {
+          "facility": "Aalborg U.H",
+          "status": "RECRUITING",
+          "city": "Aalborg",
+          "zip": "9000",
+          "country": "Denmark",
+          "contacts": [
+            {
+              "name": "Mette Raaschou",
+              "role": "CONTACT",
+              "phone": "4597661291",
+              "email": "mera@rn.dk"
+            },
+            {
+              "name": "Charlotte A Haslund, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 57.048,
+            "lon": 9.9187
+          }
+        },
+        {
+          "facility": "Centre Hospitalier de Besançon",
+          "status": "RECRUITING",
+          "city": "Besançon",
+          "zip": "25000",
+          "country": "France",
+          "contacts": [
+            {
+              "name": "Ophélie Sivignon",
+              "role": "CONTACT",
+              "email": "osivignon@chu-besancon.fr"
+            },
+            {
+              "name": "Laura Mansi, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 47.24878,
+            "lon": 6.01815
+          }
+        },
+        {
+          "facility": "Site Georges François Leclerc",
+          "status": "RECRUITING",
+          "city": "Dijon",
+          "zip": "21079",
+          "country": "France",
+          "contacts": [
+            {
+              "name": "Kevin Le Berre",
+              "role": "CONTACT",
+              "email": "kleberre@cgfl.fr"
+            },
+            {
+              "name": "Jean-David Fumet, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 47.31344,
+            "lon": 5.01391
+          }
+        },
+        {
+          "facility": "Centre Oscar Lambret",
+          "status": "RECRUITING",
+          "city": "Lille",
+          "zip": "59020",
+          "country": "France",
+          "contacts": [
+            {
+              "name": "Clémence Goetz",
+              "role": "CONTACT",
+              "email": "c-goetz@o-lambret.fr"
+            },
+            {
+              "name": "Cyril Abdeddaim, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 50.63391,
+            "lon": 3.05512
+          }
+        },
+        {
+          "facility": "Centre Léon Bérard",
+          "status": "RECRUITING",
+          "city": "Lyon",
+          "zip": "69373",
+          "country": "France",
+          "contacts": [
+            {
+              "name": "Emilie Repetto, MD",
+              "role": "CONTACT",
+              "email": "Emilie.REPETTO@lyon.unicancer.fr"
+            },
+            {
+              "name": "Isabelle Ray-Coquard, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 45.74906,
+            "lon": 4.84789
+          }
+        },
+        {
+          "facility": "Institut Curie",
+          "status": "RECRUITING",
+          "city": "Paris",
+          "country": "France",
+          "contacts": [
+            {
+              "name": "Manuel Rodrigues, MD",
+              "role": "CONTACT",
+              "phone": "0033 1 56 24 56 42",
+              "email": "manuel.rodrigues@curie.fr"
+            }
+          ],
+          "geoPoint": {
+            "lat": 48.85341,
+            "lon": 2.3488
+          }
+        },
+        {
+          "facility": "Agaplesion Markus Krankenhaus",
+          "status": "RECRUITING",
+          "city": "Frankfurt am Main",
+          "state": "Hesse",
+          "zip": "60431",
+          "country": "Germany",
+          "contacts": [
+            {
+              "name": "Madeleine Modrow",
+              "role": "CONTACT",
+              "phone": "0049 9533 66754",
+              "email": "madeleine.modrow@agaplesion.de"
+            },
+            {
+              "name": "Marc Thill, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 50.11552,
+            "lon": 8.68417
+          }
+        },
+        {
+          "facility": "Charité - Universitätsmedizin Berlin",
+          "status": "RECRUITING",
+          "city": "Berlin",
+          "zip": "13353",
+          "country": "Germany",
+          "contacts": [
+            {
+              "name": "Radoslav Chekerov, MD",
+              "role": "CONTACT",
+              "email": "radoslav.chekerov@charite.de"
+            },
+            {
+              "name": "Elena Ioana Braicu, MD",
+              "role": "CONTACT",
+              "email": "elena.braicu@charite.de"
+            },
+            {
+              "name": "Radoslav Chekerov, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 52.52437,
+            "lon": 13.41053
+          }
+        },
+        {
+          "facility": "Universitätsklinikum Carl Gustav Carus",
+          "status": "RECRUITING",
+          "city": "Dresden",
+          "zip": "01307",
+          "country": "Germany",
+          "contacts": [
+            {
+              "name": "Theresa Link",
+              "role": "CONTACT",
+              "email": "Theresa.link@uniklinikum-dresden.de"
+            },
+            {
+              "name": "Pauline Wimberger, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 51.05089,
+            "lon": 13.73832
+          }
+        },
+        {
+          "facility": "Kliniken Essen-Mitte",
+          "status": "RECRUITING",
+          "city": "Essen",
+          "zip": "45136",
+          "country": "Germany",
+          "contacts": [
+            {
+              "name": "Anna Kasperek",
+              "role": "CONTACT",
+              "email": "A.Kasperek@kem-med.com"
+            },
+            {
+              "name": "Philipp Harter, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 51.45657,
+            "lon": 7.01228
+          }
+        },
+        {
+          "facility": "UMC Hamburg-Eppendorf",
+          "status": "RECRUITING",
+          "city": "Hamburg",
+          "zip": "20246",
+          "country": "Germany",
+          "contacts": [
+            {
+              "name": "Juliane Granzow",
+              "role": "CONTACT",
+              "phone": "040 7410 - 52396",
+              "email": "j.granzow@uke.de"
+            },
+            {
+              "name": "Barbara Schmalfeldt, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 53.55073,
+            "lon": 9.99302
+          }
+        },
+        {
+          "facility": "Universitätsklinikum Mannheim GmbH",
+          "status": "RECRUITING",
+          "city": "Mannheim",
+          "zip": "68167",
+          "country": "Germany",
+          "contacts": [
+            {
+              "name": "Melanie Breitbarth",
+              "role": "CONTACT",
+              "email": "Melanie.Breitbarth@umm.de"
+            },
+            {
+              "name": "Frederik Marmé, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 49.4891,
+            "lon": 8.46694
+          }
+        },
+        {
+          "facility": "Universitätsfrauenkinik Ulm",
+          "status": "RECRUITING",
+          "city": "Ulm",
+          "zip": "89075",
+          "country": "Germany",
+          "contacts": [
+            {
+              "name": "Wolfgang Janni",
+              "role": "CONTACT",
+              "phone": "004973150058520",
+              "email": "Janni_Studien.UFK@uniklinik-ulm.de"
+            },
+            {
+              "name": "Fabienne Schochter, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 48.39841,
+            "lon": 9.99155
+          }
+        },
+        {
+          "facility": "St. James's Hospital",
+          "status": "RECRUITING",
+          "city": "Dublin",
+          "zip": "08",
+          "country": "Ireland",
+          "contacts": [
+            {
+              "name": "Lauren Murphy",
+              "role": "CONTACT",
+              "phone": "+353 (01) 428 4934",
+              "email": "LaurMurphy@stjames.ie"
+            },
+            {
+              "name": "Karen Cadoo, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 53.33306,
+            "lon": -6.24889
+          }
+        },
+        {
+          "facility": "Centro di Riferimento Oncologico (CRO)",
+          "status": "RECRUITING",
+          "city": "Aviano",
+          "zip": "33081",
+          "country": "Italy",
+          "contacts": [
+            {
+              "name": "Serena Corsetti",
+              "role": "CONTACT",
+              "phone": "+390434399077",
+              "email": "serena.corsetti@cro.it"
+            },
+            {
+              "name": "Michelle Bartoletti, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 46.07056,
+            "lon": 12.59472
+          }
+        },
+        {
+          "facility": "AO Cannizzaro",
+          "status": "RECRUITING",
+          "city": "Catania",
+          "zip": "95126",
+          "country": "Italy",
+          "contacts": [
+            {
+              "name": "Francesca Salanitro",
+              "role": "CONTACT",
+              "phone": "+39 0957262165",
+              "email": "fra.salanitro@gmail.com"
+            },
+            {
+              "name": "Alessandra Paggin",
+              "role": "CONTACT",
+              "email": "alepaggin@hotmail.com"
+            },
+            {
+              "name": "Giuseppa Scandurra, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 37.49223,
+            "lon": 15.07041
+          }
+        },
+        {
+          "facility": "San Raffaele Hospital",
+          "status": "RECRUITING",
+          "city": "Milan",
+          "zip": "20132",
+          "country": "Italy",
+          "contacts": [
+            {
+              "name": "Silvia Pagani",
+              "role": "CONTACT",
+              "email": "pagani.silvia@hsr.it"
+            },
+            {
+              "name": "Giorgia Mangili, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 45.46427,
+            "lon": 9.18951
+          }
+        },
+        {
+          "facility": "Humanitas San Pio X",
+          "status": "RECRUITING",
+          "city": "Milan",
+          "zip": "20159",
+          "country": "Italy",
+          "contacts": [
+            {
+              "name": "Ilaria Sabatucci",
+              "role": "CONTACT",
+              "email": "ilaria.sabatucci@sanpiox.humanitas.it"
+            },
+            {
+              "name": "Domenica Lorusso, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 45.46427,
+            "lon": 9.18951
+          }
+        },
+        {
+          "facility": "European Institute of Oncology (IEO)",
+          "status": "RECRUITING",
+          "city": "Milan",
+          "country": "Italy",
+          "contacts": [
+            {
+              "name": "Giovanna Spano",
+              "role": "CONTACT",
+              "email": "giovanna.spano@ieo.it"
+            },
+            {
+              "name": "Nicoletta Columbo, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 45.46427,
+            "lon": 9.18951
+          }
+        },
+        {
+          "facility": "Istituto Nazionale dei Tumori",
+          "status": "RECRUITING",
+          "city": "Milan",
+          "zip": "20133",
+          "country": "Italy",
+          "contacts": [
+            {
+              "name": "Barbara Montesanto",
+              "role": "CONTACT",
+              "phone": "39 0223903619",
+              "email": "barbara.montesanto@istitutotumori.mi.it"
+            },
+            {
+              "name": "Mara Mantiero, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 42.78235,
+            "lon": 12.59836
+          }
+        },
+        {
+          "facility": "INT Napoli Hospital",
+          "status": "RECRUITING",
+          "city": "Naples",
+          "country": "Italy",
+          "contacts": [
+            {
+              "name": "Margherita Tambaro",
+              "role": "CONTACT",
+              "email": "m.tambaro@istitutotumori.na.it"
+            },
+            {
+              "name": "Sabrina Cecere, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 40.85216,
+            "lon": 14.26811
+          }
+        },
+        {
+          "facility": "Istituto Oncologico Veneto (IOV)",
+          "status": "RECRUITING",
+          "city": "Padova",
+          "zip": "35128",
+          "country": "Italy",
+          "contacts": [
+            {
+              "name": "Giulia Doria",
+              "role": "CONTACT",
+              "email": "giulia.doria@iov.veneto.it"
+            },
+            {
+              "name": "Valentina Guarneri, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 45.50094,
+            "lon": 9.23458
+          }
+        },
+        {
+          "facility": "IRCCS Gemelli",
+          "status": "RECRUITING",
+          "city": "Roma",
+          "zip": "00168",
+          "country": "Italy",
+          "contacts": [
+            {
+              "name": "Giulia Ponti",
+              "role": "CONTACT",
+              "phone": "630158545",
+              "email": "giulia.ponti@policlinicogemelli.it"
+            },
+            {
+              "name": "Vanda Salutari, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 44.99364,
+            "lon": 11.10642
+          }
+        },
+        {
+          "facility": "Istituti Fisioterapici Ospitalieri",
+          "status": "RECRUITING",
+          "city": "Rome",
+          "zip": "00144",
+          "country": "Italy",
+          "contacts": [
+            {
+              "name": "Agnese Provenziani",
+              "role": "CONTACT",
+              "email": "agnese.provenziani@ifo.it"
+            },
+            {
+              "name": "Savarese Antonella, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 41.89193,
+            "lon": 12.51133
+          }
+        },
+        {
+          "facility": "S.C.D.U. Oncologia",
+          "status": "RECRUITING",
+          "city": "Torino",
+          "zip": "10128",
+          "country": "Italy",
+          "contacts": [
+            {
+              "name": "Giorgio Valabrega",
+              "role": "CONTACT",
+              "phone": "115085529",
+              "email": "giorgio.valabrega@unito.it"
+            },
+            {
+              "name": "Giorgio Valabrega, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 44.88856,
+            "lon": 11.99138
+          }
+        },
+        {
+          "facility": "The Mie University Hospital",
+          "status": "RECRUITING",
+          "city": "Tsu",
+          "state": "Mie-ken",
+          "zip": "514-8507",
+          "country": "Japan",
+          "contacts": [
+            {
+              "name": "Eiji Kondo",
+              "role": "CONTACT",
+              "email": "eijikon@clin.medic.mie-u.ac.jp"
+            },
+            {
+              "name": "Eiji Kondo, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 34.73333,
+            "lon": 136.51667
+          }
+        },
+        {
+          "facility": "Aichi Cancer Center Hospital",
+          "status": "RECRUITING",
+          "city": "Aichi",
+          "state": "Nagoya",
+          "zip": "464-8681",
+          "country": "Japan",
+          "contacts": [
+            {
+              "name": "Shiro Suzuki",
+              "role": "CONTACT",
+              "phone": "+81-52-762-6111",
+              "email": "s.suzuki@aichi-cc.jp"
+            },
+            {
+              "name": "Shiro Suzuki, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 32.51879,
+            "lon": 130.62158
+          }
+        },
+        {
+          "facility": "Tohoku University Hospital",
+          "status": "RECRUITING",
+          "city": "Miyagi",
+          "zip": "980-8574",
+          "country": "Japan",
+          "contacts": [
+            {
+              "name": "Shogo Shigeta",
+              "role": "CONTACT",
+              "email": "shogo.shigeta.a4@tohoku.ac.jp"
+            },
+            {
+              "name": "Shogo Shigeta",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 26.62566,
+            "lon": 128.18236
+          }
+        },
+        {
+          "facility": "Osaka Medical Center",
+          "status": "RECRUITING",
+          "city": "Osaka",
+          "country": "Japan",
+          "contacts": [
+            {
+              "name": "Satoe Fujiwara",
+              "role": "CONTACT",
+              "email": "satoe.fujiwara@ompu.ac.jp"
+            },
+            {
+              "name": "Satoe Fujiwara, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 34.69379,
+            "lon": 135.50107
+          }
+        },
+        {
+          "facility": "The Jikei University Hospital",
+          "status": "RECRUITING",
+          "city": "Tokyo",
+          "zip": "3-19-18",
+          "country": "Japan",
+          "contacts": [
+            {
+              "name": "Nozomu Yanaihara",
+              "role": "CONTACT",
+              "email": "yanazou@outlook.com"
+            },
+            {
+              "name": "Nozomu Yanaihara, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 35.6895,
+            "lon": 139.69171
+          }
+        },
+        {
+          "facility": "Netherlands Cancer Insitute",
+          "status": "RECRUITING",
+          "city": "Amsterdam",
+          "zip": "1066",
+          "country": "Netherlands",
+          "contacts": [
+            {
+              "name": "Geesje Feingold - van Olst",
+              "role": "CONTACT",
+              "email": "g.v.olst@nki.nl"
+            },
+            {
+              "name": "Frans Opdam",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 52.37403,
+            "lon": 4.88969
+          }
+        },
+        {
+          "facility": "Radboud UMC",
+          "status": "RECRUITING",
+          "city": "Nijmegen",
+          "zip": "6525 GA",
+          "country": "Netherlands",
+          "contacts": [
+            {
+              "name": "Daphne van Dijk",
+              "role": "CONTACT",
+              "email": "daphne.vandijk@radboudumc.nl"
+            },
+            {
+              "name": "Nelleke Ottevanger, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 51.8425,
+            "lon": 5.85278
+          }
+        },
+        {
+          "facility": "Auckland City Hospital",
+          "status": "RECRUITING",
+          "city": "Auckland",
+          "zip": "1023",
+          "country": "New Zealand",
+          "contacts": [
+            {
+              "name": "Merina Mathews",
+              "role": "CONTACT",
+              "email": "MerinaM@adhb.govt.nz"
+            },
+            {
+              "name": "Michelle Wilson, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": -36.84853,
+            "lon": 174.76349
+          }
+        },
+        {
+          "facility": "Białostockie Centrum Onkologii",
+          "status": "RECRUITING",
+          "city": "Bialystok",
+          "zip": "15-027",
+          "country": "Poland",
+          "contacts": [
+            {
+              "name": "Justyna Sławińska",
+              "role": "CONTACT",
+              "phone": "573 424 968",
+              "email": "jslawinska@onkologia.bialystok.pl"
+            },
+            {
+              "name": "Beata Maćkowiak-Matejczyk, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 53.13333,
+            "lon": 23.16433
+          }
+        },
+        {
+          "facility": "Gdański Uniwersytet Medyczny",
+          "status": "RECRUITING",
+          "city": "Gdansk",
+          "zip": "80-214",
+          "country": "Poland",
+          "contacts": [
+            {
+              "name": "Łukasz Jędrzejewski",
+              "role": "CONTACT",
+              "phone": "48585846103",
+              "email": "ljedrzejewski@uck.gda.pl"
+            },
+            {
+              "name": "Dagmara Klasa-Mazurkiewicz, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 54.35227,
+            "lon": 18.64912
+          }
+        },
+        {
+          "facility": "Siedleckie Centrum Onkologii",
+          "status": "RECRUITING",
+          "city": "Siedlce",
+          "zip": "98-110",
+          "country": "Poland",
+          "contacts": [
+            {
+              "name": "Tomasz Milewski",
+              "role": "CONTACT",
+              "email": "tmilewski@szpital.siedlce.pl"
+            },
+            {
+              "name": "Małgorzata Będkowska",
+              "role": "CONTACT",
+              "email": "mbedkowska@szpital.siedlce.pl"
+            },
+            {
+              "name": "Bodnar Lubomir, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 52.16772,
+            "lon": 22.29006
+          }
+        },
+        {
+          "facility": "Seoul National University Bundang Hospital",
+          "status": "RECRUITING",
+          "city": "Seongnam",
+          "zip": "13620",
+          "country": "South Korea",
+          "contacts": [
+            {
+              "name": "Kidong Kim",
+              "role": "CONTACT",
+              "phone": "010-6275-7691; 82-31-787-7262",
+              "email": "kidong.kim.md@gmail.com"
+            },
+            {
+              "name": "Kidong Kim, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 35.54127,
+            "lon": 127.39683
+          }
+        },
+        {
+          "facility": "Yonsei University Severance Hospital",
+          "status": "RECRUITING",
+          "city": "Seoul",
+          "zip": "03722",
+          "country": "South Korea",
+          "contacts": [
+            {
+              "name": "Sang Wun Kim",
+              "role": "CONTACT",
+              "phone": "010-7209-8433; 02-2228-2230",
+              "email": "san1@yuhs.ac"
+            },
+            {
+              "name": "Sang Wun Kim, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 37.566,
+            "lon": 126.9784
+          }
+        },
+        {
+          "facility": "Asan Medical Center",
+          "status": "RECRUITING",
+          "city": "Seoul",
+          "zip": "05505",
+          "country": "South Korea",
+          "contacts": [
+            {
+              "name": "Geum Hee Na",
+              "role": "CONTACT",
+              "email": "goldnah@naver.com"
+            },
+            {
+              "name": "Shin Wah Lee, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 37.566,
+            "lon": 126.9784
+          }
+        },
+        {
+          "facility": "Gangnam Severance Hospital",
+          "status": "RECRUITING",
+          "city": "Seoul",
+          "zip": "06273",
+          "country": "South Korea",
+          "contacts": [
+            {
+              "name": "Mina Jang",
+              "role": "CONTACT",
+              "phone": "82-10-8737-0811",
+              "email": "MNJ2023SC@yuhs.ac"
+            },
+            {
+              "name": "Jae-Hoon Kim",
+              "role": "CONTACT",
+              "phone": "010-5276-2742; 02-2019-3436",
+              "email": "jaehoonkim@yuhs.ac"
+            },
+            {
+              "name": "Jae-Hoon Kim, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 37.566,
+            "lon": 126.9784
+          }
+        },
+        {
+          "facility": "Samsung Medical Center",
+          "status": "RECRUITING",
+          "city": "Seoul",
+          "zip": "06351",
+          "country": "South Korea",
+          "contacts": [
+            {
+              "name": "Jung Eun Park",
+              "role": "CONTACT",
+              "phone": "82-10-6264-6923",
+              "email": "jjjeun.park@sbri.co.kr"
+            },
+            {
+              "name": "Chel Hun Choi",
+              "role": "CONTACT",
+              "phone": "010-9933-5151",
+              "email": "chelhun.choi@samsung.com"
+            },
+            {
+              "name": "Chel Hun Choi, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 37.566,
+            "lon": 126.9784
+          }
+        },
+        {
+          "facility": "Clínico Virgen de La Arrixaca",
+          "status": "RECRUITING",
+          "city": "El Palmar",
+          "state": "Murcia",
+          "zip": "30120",
+          "country": "Spain",
+          "contacts": [
+            {
+              "name": "Ana Puertes Boix",
+              "role": "CONTACT",
+              "phone": "34 968 369 516",
+              "email": "ana.puertes@carm.es"
+            },
+            {
+              "name": "Ana Puertes Boix, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 37.93939,
+            "lon": -1.16095
+          }
+        },
+        {
+          "facility": "H. de Donostia",
+          "status": "RECRUITING",
+          "city": "Donostia / San Sebastian",
+          "state": "San Sebastian",
+          "zip": "20014",
+          "country": "Spain",
+          "contacts": [
+            {
+              "name": "Cristina Maria Churruca Galaz",
+              "role": "CONTACT",
+              "phone": "34 943 32 81 51",
+              "email": "cristinamaria.churrucagalaz@osakidetza.eus"
+            },
+            {
+              "name": "Cristina Maria Churruca Galaz, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 43.31283,
+            "lon": -1.97499
+          }
+        },
+        {
+          "facility": "H. Vall d´ Hebron",
+          "status": "RECRUITING",
+          "city": "Barcelona",
+          "country": "Spain",
+          "contacts": [
+            {
+              "name": "Olga Padros",
+              "role": "CONTACT",
+              "email": "opadros@vhio.net"
+            },
+            {
+              "name": "Ana Oaknin, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 41.38879,
+            "lon": 2.15899
+          }
+        },
+        {
+          "facility": "Hospital Universitario Reina Sofía",
+          "status": "RECRUITING",
+          "city": "Córdoba",
+          "country": "Spain",
+          "contacts": [
+            {
+              "name": "Asuncion Aranda",
+              "role": "CONTACT",
+              "email": "asuncion.aranda21@gmail.com"
+            },
+            {
+              "name": "Maria Jesus Rubio, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 37.89155,
+            "lon": -4.77275
+          }
+        },
+        {
+          "facility": "H.U. Ramón y Cajal",
+          "status": "RECRUITING",
+          "city": "Madrid",
+          "country": "Spain",
+          "contacts": [
+            {
+              "name": "María Cantón Navarro",
+              "role": "CONTACT",
+              "phone": "(+34) 91 336 82 63",
+              "phoneExt": "91 336 91",
+              "email": "maria.canton@salud.madrid.org"
+            },
+            {
+              "name": "Rosa María Aras López",
+              "role": "CONTACT",
+              "phone": "(+34) 91 336 82 63",
+              "phoneExt": "91 336 91",
+              "email": "rosam.aras@salud.madrid.org"
+            },
+            {
+              "name": "Alfonso Cortes Salgado, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 40.4165,
+            "lon": -3.70256
+          }
+        },
+        {
+          "facility": "Hospital Clínico Universitario de Santiago",
+          "status": "RECRUITING",
+          "city": "Santiago de Compostela",
+          "zip": "15706",
+          "country": "Spain",
+          "contacts": [
+            {
+              "name": "Iria Portos Conde",
+              "role": "CONTACT",
+              "phone": "+34981 950 511",
+              "email": "iriaportos.onco@gmail.com"
+            },
+            {
+              "name": "Juan Cueva Bañuelos, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 42.88052,
+            "lon": -8.54569
+          }
+        },
+        {
+          "facility": "Hospital Clínico Universitario de Valencia",
+          "status": "RECRUITING",
+          "city": "Valencia",
+          "zip": "46010",
+          "country": "Spain",
+          "contacts": [
+            {
+              "name": "Paloma Campos Bañegil",
+              "role": "CONTACT",
+              "email": "infopacientesonceecc@incliva.es"
+            },
+            {
+              "name": "Alejandro Perez Fidalgo, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 39.47391,
+            "lon": -0.37966
+          }
+        },
+        {
+          "facility": "Greater Glasgow and Clyde (GGC)",
+          "status": "RECRUITING",
+          "city": "Glasgow",
+          "state": "Scotland",
+          "zip": "G120YN",
+          "country": "United Kingdom",
+          "contacts": [
+            {
+              "name": "Ros Glasspool, MD",
+              "role": "CONTACT",
+              "email": "ros.glasspool@ggc.scot.nhs.uk"
+            },
+            {
+              "name": "Ros Glasspool, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 55.86515,
+            "lon": -4.25763
+          }
+        },
+        {
+          "facility": "Cambridge University Hospital",
+          "status": "RECRUITING",
+          "city": "Cambridge",
+          "zip": "CB2 0QQ",
+          "country": "United Kingdom",
+          "contacts": [
+            {
+              "name": "Regulatory Team",
+              "role": "CONTACT",
+              "email": "cuh.research@nhs.net"
+            },
+            {
+              "name": "Joo Ern Ang, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 52.2,
+            "lon": 0.11667
+          }
+        },
+        {
+          "facility": "University of Edinburgh Cancer Research Centre",
+          "status": "RECRUITING",
+          "city": "Edinburgh",
+          "country": "United Kingdom",
+          "contacts": [
+            {
+              "name": "Olga Demyanov",
+              "role": "CONTACT",
+              "email": "olga.demyanov@nhs.scot"
+            },
+            {
+              "name": "Charlie Gourley, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 55.95206,
+            "lon": -3.19648
+          }
+        },
+        {
+          "facility": "Hope Cancer Trials Centre",
+          "status": "RECRUITING",
+          "city": "Leicester",
+          "zip": "LE2 7LX",
+          "country": "United Kingdom",
+          "contacts": [
+            {
+              "name": "Joey Wood, MD",
+              "role": "CONTACT",
+              "phone": "0116 258 5750",
+              "email": "joey.wood@uhl-tr.nhs.uk"
+            },
+            {
+              "name": "Joey Wood, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 52.6386,
+            "lon": -1.13169
+          }
+        },
+        {
+          "facility": "University College London Hospitals NHS Foundation Trust",
+          "status": "RECRUITING",
+          "city": "London",
+          "zip": "NW1 2PG",
+          "country": "United Kingdom",
+          "contacts": [
+            {
+              "name": "Christian Paul Medina",
+              "role": "CONTACT",
+              "email": "christianpaul.medina@nhs.net"
+            },
+            {
+              "name": "Shibani Nicum, MD",
+              "role": "CONTACT",
+              "email": "snicum@nhs.net"
+            },
+            {
+              "name": "Rowan Miller, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 51.50853,
+            "lon": -0.12574
+          }
+        },
+        {
+          "facility": "Royal Marsden Hospital",
+          "status": "RECRUITING",
+          "city": "London",
+          "zip": "SW7 3RP",
+          "country": "United Kingdom",
+          "contacts": [
+            {
+              "name": "Kylie Fitch",
+              "role": "CONTACT",
+              "email": "Kylie.Fitch@rmh.nhs.uk"
+            },
+            {
+              "name": "Susana Banerjee, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 51.50853,
+            "lon": -0.12574
+          }
+        },
+        {
+          "facility": "The Christie NHS Foundation Trust",
+          "status": "RECRUITING",
+          "city": "Manchester",
+          "country": "United Kingdom",
+          "contacts": [
+            {
+              "name": "Linzi Davies",
+              "role": "CONTACT",
+              "email": "linzi.davies@nhs.net"
+            },
+            {
+              "name": "Andrew Clamp, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 53.48095,
+            "lon": -2.23743
+          }
+        },
+        {
+          "facility": "Royal Marsden Hospital",
+          "status": "RECRUITING",
+          "city": "Sutton",
+          "zip": "SM2 5PT",
+          "country": "United Kingdom",
+          "contacts": [
+            {
+              "name": "Kylie Fitch",
+              "role": "CONTACT",
+              "email": "Kylie.Fitch@rmh.nhs.uk"
+            },
+            {
+              "name": "Susana Banerjee, MD",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 51.35,
+            "lon": -0.2
+          }
+        }
+      ]
+    },
+    "referencesModule": {
+      "references": [
+        {
+          "pmid": "41384753",
+          "type": "DERIVED",
+          "citation": "Banerjee SN, Van Nieuwenhuysen E, Aghajanian C, D'Hondt V, Monk BJ, Clamp A, Prendergast E, Oaknin A, Ring K, Colombo N, Holloway RW, Rodrigues M, Chon HS, Gourley C, Santin AD, Thaker PH, Gennigens C, Newman G, Salinas E, Youssoufian H, Moore KN, Lustgarten S, O'Malley DM, Van Gorp T, Grisham RN. The combination of avutometinib and defactinib in treating recurrent low-grade serous ovarian cancer: a plain language summary of the Phase II clinical trial ENGOT-OV60/GOG-3052/RAMP 201. Future Oncol. 2025 Dec;21(30):3859-3871. doi: 10.1080/14796694.2025.2595130. Epub 2025 Dec 12."
+        },
+        {
+          "pmid": "40644648",
+          "type": "DERIVED",
+          "citation": "Banerjee SN, Van Nieuwenhuysen E, Aghajanian C, D'Hondt V, Monk BJ, Clamp A, Prendergast E, Oaknin A, Ring K, Colombo N, Holloway RW, Rodrigues M, Chon HS, Gourley C, Santin AD, Thaker PH, Gennigens C, Newman G, Salinas E, Youssoufian H, Moore KN, Lustgarten S, O'Malley DM, Van Gorp T, Grisham RN. Efficacy and Safety of Avutometinib +/- Defactinib in Recurrent Low-Grade Serous Ovarian Cancer: Primary Analysis of ENGOT-OV60/GOG-3052/RAMP 201. J Clin Oncol. 2025 Sep;43(25):2782-2792. doi: 10.1200/JCO-25-00112. Epub 2025 Jul 11."
+        },
+        {
+          "pmid": "39375168",
+          "type": "DERIVED",
+          "citation": "Grisham R, Monk BJ, Van Nieuwenhuysen E, Moore KN, Fabbro M, O'Malley DM, Oaknin A, Thaker P, Oza AM, Colombo N, Gershenson D, Aghajanian CA, Choi CH, Lee YC, Mirza MR, Coleman RL, Cobb L, Harter P, Lustgarten S, Youssoufian H, Banerjee S. GOG-3097/ENGOT-ov81/GTG-UK/RAMP 301: a phase 3, randomized trial evaluating avutometinib plus defactinib compared with investigator's choice of treatment in patients with recurrent low grade serous ovarian cancer. Int J Gynecol Cancer. 2025 Nov;35(11):101832. doi: 10.1136/ijgc-2024-005919. Epub 2025 Apr 19."
+        }
+      ]
+    }
+  },
+  "derivedSection": {
+    "miscInfoModule": {
+      "versionHolder": "2026-12-09"
+    },
+    "interventionBrowseModule": {
+      "meshes": [
+        {
+          "id": "C584510",
+          "term": "defactinib"
+        },
+        {
+          "id": "C506643",
+          "term": "liposomal doxorubicin"
+        },
+        {
+          "id": "D017239",
+          "term": "Paclitaxel"
+        },
+        {
+          "id": "D000077289",
+          "term": "Letrozole"
+        },
+        {
+          "id": "D000077384",
+          "term": "Anastrozole"
+        }
+      ],
+      "ancestors": [
+        {
+          "id": "D043823",
+          "term": "Taxoids"
+        },
+        {
+          "id": "D043822",
+          "term": "Cyclodecanes"
+        },
+        {
+          "id": "D003516",
+          "term": "Cycloparaffins"
+        },
+        {
+          "id": "D006840",
+          "term": "Hydrocarbons, Alicyclic"
+        },
+        {
+          "id": "D006844",
+          "term": "Hydrocarbons, Cyclic"
+        },
+        {
+          "id": "D006838",
+          "term": "Hydrocarbons"
+        },
+        {
+          "id": "D009930",
+          "term": "Organic Chemicals"
+        },
+        {
+          "id": "D004224",
+          "term": "Diterpenes"
+        },
+        {
+          "id": "D013729",
+          "term": "Terpenes"
+        },
+        {
+          "id": "D009570",
+          "term": "Nitriles"
+        },
+        {
+          "id": "D014230",
+          "term": "Triazoles"
+        },
+        {
+          "id": "D001393",
+          "term": "Azoles"
+        },
+        {
+          "id": "D006573",
+          "term": "Heterocyclic Compounds, 1-Ring"
+        },
+        {
+          "id": "D006571",
+          "term": "Heterocyclic Compounds"
+        }
+      ]
+    }
+  },
+  "hasResults": false
+}

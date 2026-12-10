@@ -1,0 +1,1171 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT00650767",
+      "orgStudyIdInfo": {
+        "id": "ARRAY-162-201"
+      },
+      "organization": {
+        "fullName": "Array BioPharma",
+        "class": "INDUSTRY"
+      },
+      "briefTitle": "A Study of ARRY-438162 in Patients With Rheumatoid Arthritis"
+    },
+    "statusModule": {
+      "statusVerifiedDate": "2020-11",
+      "overallStatus": "COMPLETED",
+      "expandedAccessInfo": {
+        "hasExpandedAccess": false
+      },
+      "startDateStruct": {
+        "date": "2008-03"
+      },
+      "primaryCompletionDateStruct": {
+        "date": "2009-07",
+        "type": "ACTUAL"
+      },
+      "completionDateStruct": {
+        "date": "2009-07",
+        "type": "ACTUAL"
+      },
+      "studyFirstSubmitDate": "2008-03-31",
+      "studyFirstSubmitQcDate": "2008-03-31",
+      "studyFirstPostDateStruct": {
+        "date": "2008-04-02",
+        "type": "ESTIMATED"
+      },
+      "resultsFirstSubmitDate": "2016-07-21",
+      "resultsFirstSubmitQcDate": "2016-09-20",
+      "resultsFirstPostDateStruct": {
+        "date": "2016-11-07",
+        "type": "ESTIMATED"
+      },
+      "dispFirstSubmitDate": "2009-12-09",
+      "dispFirstSubmitQcDate": "2009-12-09",
+      "dispFirstPostDateStruct": {
+        "date": "2009-12-11",
+        "type": "ESTIMATED"
+      },
+      "lastUpdateSubmitDate": "2020-11-15",
+      "lastUpdatePostDateStruct": {
+        "date": "2020-12-01",
+        "type": "ACTUAL"
+      }
+    },
+    "sponsorCollaboratorsModule": {
+      "responsibleParty": {
+        "type": "SPONSOR"
+      },
+      "leadSponsor": {
+        "name": "Array Biopharma, now a wholly owned subsidiary of Pfizer",
+        "class": "INDUSTRY"
+      }
+    },
+    "oversightModule": {
+      "oversightHasDmc": true
+    },
+    "descriptionModule": {
+      "briefSummary": "This is a Phase 2 study, involving a 12-week treatment period, designed to evaluate the effectiveness of investigational study drug ARRY-438162 in treating rheumatoid arthritis in patients on stable doses of methotrexate, and to further evaluate the safety of the study drug. Approximately 200 patients from the US, Argentina, Brazil, Hungary, Peru, Poland and Romania will be enrolled in this study."
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Rheumatoid Arthritis"
+      ]
+    },
+    "designModule": {
+      "studyType": "INTERVENTIONAL",
+      "phases": [
+        "PHASE2"
+      ],
+      "designInfo": {
+        "allocation": "RANDOMIZED",
+        "interventionModel": "PARALLEL",
+        "primaryPurpose": "TREATMENT",
+        "maskingInfo": {
+          "masking": "QUADRUPLE",
+          "whoMasked": [
+            "PARTICIPANT",
+            "CARE_PROVIDER",
+            "INVESTIGATOR",
+            "OUTCOMES_ASSESSOR"
+          ]
+        }
+      },
+      "enrollmentInfo": {
+        "count": 201,
+        "type": "ACTUAL"
+      }
+    },
+    "armsInterventionsModule": {
+      "armGroups": [
+        {
+          "label": "ARRY-438162 (Schedule 1)",
+          "type": "EXPERIMENTAL",
+          "interventionNames": [
+            "Drug: ARRY-438162, MEK inhibitor; oral"
+          ]
+        },
+        {
+          "label": "ARRY-438162 (Schedule 2)",
+          "type": "EXPERIMENTAL",
+          "interventionNames": [
+            "Drug: ARRY-438162, MEK inhibitor; oral"
+          ]
+        },
+        {
+          "label": "ARRY-438162 (Schedule 3)",
+          "type": "EXPERIMENTAL",
+          "interventionNames": [
+            "Drug: ARRY-438162, MEK inhibitor; oral"
+          ]
+        },
+        {
+          "label": "Placebo",
+          "type": "PLACEBO_COMPARATOR",
+          "interventionNames": [
+            "Drug: Placebo; oral"
+          ]
+        }
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "ARRY-438162, MEK inhibitor; oral",
+          "description": "multiple dose, single schedule",
+          "armGroupLabels": [
+            "ARRY-438162 (Schedule 1)",
+            "ARRY-438162 (Schedule 2)",
+            "ARRY-438162 (Schedule 3)"
+          ]
+        },
+        {
+          "type": "DRUG",
+          "name": "Placebo; oral",
+          "description": "matching placebo",
+          "armGroupLabels": [
+            "Placebo"
+          ]
+        }
+      ]
+    },
+    "outcomesModule": {
+      "primaryOutcomes": [
+        {
+          "measure": "American College of Rheumatology 20% (ACR20) Response Rate at Week 12",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nThe ACR 20 has a positive outcome if 20% improvement in tender or swollen joint counts were achieved as well as a 20% improvement in at least three of the other five criteria.",
+          "timeFrame": "Week 12"
+        }
+      ],
+      "secondaryOutcomes": [
+        {
+          "measure": "American College of Rheumatology 20% (ACR20) Response Rate at Week 1",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nThe ACR 20 has a positive outcome if 20% improvement in tender or swollen joint counts were achieved as well as a 20% improvement in at least three of the other five criteria.",
+          "timeFrame": "Week 1"
+        },
+        {
+          "measure": "American College of Rheumatology 20% (ACR20) Response Rate at Week 2",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nThe ACR 20 has a positive outcome if 20% improvement in tender or swollen joint counts were achieved as well as a 20% improvement in at least three of the other five criteria.",
+          "timeFrame": "Week 2"
+        },
+        {
+          "measure": "American College of Rheumatology 20% (ACR20) Response Rate at Week 4",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nThe ACR 20 has a positive outcome if 20% improvement in tender or swollen joint counts were achieved as well as a 20% improvement in at least three of the other five criteria.",
+          "timeFrame": "Week 4"
+        },
+        {
+          "measure": "American College of Rheumatology 20% (ACR20) Response Rate at Week 8",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nThe ACR 20 has a positive outcome if 20% improvement in tender or swollen joint counts were achieved as well as a 20% improvement in at least three of the other five criteria.",
+          "timeFrame": "Week 8"
+        },
+        {
+          "measure": "American College of Rheumatology 20% (ACR20) Response Rate at Week 16 (Follow-up)",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nThe ACR 20 has a positive outcome if 20% improvement in tender or swollen joint counts were achieved as well as a 20% improvement in at least three of the other five criteria.",
+          "timeFrame": "Week 16 (Follow-up)"
+        },
+        {
+          "measure": "American College of Rheumatology 50% (ACR50) Response Rate at Week 1",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nThe ACR 50 has a positive outcome if 50% improvement in tender or swollen joint counts were achieved as well as a 50% improvement in at least three of the other five criteria.",
+          "timeFrame": "Week 1"
+        },
+        {
+          "measure": "American College of Rheumatology 50% (ACR50) Response Rate at Week 2",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nThe ACR 50 has a positive outcome if 50% improvement in tender or swollen joint counts were achieved as well as a 50% improvement in at least three of the other five criteria.",
+          "timeFrame": "Week 2"
+        },
+        {
+          "measure": "American College of Rheumatology 50% (ACR50) Response Rate at Week 4",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nThe ACR 50 has a positive outcome if 50% improvement in tender or swollen joint counts were achieved as well as a 50% improvement in at least three of the other five criteria.",
+          "timeFrame": "Week 4"
+        },
+        {
+          "measure": "American College of Rheumatology 50% (ACR50) Response Rate at Week 8",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nThe ACR 50 has a positive outcome if 50% improvement in tender or swollen joint counts were achieved as well as a 50% improvement in at least three of the other five criteria.",
+          "timeFrame": "Week 8"
+        },
+        {
+          "measure": "American College of Rheumatology 50% (ACR50) Response Rate at Week 12",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nThe ACR 50 has a positive outcome if 50% improvement in tender or swollen joint counts were achieved as well as a 50% improvement in at least three of the other five criteria.",
+          "timeFrame": "Week 12"
+        },
+        {
+          "measure": "American College of Rheumatology 50% (ACR50) Response Rate at Week 16 (Follow-up)",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nThe ACR 50 has a positive outcome if 50% improvement in tender or swollen joint counts were achieved as well as a 50% improvement in at least three of the other five criteria.",
+          "timeFrame": "Week 16 (Follow-up)"
+        },
+        {
+          "measure": "American College of Rheumatology 70% (ACR70) Response Rate at Week 1",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nThe ACR 70 has a positive outcome if 70% improvement in tender or swollen joint counts were achieved as well as a 70% improvement in at least three of the other five criteria.",
+          "timeFrame": "Week 1"
+        },
+        {
+          "measure": "American College of Rheumatology 70% (ACR70) Response Rate at Week 2",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nThe ACR 70 has a positive outcome if 70% improvement in tender or swollen joint counts were achieved as well as a 70% improvement in at least three of the other five criteria.",
+          "timeFrame": "Week 2"
+        },
+        {
+          "measure": "American College of Rheumatology 70% (ACR70) Response Rate at Week 4",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nThe ACR 70 has a positive outcome if 70% improvement in tender or swollen joint counts were achieved as well as a 70% improvement in at least three of the other five criteria.",
+          "timeFrame": "Week 4"
+        },
+        {
+          "measure": "American College of Rheumatology 70% (ACR70) Response Rate at Week 8",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nThe ACR 70 has a positive outcome if 70% improvement in tender or swollen joint counts were achieved as well as a 70% improvement in at least three of the other five criteria.",
+          "timeFrame": "Week 8"
+        },
+        {
+          "measure": "American College of Rheumatology 70% (ACR70) Response Rate at Week 12",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nThe ACR 70 has a positive outcome if 70% improvement in tender or swollen joint counts were achieved as well as a 70% improvement in at least three of the other five criteria.",
+          "timeFrame": "Week 12"
+        },
+        {
+          "measure": "American College of Rheumatology 70% (ACR70) Response Rate at Week 16 (Follow-up)",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nThe ACR 70 has a positive outcome if 70% improvement in tender or swollen joint counts were achieved as well as a 70% improvement in at least three of the other five criteria.",
+          "timeFrame": "Week 16 (Follow-up)"
+        },
+        {
+          "measure": "American College of Rheumatology (ACR) Response Criteria - Tender Joint Count (28)",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nTender joint count is calculated based on the tenderness response of 28 joints. Possible values ranged from 0 to 28. A lower score indicated less joint tenderness.",
+          "timeFrame": "Baseline"
+        },
+        {
+          "measure": "American College of Rheumatology (ACR) Response Criteria - Tender Joint Count (28)",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nTender joint count is calculated based on the tenderness response of 28 joints. Possible values ranged from 0 to 28. A lower score indicated less joint tenderness.",
+          "timeFrame": "Week 1"
+        },
+        {
+          "measure": "American College of Rheumatology (ACR) Response Criteria - Tender Joint Count (28)",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nTender joint count is calculated based on the tenderness response of 28 joints. Possible values ranged from 0 to 28. A lower score indicated less joint tenderness.",
+          "timeFrame": "Week 2"
+        },
+        {
+          "measure": "American College of Rheumatology (ACR) Response Criteria - Tender Joint Count (28)",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nTender joint count is calculated based on the tenderness response of 28 joints. Possible values ranged from 0 to 28. A lower score indicated less joint tenderness.",
+          "timeFrame": "Week 4"
+        },
+        {
+          "measure": "American College of Rheumatology (ACR) Response Criteria - Tender Joint Count (28)",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nTender joint count is calculated based on the tenderness response of 28 joints. Possible values ranged from 0 to 28. A lower score indicated less joint tenderness.",
+          "timeFrame": "Week 8"
+        },
+        {
+          "measure": "American College of Rheumatology (ACR) Response Criteria - Tender Joint Count (28)",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nTender joint count is calculated based on the tenderness response of 28 joints. Possible values ranged from 0 to 28. A lower score indicated less joint tenderness.",
+          "timeFrame": "Week 12"
+        },
+        {
+          "measure": "American College of Rheumatology (ACR) Response Criteria - Tender Joint Count (28)",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nTender joint count is calculated based on the tenderness response of 28 joints. Possible values ranged from 0 to 28. A lower score indicated less joint tenderness.",
+          "timeFrame": "Week 16 (Follow-up)"
+        },
+        {
+          "measure": "American College of Rheumatology (ACR) Response Criteria - Swollen Joint Count (28)",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nThe swollen joint count was calculated based on the swelling response of 28 joints. Possible values ranged from 0 to 28. A lower score indicated less joint swelling.",
+          "timeFrame": "Baseline"
+        },
+        {
+          "measure": "American College of Rheumatology (ACR) Response Criteria - Swollen Joint Count (28)",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nThe swollen joint count was calculated based on the swelling response of 28 joints. Possible values ranged from 0 to 28. A lower score indicated less joint swelling.",
+          "timeFrame": "Week 1"
+        },
+        {
+          "measure": "American College of Rheumatology (ACR) Response Criteria - Swollen Joint Count (28)",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nThe swollen joint count was calculated based on the swelling response of 28 joints. Possible values ranged from 0 to 28. A lower score indicated less joint swelling.",
+          "timeFrame": "Week 2"
+        },
+        {
+          "measure": "American College of Rheumatology (ACR) Response Criteria - Swollen Joint Count (28)",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nThe swollen joint count was calculated based on the swelling response of 28 joints. Possible values ranged from 0 to 28. A lower score indicated less joint swelling.",
+          "timeFrame": "Week 4"
+        },
+        {
+          "measure": "American College of Rheumatology (ACR) Response Criteria - Swollen Joint Count (28)",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nThe swollen joint count was calculated based on the swelling response of 28 joints. Possible values ranged from 0 to 28. A lower score indicated less joint swelling.",
+          "timeFrame": "Week 8"
+        },
+        {
+          "measure": "American College of Rheumatology (ACR) Response Criteria - Swollen Joint Count (28)",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nThe swollen joint count was calculated based on the swelling response of 28 joints. Possible values ranged from 0 to 28. A lower score indicated less joint swelling.",
+          "timeFrame": "Week 12"
+        },
+        {
+          "measure": "American College of Rheumatology (ACR) Response Criteria - Swollen Joint Count (28)",
+          "description": "The ACR (American College of Rheumatology) Criteria is a standard criteria to measure the effectiveness of various arthritis medications or treatments in clinical trials for Rheumatoid Arthritis.\n\nThe swollen joint count was calculated based on the swelling response of 28 joints. Possible values ranged from 0 to 28. A lower score indicated less joint swelling.",
+          "timeFrame": "Week 16 (Follow-up)"
+        },
+        {
+          "measure": "Patient's Assessment of Arthritis Pain - Visual Analog Scale (VAS)",
+          "description": "The Patient's Assessment of Pain utilized a 0 to 100 mm visual analog scale, 0 being no pain and 100 being most severe pain.",
+          "timeFrame": "Baseline"
+        },
+        {
+          "measure": "Patient's Assessment of Arthritis Pain - Visual Analog Scale (VAS)",
+          "description": "The Patient's Assessment of Pain utilized a 0 to 100 mm visual analog scale, 0 being no pain and 100 being most severe pain.",
+          "timeFrame": "Week 1"
+        },
+        {
+          "measure": "Patient's Assessment of Arthritis Pain - Visual Analog Scale (VAS)",
+          "description": "The Patient's Assessment of Pain utilized a 0 to 100 mm visual analog scale, 0 being no pain and 100 being most severe pain.",
+          "timeFrame": "Week 2"
+        },
+        {
+          "measure": "Patient's Assessment of Arthritis Pain - Visual Analog Scale (VAS)",
+          "description": "The Patient's Assessment of Pain utilized a 0 to 100 mm visual analog scale, 0 being no pain and 100 being most severe pain.",
+          "timeFrame": "Week 4"
+        },
+        {
+          "measure": "Patient's Assessment of Arthritis Pain - Visual Analog Scale (VAS)",
+          "description": "The Patient's Assessment of Pain utilized a 0 to 100 mm visual analog scale, 0 being no pain and 100 being most severe pain.",
+          "timeFrame": "Week 8"
+        },
+        {
+          "measure": "Patient's Assessment of Arthritis Pain - Visual Analog Scale (VAS)",
+          "description": "The Patient's Assessment of Pain utilized a 0 to 100 mm visual analog scale, 0 being no pain and 100 being most severe pain.",
+          "timeFrame": "Week 12"
+        },
+        {
+          "measure": "Patient's Assessment of Arthritis Pain - Visual Analog Scale (VAS)",
+          "description": "The Patient's Assessment of Pain utilized a 0 to 100 mm visual analog scale, 0 being no pain and 100 being most severe pain.",
+          "timeFrame": "Week 16 (Follow-up)"
+        },
+        {
+          "measure": "Patient's Global Assessment of Arthritis - Visual Analog Score (VAS)",
+          "description": "The Patient's Global Assessment of Arthritis was an evaluation based on the patient's disease signs, functional capacity and physical examination, and was independent of the Physician's Global Assessment of Arthritis. The patient self-assessed how the arthritis affected their lives at the time of the visit using the visual analog scale (VAS).\n\nPatients answered the following: \"Considering all the ways in which illness and health conditions may affect you at this time, please make a mark below to show how you are doing.\" The patient's response was recorded using the 100 mm visual analog scale between 0 (Very Well) and 100 (Very Poorly).",
+          "timeFrame": "Baseline"
+        },
+        {
+          "measure": "Patient's Global Assessment of Arthritis - Visual Analog Score (VAS)",
+          "description": "The Patient's Global Assessment of Arthritis was an evaluation based on the patient's disease signs, functional capacity and physical examination, and was independent of the Physician's Global Assessment of Arthritis. The patient self-assessed how the arthritis affected their lives at the time of the visit using the visual analog scale (VAS).\n\nPatients answered the following: \"Considering all the ways in which illness and health conditions may affect you at this time, please make a mark below to show how you are doing.\" The patient's response was recorded using the 100 mm visual analog scale between 0 (Very Well) and 100 (Very Poorly).",
+          "timeFrame": "Week 1"
+        },
+        {
+          "measure": "Patient's Global Assessment of Arthritis - Visual Analog Score (VAS)",
+          "description": "The Patient's Global Assessment of Arthritis was an evaluation based on the patient's disease signs, functional capacity and physical examination, and was independent of the Physician's Global Assessment of Arthritis. The patient self-assessed how the arthritis affected their lives at the time of the visit using the visual analog scale (VAS).\n\nPatients answered the following: \"Considering all the ways in which illness and health conditions may affect you at this time, please make a mark below to show how you are doing.\" The patient's response was recorded using the 100 mm visual analog scale between 0 (Very Well) and 100 (Very Poorly).",
+          "timeFrame": "Week 2"
+        },
+        {
+          "measure": "Patient's Global Assessment of Arthritis - Visual Analog Score (VAS)",
+          "description": "The Patient's Global Assessment of Arthritis was an evaluation based on the patient's disease signs, functional capacity and physical examination, and was independent of the Physician's Global Assessment of Arthritis. The patient self-assessed how the arthritis affected their lives at the time of the visit using the visual analog scale (VAS).\n\nPatients answered the following: \"Considering all the ways in which illness and health conditions may affect you at this time, please make a mark below to show how you are doing.\" The patient's response was recorded using the 100 mm visual analog scale between 0 (Very Well) and 100 (Very Poorly).",
+          "timeFrame": "Week 4"
+        },
+        {
+          "measure": "Patient's Global Assessment of Arthritis - Visual Analog Score (VAS)",
+          "description": "The Patient's Global Assessment of Arthritis was an evaluation based on the patient's disease signs, functional capacity and physical examination, and was independent of the Physician's Global Assessment of Arthritis. The patient self-assessed how the arthritis affected their lives at the time of the visit using the visual analog scale (VAS).\n\nPatients answered the following: \"Considering all the ways in which illness and health conditions may affect you at this time, please make a mark below to show how you are doing.\" The patient's response was recorded using the 100 mm visual analog scale between 0 (Very Well) and 100 (Very Poorly).",
+          "timeFrame": "Week 8"
+        },
+        {
+          "measure": "Patient's Global Assessment of Arthritis - Visual Analog Score (VAS)",
+          "description": "The Patient's Global Assessment of Arthritis was an evaluation based on the patient's disease signs, functional capacity and physical examination, and was independent of the Physician's Global Assessment of Arthritis. The patient self-assessed how the arthritis affected their lives at the time of the visit using the visual analog scale (VAS).\n\nPatients answered the following: \"Considering all the ways in which illness and health conditions may affect you at this time, please make a mark below to show how you are doing.\" The patient's response was recorded using the 100 mm visual analog scale between 0 (Very Well) and 100 (Very Poorly).",
+          "timeFrame": "Week 12"
+        },
+        {
+          "measure": "Patient's Global Assessment of Arthritis - Visual Analog Score (VAS)",
+          "description": "The Patient's Global Assessment of Arthritis was an evaluation based on the patient's disease signs, functional capacity and physical examination, and was independent of the Physician's Global Assessment of Arthritis. The patient self-assessed how the arthritis affected their lives at the time of the visit using the visual analog scale (VAS).\n\nPatients answered the following: \"Considering all the ways in which illness and health conditions may affect you at this time, please make a mark below to show how you are doing.\" The patient's response was recorded using the 100 mm visual analog scale between 0 (Very Well) and 100 (Very Poorly).",
+          "timeFrame": "Week 16 (Follow-up)"
+        },
+        {
+          "measure": "Physician's Global Assessment of Arthritis - Visual Analog Score (VAS)",
+          "description": "The Physician's Global Assessment of Arthritis was an evaluation based on the patient's disease signs, functional capacity and physical examination, and was independent of the Patient's Global Assessment of Arthritis. The Investigator assessed how the overall arthritis appeared at the time of the visit using the visual analog scale (VAS).\n\nThe physician's response was recorded using the 100 mm visual analog scale between 0 (Very Good) and 100 (Very Bad).",
+          "timeFrame": "Baseline"
+        },
+        {
+          "measure": "Physician's Global Assessment of Arthritis - Visual Analog Score (VAS)",
+          "description": "The Physician's Global Assessment of Arthritis was an evaluation based on the patient's disease signs, functional capacity and physical examination, and was independent of the Patient's Global Assessment of Arthritis. The Investigator assessed how the overall arthritis appeared at the time of the visit using the visual analog scale (VAS).\n\nThe physician's response was recorded using the 100 mm visual analog scale between 0 (Very Good) and 100 (Very Bad).",
+          "timeFrame": "Week 1"
+        },
+        {
+          "measure": "Physician's Global Assessment of Arthritis - Visual Analog Score (VAS)",
+          "description": "The Physician's Global Assessment of Arthritis was an evaluation based on the patient's disease signs, functional capacity and physical examination, and was independent of the Patient's Global Assessment of Arthritis. The Investigator assessed how the overall arthritis appeared at the time of the visit using the visual analog scale (VAS).\n\nThe physician's response was recorded using the 100 mm visual analog scale between 0 (Very Good) and 100 (Very Bad).",
+          "timeFrame": "Week 2"
+        },
+        {
+          "measure": "Physician's Global Assessment of Arthritis - Visual Analog Score (VAS)",
+          "description": "The Physician's Global Assessment of Arthritis was an evaluation based on the patient's disease signs, functional capacity and physical examination, and was independent of the Patient's Global Assessment of Arthritis. The Investigator assessed how the overall arthritis appeared at the time of the visit using the visual analog scale (VAS).\n\nThe physician's response was recorded using the 100 mm visual analog scale between 0 (Very Good) and 100 (Very Bad).",
+          "timeFrame": "Week 4"
+        },
+        {
+          "measure": "Physician's Global Assessment of Arthritis - Visual Analog Score (VAS)",
+          "description": "The Physician's Global Assessment of Arthritis was an evaluation based on the patient's disease signs, functional capacity and physical examination, and was independent of the Patient's Global Assessment of Arthritis. The Investigator assessed how the overall arthritis appeared at the time of the visit using the visual analog scale (VAS).\n\nThe physician's response was recorded using the 100 mm visual analog scale between 0 (Very Good) and 100 (Very Bad).",
+          "timeFrame": "Week 8"
+        },
+        {
+          "measure": "Physician's Global Assessment of Arthritis - Visual Analog Score (VAS)",
+          "description": "The Physician's Global Assessment of Arthritis was an evaluation based on the patient's disease signs, functional capacity and physical examination, and was independent of the Patient's Global Assessment of Arthritis. The Investigator assessed how the overall arthritis appeared at the time of the visit using the visual analog scale (VAS).\n\nThe physician's response was recorded using the 100 mm visual analog scale between 0 (Very Good) and 100 (Very Bad).",
+          "timeFrame": "Week 12"
+        },
+        {
+          "measure": "Physician's Global Assessment of Arthritis - Visual Analog Score (VAS)",
+          "description": "The Physician's Global Assessment of Arthritis was an evaluation based on the patient's disease signs, functional capacity and physical examination, and was independent of the Patient's Global Assessment of Arthritis. The Investigator assessed how the overall arthritis appeared at the time of the visit using the visual analog scale (VAS).\n\nThe physician's response was recorded using the 100 mm visual analog scale between 0 (Very Good) and 100 (Very Bad).",
+          "timeFrame": "Week 16 (Follow-up)"
+        },
+        {
+          "measure": "Health Assessment Questionnaire - Disability Index (HAQ-DI)",
+          "description": "The HAQ-DI contains a list of items that assessed the degree of difficulty experienced in 8 categories of daily living activities (included in 20 questions) over the past week: Dressing and grooming, arising, eating, walking, hygiene, reach, grip and other activities. Each activity category consists of 2 or 3 items. For each question in the HAQ-DI, the level of difficulty was scored from 0 to 3 with 0 equal to \"without difficulty,\" 1 equal to \"with some difficulty,\" 2 equal to \"with much difficulty\" and 3 equal to \"unable to do.\" Any activity that required assistance from another individual or required the use of an assistive device adjusted to a minimum score of 2 to represent a more limited functional status.\n\nThe HAQ-DI score takes values between 0 and 3, with a higher score indicating greater disability.",
+          "timeFrame": "Baseline"
+        },
+        {
+          "measure": "Health Assessment Questionnaire - Disability Index (HAQ-DI)",
+          "description": "The HAQ-DI contains a list of items that assessed the degree of difficulty experienced in 8 categories of daily living activities (included in 20 questions) over the past week: Dressing and grooming, arising, eating, walking, hygiene, reach, grip and other activities. Each activity category consists of 2 or 3 items. For each question in the HAQ-DI, the level of difficulty was scored from 0 to 3 with 0 equal to \"without difficulty,\" 1 equal to \"with some difficulty,\" 2 equal to \"with much difficulty\" and 3 equal to \"unable to do.\" Any activity that required assistance from another individual or required the use of an assistive device adjusted to a minimum score of 2 to represent a more limited functional status.\n\nThe HAQ-DI score takes values between 0 and 3, with a higher score indicating greater disability.",
+          "timeFrame": "Week 1"
+        },
+        {
+          "measure": "Health Assessment Questionnaire - Disability Index (HAQ-DI)",
+          "description": "The HAQ-DI contains a list of items that assessed the degree of difficulty experienced in 8 categories of daily living activities (included in 20 questions) over the past week: Dressing and grooming, arising, eating, walking, hygiene, reach, grip and other activities. Each activity category consists of 2 or 3 items. For each question in the HAQ-DI, the level of difficulty was scored from 0 to 3 with 0 equal to \"without difficulty,\" 1 equal to \"with some difficulty,\" 2 equal to \"with much difficulty\" and 3 equal to \"unable to do.\" Any activity that required assistance from another individual or required the use of an assistive device adjusted to a minimum score of 2 to represent a more limited functional status.\n\nThe HAQ-DI score takes values between 0 and 3, with a higher score indicating greater disability.",
+          "timeFrame": "Week 2"
+        },
+        {
+          "measure": "Health Assessment Questionnaire - Disability Index (HAQ-DI)",
+          "description": "The HAQ-DI contains a list of items that assessed the degree of difficulty experienced in 8 categories of daily living activities (included in 20 questions) over the past week: Dressing and grooming, arising, eating, walking, hygiene, reach, grip and other activities. Each activity category consists of 2 or 3 items. For each question in the HAQ-DI, the level of difficulty was scored from 0 to 3 with 0 equal to \"without difficulty,\" 1 equal to \"with some difficulty,\" 2 equal to \"with much difficulty\" and 3 equal to \"unable to do.\" Any activity that required assistance from another individual or required the use of an assistive device adjusted to a minimum score of 2 to represent a more limited functional status.\n\nThe HAQ-DI score takes values between 0 and 3, with a higher score indicating greater disability.",
+          "timeFrame": "Week 4"
+        },
+        {
+          "measure": "Health Assessment Questionnaire - Disability Index (HAQ-DI)",
+          "description": "The HAQ-DI contains a list of items that assessed the degree of difficulty experienced in 8 categories of daily living activities (included in 20 questions) over the past week: Dressing and grooming, arising, eating, walking, hygiene, reach, grip and other activities. Each activity category consists of 2 or 3 items. For each question in the HAQ-DI, the level of difficulty was scored from 0 to 3 with 0 equal to \"without difficulty,\" 1 equal to \"with some difficulty,\" 2 equal to \"with much difficulty\" and 3 equal to \"unable to do.\" Any activity that required assistance from another individual or required the use of an assistive device adjusted to a minimum score of 2 to represent a more limited functional status.\n\nThe HAQ-DI score takes values between 0 and 3, with a higher score indicating greater disability.",
+          "timeFrame": "Week 8"
+        },
+        {
+          "measure": "Health Assessment Questionnaire - Disability Index (HAQ-DI)",
+          "description": "The HAQ-DI contains a list of items that assessed the degree of difficulty experienced in 8 categories of daily living activities (included in 20 questions) over the past week: Dressing and grooming, arising, eating, walking, hygiene, reach, grip and other activities. Each activity category consists of 2 or 3 items. For each question in the HAQ-DI, the level of difficulty was scored from 0 to 3 with 0 equal to \"without difficulty,\" 1 equal to \"with some difficulty,\" 2 equal to \"with much difficulty\" and 3 equal to \"unable to do.\" Any activity that required assistance from another individual or required the use of an assistive device adjusted to a minimum score of 2 to represent a more limited functional status.\n\nThe HAQ-DI score takes values between 0 and 3, with a higher score indicating greater disability.",
+          "timeFrame": "Week 12"
+        },
+        {
+          "measure": "Health Assessment Questionnaire - Disability Index (HAQ-DI)",
+          "description": "The HAQ-DI contains a list of items that assessed the degree of difficulty experienced in 8 categories of daily living activities (included in 20 questions) over the past week: Dressing and grooming, arising, eating, walking, hygiene, reach, grip and other activities. Each activity category consists of 2 or 3 items. For each question in the HAQ-DI, the level of difficulty was scored from 0 to 3 with 0 equal to \"without difficulty,\" 1 equal to \"with some difficulty,\" 2 equal to \"with much difficulty\" and 3 equal to \"unable to do.\" Any activity that required assistance from another individual or required the use of an assistive device adjusted to a minimum score of 2 to represent a more limited functional status.\n\nThe HAQ-DI score takes values between 0 and 3, with a higher score indicating greater disability.",
+          "timeFrame": "Week 16 (Follow-up)"
+        },
+        {
+          "measure": "C-Reactive Protein (CRP) at Baseline",
+          "timeFrame": "Baseline"
+        },
+        {
+          "measure": "C-Reactive Protein (CRP) at Week 1",
+          "timeFrame": "Week 1"
+        },
+        {
+          "measure": "C-Reactive Protein (CRP) at Week 2",
+          "timeFrame": "Week 2"
+        },
+        {
+          "measure": "C-Reactive Protein (CRP) at Week 4",
+          "timeFrame": "Week 4"
+        },
+        {
+          "measure": "C-Reactive Protein (CRP) at Week 8",
+          "timeFrame": "Week 8"
+        },
+        {
+          "measure": "C-Reactive Protein (CRP) at Week 12",
+          "timeFrame": "Week 12"
+        },
+        {
+          "measure": "C-Reactive Protein (CRP) at Week 16 (Follow-up)",
+          "timeFrame": "Week 16 (Follow-up)"
+        },
+        {
+          "measure": "Disease Activity Score (DAS) Using C-Reactive Protein (DAS28-4[CRP])",
+          "description": "The DAS28-4(CRP) score is a measure of the subject's disease activity. DAS28-4(CRP) is based on the tender joint count (28 joints), swollen joint count (28 joints), patient's global assessment of disease activity and CRP. DAS28 provides a number on a scale (0 to 10) indicating current disease activity. A score above 5.1 means high disease activity and a score below 3.2 indicates low disease activity.",
+          "timeFrame": "Baseline"
+        },
+        {
+          "measure": "Disease Activity Score (DAS) Using C-Reactive Protein (DAS28-4[CRP])",
+          "description": "The DAS28-4(CRP) score is a measure of the subject's disease activity. DAS28-4(CRP) is based on the tender joint count (28 joints), swollen joint count (28 joints), patient's global assessment of disease activity and CRP. DAS28 provides a number on a scale (0 to 10) indicating current disease activity. A score above 5.1 means high disease activity and a score below 3.2 indicates low disease activity.",
+          "timeFrame": "Week 1"
+        },
+        {
+          "measure": "Disease Activity Score (DAS) Using C-Reactive Protein (DAS28-4[CRP])",
+          "description": "The DAS28-4(CRP) score is a measure of the subject's disease activity. DAS28-4(CRP) is based on the tender joint count (28 joints), swollen joint count (28 joints), patient's global assessment of disease activity and CRP. DAS28 provides a number on a scale (0 to 10) indicating current disease activity. A score above 5.1 means high disease activity and a score below 3.2 indicates low disease activity.",
+          "timeFrame": "Week 2"
+        },
+        {
+          "measure": "Disease Activity Score (DAS) Using C-Reactive Protein (DAS28-4[CRP])",
+          "description": "The DAS28-4(CRP) score is a measure of the subject's disease activity. DAS28-4(CRP) is based on the tender joint count (28 joints), swollen joint count (28 joints), patient's global assessment of disease activity and CRP. DAS28 provides a number on a scale (0 to 10) indicating current disease activity. A score above 5.1 means high disease activity and a score below 3.2 indicates low disease activity.",
+          "timeFrame": "Week 4"
+        },
+        {
+          "measure": "Disease Activity Score (DAS) Using C-Reactive Protein (DAS28-4[CRP])",
+          "description": "The DAS28-4(CRP) score is a measure of the subject's disease activity. DAS28-4(CRP) is based on the tender joint count (28 joints), swollen joint count (28 joints), patient's global assessment of disease activity and CRP. DAS28 provides a number on a scale (0 to 10) indicating current disease activity. A score above 5.1 means high disease activity and a score below 3.2 indicates low disease activity.",
+          "timeFrame": "Week 8"
+        },
+        {
+          "measure": "Disease Activity Score (DAS) Using C-Reactive Protein (DAS28-4[CRP])",
+          "description": "The DAS28-4(CRP) score is a measure of the subject's disease activity. DAS28-4(CRP) is based on the tender joint count (28 joints), swollen joint count (28 joints), patient's global assessment of disease activity and CRP. DAS28 provides a number on a scale (0 to 10) indicating current disease activity. A score above 5.1 means high disease activity and a score below 3.2 indicates low disease activity.",
+          "timeFrame": "Week 12"
+        },
+        {
+          "measure": "Disease Activity Score (DAS) Using C-Reactive Protein (DAS28-4[CRP])",
+          "description": "The DAS28-4(CRP) score is a measure of the subject's disease activity. DAS28-4(CRP) is based on the tender joint count (28 joints), swollen joint count (28 joints), patient's global assessment of disease activity and CRP. DAS28 provides a number on a scale (0 to 10) indicating current disease activity. A score above 5.1 means high disease activity and a score below 3.2 indicates low disease activity.",
+          "timeFrame": "Week 16 (Follow-up)"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Physical Functioning",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Baseline"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Physical Functioning",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 4"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Physical Functioning",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 8"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Physical Functioning",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 12"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Physical Functioning",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 16 (Follow-up)"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Role-Physical",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Baseline"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Role-Physical",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 4"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Role-Physical",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 8"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Role-Physical",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 12"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Role-Physical",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 16 (Follow-up)"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Bodily Pain",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Baseline"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Bodily Pain",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 4"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Bodily Pain",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 8"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Bodily Pain",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 12"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Bodily Pain",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 16 (Follow-up)"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - General Health",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Baseline"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - General Health",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 4"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - General Health",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 8"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - General Health",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 12"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - General Health",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 16 (Follow-up)"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Vitality",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Baseline"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Vitality",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 4"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Vitality",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 8"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Vitality",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 12"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Vitality",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 16 (Follow-up)"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Social Functioning",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Baseline"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Social Functioning",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 4"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Social Functioning",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 8"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Social Functioning",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 12"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Social Functioning",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 16 (Follow-up)"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Role-Emotional",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Baseline"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Role-Emotional",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 4"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Role-Emotional",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 8"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Role-Emotional",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 12"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Role-Emotional",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 16 (Follow-up)"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Mental Health",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Baseline"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Mental Health",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 4"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Mental Health",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 8"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Mental Health",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 12"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Mental Health",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures.\n\nThe SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability.",
+          "timeFrame": "Week 16 (Follow-up)"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Mental Health Component Score",
+          "description": "SF-36V2 is a generic 36-item generic health status measure covering 2 summary measures: physical component summary (PCS) and mental health component score (MCS); it consists of 8 subscales. The MCS is represented by 4 subscales: vitality, social function, role limitations due to emotional problems, and mental health. Participants self-report on items in a subscale that have choices per item. Scoring is done for both MCS subscale scores and summary scores; for each, the range is 0 (worst) to 100 (best).",
+          "timeFrame": "Baseline"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Mental Health Component Score",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures. The SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability. Additionally, two summary scale scores can be calculated: the Physical Component Summary (PCS) and the Mental Component Summary (MCS). Summary statistics were calculated for each of the 8 scales, the 2 summary measures, and changes from baseline for each treatment group.",
+          "timeFrame": "Week 4"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Mental Health Component Score",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures. The SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability. Additionally, two summary scale scores can be calculated: the Physical Component Summary (PCS) and the Mental Component Summary (MCS). Summary statistics were calculated for each of the 8 scales, the 2 summary measures, and changes from baseline for each treatment group.",
+          "timeFrame": "Week 8"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Mental Health Component Score",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures. The SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability. Additionally, two summary scale scores can be calculated: the Physical Component Summary (PCS) and the Mental Component Summary (MCS). Summary statistics were calculated for each of the 8 scales, the 2 summary measures, and changes from baseline for each treatment group.",
+          "timeFrame": "Week 12"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Mental Health Component Score",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures. The SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability. Additionally, two summary scale scores can be calculated: the Physical Component Summary (PCS) and the Mental Component Summary (MCS). Summary statistics were calculated for each of the 8 scales, the 2 summary measures, and changes from baseline for each treatment group.",
+          "timeFrame": "Week 16 (Follow-up)"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Physical Component Score",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures. The SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability. Additionally, two summary scale scores can be calculated: the Physical Component Summary (PCS) and the Mental Component Summary (MCS). Summary statistics were calculated for each of the 8 scales, the 2 summary measures, and changes from baseline for each treatment group.",
+          "timeFrame": "Baseline"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Physical Component Score",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures. The SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability. Additionally, two summary scale scores can be calculated: the Physical Component Summary (PCS) and the Mental Component Summary (MCS). Summary statistics were calculated for each of the 8 scales, the 2 summary measures, and changes from baseline for each treatment group.",
+          "timeFrame": "Week 4"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Physical Component Score",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures. The SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability. Additionally, two summary scale scores can be calculated: the Physical Component Summary (PCS) and the Mental Component Summary (MCS). Summary statistics were calculated for each of the 8 scales, the 2 summary measures, and changes from baseline for each treatment group.",
+          "timeFrame": "Week 8"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Physical Component Score",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures. The SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability. Additionally, two summary scale scores can be calculated: the Physical Component Summary (PCS) and the Mental Component Summary (MCS). Summary statistics were calculated for each of the 8 scales, the 2 summary measures, and changes from baseline for each treatment group.",
+          "timeFrame": "Week 12"
+        },
+        {
+          "measure": "SF-36 Health Questionnaire - Version 2 (SF-36v2) - Physical Component Score",
+          "description": "The SF-36v2 (Acute version) is a 36-item generic health status measure that yields an 8-scale profile of functional health and well-being as well as psychometrically-based physical and mental health summary measures. The SF-36v2 consists of eight scaled scores, which are the weighted sums of the questions in their section. Each scale is directly transformed into a 0-100 scale. The lower the score the more disability, while the higher the score the less disability. Additionally, two summary scale scores can be calculated: the Physical Component Summary (PCS) and the Mental Component Summary (MCS). Summary statistics were calculated for each of the 8 scales, the 2 summary measures, and changes from baseline for each treatment group.",
+          "timeFrame": "Week 16 (Follow-up)"
+        }
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Key Inclusion Criteria:\n\n* Diagnosis of rheumatoid arthritis, based on the American College of Rheumatology (ACR) 1987 Revised Criteria, prior to first dose of study drug.\n* Patient has received a stable dose of methotrexate for ≥ 6 weeks prior to first dose of study drug and is willing to continue on this regimen for the duration of the study.\n* Patient has received a stable dose of folate for ≥ 6 weeks and is willing to continue on this regimen for the duration of the study.\n* No prior use of biological agents for the treatment of rheumatoid arthritis.\n* Additional criteria exist.\n\nKey Exclusion Criteria:\n\n* Diagnosis of any other inflammatory or non-inflammatory arthritis that may interfere with disease activity assessments or clinically apparent osteoarthritis which would affect subsequent efficacy measures.\n* A history of severe, progressive, and/or uncontrolled renal, hepatic, hematological, gastrointestinal, endocrine, pulmonary, cardiac, neurological disease or severe systemic involvement with rheumatoid arthritis.\n* Additional criteria exist.",
+      "healthyVolunteers": false,
+      "sex": "ALL",
+      "minimumAge": "18 Years",
+      "stdAges": [
+        "ADULT",
+        "OLDER_ADULT"
+      ]
+    },
+    "contactsLocationsModule": {
+      "overallOfficials": [
+        {
+          "name": "Pfizer CT.gov Call Center",
+          "affiliation": "Pfizer",
+          "role": "STUDY_DIRECTOR"
+        }
+      ],
+      "locations": [
+        {
+          "facility": "Spartanburg Medical Research",
+          "city": "Spartanburg",
+          "state": "South Carolina",
+          "zip": "29303",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 34.94957,
+            "lon": -81.93205
+          }
+        },
+        {
+          "facility": "Asistencia Integral en Reumatologia",
+          "city": "Buenos Aires",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -34.61315,
+            "lon": -58.37723
+          }
+        },
+        {
+          "facility": "CEMIC",
+          "city": "Buenos Aires",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -34.61315,
+            "lon": -58.37723
+          }
+        },
+        {
+          "facility": "Hospital Britanico",
+          "city": "Buenos Aires",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -34.61315,
+            "lon": -58.37723
+          }
+        },
+        {
+          "facility": "CER San Juan",
+          "city": "San Juan",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -31.53726,
+            "lon": -68.52568
+          }
+        },
+        {
+          "facility": "Centro Medico Privado de Reumatologia",
+          "city": "San Miguel de Tucumán",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -26.81601,
+            "lon": -65.21051
+          }
+        },
+        {
+          "facility": "Centro de Investigaciones Clinicas del Litoral SRL",
+          "city": "Santa Fe",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -31.64881,
+            "lon": -60.70868
+          }
+        },
+        {
+          "facility": "Médicos Unidos Ltda.",
+          "city": "Goiânia",
+          "state": "Goiás",
+          "zip": "74110-120",
+          "country": "Brazil",
+          "geoPoint": {
+            "lat": -16.67861,
+            "lon": -49.25389
+          }
+        },
+        {
+          "facility": "CETI - Hospital das Clínicas da Universidade Federal do Paraná",
+          "city": "Curitiba",
+          "state": "Paraná",
+          "zip": "80060",
+          "country": "Brazil",
+          "geoPoint": {
+            "lat": -25.42778,
+            "lon": -49.27306
+          }
+        },
+        {
+          "facility": "Hospital de Clínicas de Porto Alegre",
+          "city": "Porto Alegre",
+          "state": "Rio Grande do Sul",
+          "zip": "90035-003",
+          "country": "Brazil",
+          "geoPoint": {
+            "lat": -30.03283,
+            "lon": -51.23019
+          }
+        },
+        {
+          "facility": "Hospital São Lucas da da Pontifícia Universidade Católica do Rio Grande do Sul",
+          "city": "Porto Alegre",
+          "state": "Rio Grande do Sul",
+          "zip": "90610-000",
+          "country": "Brazil",
+          "geoPoint": {
+            "lat": -30.03283,
+            "lon": -51.23019
+          }
+        },
+        {
+          "facility": "Hospital São Paulo / Instituto Paulista de Reumatologia",
+          "city": "São Paulo",
+          "state": "São Paulo",
+          "zip": "04026-000",
+          "country": "Brazil",
+          "geoPoint": {
+            "lat": -23.5475,
+            "lon": -46.63611
+          }
+        },
+        {
+          "facility": "Hospital Heliópolis",
+          "city": "São Paulo",
+          "state": "São Paulo",
+          "zip": "04230-000",
+          "country": "Brazil",
+          "geoPoint": {
+            "lat": -23.5475,
+            "lon": -46.63611
+          }
+        },
+        {
+          "facility": "Instituto de Medicina Avançada (IMA Brasil)",
+          "city": "São Paulo",
+          "state": "São Paulo",
+          "zip": "05437-010",
+          "country": "Brazil",
+          "geoPoint": {
+            "lat": -23.5475,
+            "lon": -46.63611
+          }
+        },
+        {
+          "facility": "Budai Irgalmasrendi Kórház - Allergólógia és Immunológia",
+          "city": "Budapest",
+          "country": "Hungary",
+          "geoPoint": {
+            "lat": 47.49835,
+            "lon": 19.04045
+          }
+        },
+        {
+          "facility": "Synexus Ltd Hungary",
+          "city": "Budapest",
+          "country": "Hungary",
+          "geoPoint": {
+            "lat": 47.49835,
+            "lon": 19.04045
+          }
+        },
+        {
+          "facility": "Békés Megyei Pándy Kálmán Kórház - Rheumatology",
+          "city": "Gyula",
+          "country": "Hungary",
+          "geoPoint": {
+            "lat": 46.65,
+            "lon": 21.28333
+          }
+        },
+        {
+          "facility": "Mozgasszervi Rehabilitacios Kozpont",
+          "city": "Mezőkövesd",
+          "country": "Hungary",
+          "geoPoint": {
+            "lat": 47.81667,
+            "lon": 20.58333
+          }
+        },
+        {
+          "facility": "Fejér Megyei Szent György Kórház - Rheumatology",
+          "city": "Székesfehérvár",
+          "country": "Hungary",
+          "geoPoint": {
+            "lat": 47.18995,
+            "lon": 18.41034
+          }
+        },
+        {
+          "facility": "MÁV Kórház - Clinical Pharmacology",
+          "city": "Szolnok",
+          "country": "Hungary",
+          "geoPoint": {
+            "lat": 47.18066,
+            "lon": 20.19835
+          }
+        },
+        {
+          "facility": "Vas Megyei Markusovszky Korhaz Lajos Általános, Rehabilitációs és Gyógyfürdő Kórház, Egyetemi Oktató Kórház, Zártkörűen Működő Nonprofit Részvénytársaság - Rheumatology",
+          "city": "Szombathely",
+          "country": "Hungary",
+          "geoPoint": {
+            "lat": 47.23088,
+            "lon": 16.62155
+          }
+        },
+        {
+          "facility": "Instituto de Investigacion y Seguridad Medica EIRL",
+          "city": "Arequipa",
+          "country": "Peru",
+          "geoPoint": {
+            "lat": -16.39899,
+            "lon": -71.53747
+          }
+        },
+        {
+          "facility": "Clinica San Felipe - Centro de Estudios Clinicos CGYM",
+          "city": "Lima",
+          "country": "Peru",
+          "geoPoint": {
+            "lat": -12.04318,
+            "lon": -77.02824
+          }
+        },
+        {
+          "facility": "Clínica Ricardo Palma- Sitio de Investigacion de Reumatologia",
+          "city": "Lima",
+          "country": "Peru",
+          "geoPoint": {
+            "lat": -12.04318,
+            "lon": -77.02824
+          }
+        },
+        {
+          "facility": "Hospital Maria Auxiliadora - Centro de Investigaciones Medicas",
+          "city": "Lima",
+          "country": "Peru",
+          "geoPoint": {
+            "lat": -12.04318,
+            "lon": -77.02824
+          }
+        },
+        {
+          "facility": "Centrum Osteoporozy i Chorób Kostno-Stawowych",
+          "city": "Bialystok",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 53.13333,
+            "lon": 23.16433
+          }
+        },
+        {
+          "facility": "Wojewódzki Szpital Zespolony - Oddział Reumatologiczny",
+          "city": "Elblag",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 54.1522,
+            "lon": 19.40884
+          }
+        },
+        {
+          "facility": "Centrum Leczenia Chorob Cywilizacyjnych",
+          "city": "Gdynia",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 54.51889,
+            "lon": 18.53188
+          }
+        },
+        {
+          "facility": "NZOZ Reumed",
+          "city": "Lublin",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 51.25058,
+            "lon": 22.57009
+          }
+        },
+        {
+          "facility": "Centrum Leczenia Chorob Cywilizacyjnych",
+          "city": "Warsaw",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 52.22977,
+            "lon": 21.01178
+          }
+        },
+        {
+          "facility": "Synexus SCM Sp. z o.o.",
+          "city": "Wroclaw",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 51.10286,
+            "lon": 17.03006
+          }
+        },
+        {
+          "facility": "Spitalul Clinic \"Sf, Maria\"",
+          "city": "Bucharest",
+          "country": "Romania",
+          "geoPoint": {
+            "lat": 44.43225,
+            "lon": 26.10626
+          }
+        },
+        {
+          "facility": "Spitalul Clinic Judetean de Urgenta",
+          "city": "Cluj-Napoca",
+          "country": "Romania",
+          "geoPoint": {
+            "lat": 46.76667,
+            "lon": 23.6
+          }
+        },
+        {
+          "facility": "Spitalul Clinic Judetean de Urgenta",
+          "city": "Târgu Mureş",
+          "country": "Romania",
+          "geoPoint": {
+            "lat": 46.54245,
+            "lon": 24.55747
+          }
+        },
+        {
+          "facility": "Cabinet Medical \"Prof. Dr. Miorara Banciu\"",
+          "city": "Timișoara",
+          "country": "Romania",
+          "geoPoint": {
+            "lat": 45.75372,
+            "lon": 21.22571
+          }
+        }
+      ]
+    }
+  },
+  "derivedSection": {
+    "miscInfoModule": {
+      "versionHolder": "2026-12-09"
+    },
+    "conditionBrowseModule": {
+      "meshes": [
+        {
+          "id": "D001172",
+          "term": "Arthritis, Rheumatoid"
+        }
+      ],
+      "ancestors": [
+        {
+          "id": "D001168",
+          "term": "Arthritis"
+        },
+        {
+          "id": "D007592",
+          "term": "Joint Diseases"
+        },
+        {
+          "id": "D009140",
+          "term": "Musculoskeletal Diseases"
+        },
+        {
+          "id": "D012216",
+          "term": "Rheumatic Diseases"
+        },
+        {
+          "id": "D003240",
+          "term": "Connective Tissue Diseases"
+        },
+        {
+          "id": "D017437",
+          "term": "Skin and Connective Tissue Diseases"
+        },
+        {
+          "id": "D001327",
+          "term": "Autoimmune Diseases"
+        },
+        {
+          "id": "D007154",
+          "term": "Immune System Diseases"
+        }
+      ]
+    }
+  },
+  "hasResults": true
+}

@@ -1,0 +1,2105 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT07621809",
+      "orgStudyIdInfo": {
+        "id": "CVAY736A22301"
+      },
+      "secondaryIdInfos": [
+        {
+          "id": "2025-522271-29-00",
+          "type": "OTHER",
+          "domain": "EU CTR"
+        }
+      ],
+      "organization": {
+        "fullName": "Novartis",
+        "class": "INDUSTRY"
+      },
+      "briefTitle": "Two Arm, Double-blind, Phase III Study Assessing Efficacy and Safety of Ianalumab Versus Placebo, in Participants With Sjögren's Disease With High Symptom Burden",
+      "officialTitle": "A Randomized, Double-blind, Placebo-controlled, 2-arm Multicenter Phase III Study to Assess the Efficacy and Safety of Ianalumab in Participants With Sjogren's Disease With High Symptom Burden (THALASSA)",
+      "acronym": "THALASSA"
+    },
+    "statusModule": {
+      "statusVerifiedDate": "2026-12",
+      "overallStatus": "RECRUITING",
+      "expandedAccessInfo": {
+        "hasExpandedAccess": false
+      },
+      "startDateStruct": {
+        "date": "2026-07-16",
+        "type": "ACTUAL"
+      },
+      "primaryCompletionDateStruct": {
+        "date": "2029-08-15",
+        "type": "ESTIMATED"
+      },
+      "completionDateStruct": {
+        "date": "2033-08-14",
+        "type": "ESTIMATED"
+      },
+      "studyFirstSubmitDate": "2026-05-26",
+      "studyFirstSubmitQcDate": "2026-05-26",
+      "studyFirstPostDateStruct": {
+        "date": "2026-06-02",
+        "type": "ACTUAL"
+      },
+      "lastUpdateSubmitDate": "2026-12-02",
+      "lastUpdatePostDateStruct": {
+        "date": "2026-12-03",
+        "type": "ACTUAL"
+      }
+    },
+    "sponsorCollaboratorsModule": {
+      "responsibleParty": {
+        "type": "SPONSOR"
+      },
+      "leadSponsor": {
+        "name": "Novartis Pharmaceuticals",
+        "class": "INDUSTRY"
+      }
+    },
+    "oversightModule": {
+      "isFdaRegulatedDrug": true,
+      "isFdaRegulatedDevice": false
+    },
+    "descriptionModule": {
+      "briefSummary": "The purpose of this study is to demonstrate the efficacy and safety of ianalumab (VAY736) 300 mg administered subcutaneously (s.c.) monthly for 52 weeks in adult participants with Sjögren's disease who have high symptom burden.",
+      "detailedDescription": "This is a double-blind, randomized, placebo-controlled multicenter 2-arm Phase III study, evaluating 300 mg ianalumab s.c. against placebo s.c. in adult participants with Sjögren's disease with high symptom burden."
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Sjögren´s Disease"
+      ],
+      "keywords": [
+        "Sjögren´s disease",
+        "ianalumab",
+        "VAY736",
+        "high symptom burden",
+        "B cell depleting therapy",
+        "BAFF receptor",
+        "BAFF-R",
+        "ESSDAI",
+        "ESSPRI",
+        "SSSD",
+        "monoclonal antibody",
+        "dryness",
+        "fatigue",
+        "autoimmune disease",
+        "sicca syndrome",
+        "THALASSA"
+      ]
+    },
+    "designModule": {
+      "studyType": "INTERVENTIONAL",
+      "phases": [
+        "PHASE3"
+      ],
+      "designInfo": {
+        "allocation": "RANDOMIZED",
+        "interventionModel": "PARALLEL",
+        "primaryPurpose": "TREATMENT",
+        "maskingInfo": {
+          "masking": "TRIPLE",
+          "whoMasked": [
+            "PARTICIPANT",
+            "CARE_PROVIDER",
+            "INVESTIGATOR"
+          ]
+        }
+      },
+      "enrollmentInfo": {
+        "count": 570,
+        "type": "ESTIMATED"
+      }
+    },
+    "armsInterventionsModule": {
+      "armGroups": [
+        {
+          "label": "VAY736 - 300 mg",
+          "type": "EXPERIMENTAL",
+          "description": "VAY736 once monthly solution for injection for subcutaneous use.",
+          "interventionNames": [
+            "Drug: VAY736"
+          ]
+        },
+        {
+          "label": "Placebo",
+          "type": "PLACEBO_COMPARATOR",
+          "description": "Placebo once monthly solution for injection for subcutaneous use.",
+          "interventionNames": [
+            "Drug: Placebo"
+          ]
+        }
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "VAY736",
+          "description": "VAY736 once monthly solution for injection for subcutaneous use.",
+          "armGroupLabels": [
+            "VAY736 - 300 mg"
+          ],
+          "otherNames": [
+            "ianalumab"
+          ]
+        },
+        {
+          "type": "DRUG",
+          "name": "Placebo",
+          "description": "Placebo once monthly solution for injection for subcutaneous use.",
+          "armGroupLabels": [
+            "Placebo"
+          ]
+        }
+      ]
+    },
+    "outcomesModule": {
+      "primaryOutcomes": [
+        {
+          "measure": "Change from baseline in SSSD oral dryness score",
+          "description": "The Sjögren's Syndrome Symptom Diary (SSSD) oral dryness score is a patient-reported measure assessing severity of mouth dryness. The mouth dryness symptom is scored daily on a numerical scale (higher scores = worse symptoms).",
+          "timeFrame": "Baseline to Week 52"
+        }
+      ],
+      "secondaryOutcomes": [
+        {
+          "measure": "Change from baseline in SSSD summary score",
+          "description": "The SSSD summary score is calculated over a defined time window. Each symptom is scored daily on a numerical scale (higher scores = worse symptoms).",
+          "timeFrame": "Baseline to Week 52"
+        },
+        {
+          "measure": "Change from baseline in ESSPRI score",
+          "description": "The EULAR Sjögren's Syndrome Patient Reported Index (ESSPRI) score is a validated patient-reported outcome assessing three symptom domains: dryness, pain and fatigue. Scores range from 0 (no symptoms) to 10 (worst imaginable symptoms).",
+          "timeFrame": "Baseline to Week 52"
+        },
+        {
+          "measure": "Change from baseline in stimulated whole salivary flow (sSF)",
+          "description": "The stimulated whole salivary flow rate, is an objective functional assessment of salivary gland activity, measuring saliva production under stimulation. Higher values indicate better salivary gland function.",
+          "timeFrame": "Baseline to Week 52"
+        },
+        {
+          "measure": "Change from baseline in Patient's Global Assessment (PaGA) NRS score",
+          "description": "The Patient's Global Assessment of disease activity captures the patient's overall perception of disease activity. It is assessed using a Numerical Rating Scale (NRS) from 0 to 10. Higher scores indicate worse perceived disease activity.",
+          "timeFrame": "Baseline to Week 52"
+        },
+        {
+          "measure": "Proportion of participants achieving SSSD response",
+          "description": "Proportion of participants achieving a clinically meaningful improvement in the SSSD summary score at Week 52.",
+          "timeFrame": "Week 52"
+        },
+        {
+          "measure": "Proportion of participants achieving ESSPRI response",
+          "description": "Proportion of participants achieving a clinically meaningful improvement in the ESSPRI score at Week 52.",
+          "timeFrame": "Week 52"
+        },
+        {
+          "measure": "Change from baseline in SSSD eye dryness score",
+          "description": "The SSSD eye dryness item score is a patient-reported measure assessing severity of eye dryness. The eye dryness symptom is scored daily on a numerical scale (higher scores = worse symptoms).",
+          "timeFrame": "Baseline to Week 52"
+        },
+        {
+          "measure": "Change from baseline in FACIT-Fatigue score",
+          "description": "The Functional Assessment of Chronic Illness Therapy-Fatigue (FACIT-Fatigue) score is a 13-item questionnaire assessing fatigue and its impact on daily activities over the previous 7 days. Higher scores indicate less fatigue / better functioning.",
+          "timeFrame": "Baseline to Week 52"
+        },
+        {
+          "measure": "Change from baseline in Sjögren's-Related Quality of Life (SRQoL) score",
+          "description": "The Sjögren's-Related Quality of Life (SRQoL) score is a disease-specific quality-of-life instrument evaluating the impact of Sjögren's disease on physical, emotional, social and daily functioning. Lower scores indicate better quality of life.",
+          "timeFrame": "Baseline to Week 52"
+        }
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n* Male or female participants ≥ 18 years of age or as per country-specific legal adult age, whichever is higher\n* Classification of Sjögren's disease according to ACR/EULAR 2016 criteria.\n* Seropositive for anti-Ro/SSA antibodies at screening\n* SSSD oral dryness score ≥ 5 and overall SSSD summary score ≥5 collected over 14 consecutive days during the Screening 2 period\n* Screening ESSDAI biologic and/or hematologic domain \\> 0 Note: laboratory abnormalities for scoring must be confirmed as associated with Sjögren's disease and not be due to other underlying conditions.\n* Stimulated whole salivary flow (sSF) rate \\> 0.3 mL/min at screening\n* Participants taking hydroxychloroquine (≤ 400 mg/day) are allowed to continue their medication, and must have been on a stable dose for at least 4 weeks prior to screening, which should be maintained throughout the 52 weeks of the blinded treatment period.\n* Predniso(lo)ne ≤ 5 mg/day or equivalent are allowed for up to 16 weeks post-randomization.\n\nExclusion Criteria:\n\n* Presence of another autoimmune rheumatic disease that is active and constitutes the principal illness, specifically:\n* Systemic sclerosis (SSc)\n* Any other associated connective tissue disease (e.g., lupus nephritis (LN), large vessel vasculitis (LVV), Sharp syndrome (mixed connective tissue disease)) that is active and requires immunosuppressive treatment outside the scope of this trial and would impede on Sjögren's disease organ domain assessments.\n* Concurrent diagnosis or history of fibromyalgia or overlapping inflammatory diseases\n* Prior treatment with B-cell-depleting therapy (e.g., rituximab, other anti-CD20 mAb, anti-CD22 mAb, or anti-CD52 mAb) within:\n* 36 weeks prior to randomization, or\n* As long as B-cell count is less than the lower limit of normal (LLN) or baseline value prior to receipt of previous B-cell-depleting therapy (whichever is lower) at Screening.\n* Prior treatment with ianalumab\n* Prior treatment with any of the following within the given period prior to Screening:\n* Within 5 half-lives prior to Screening: iscalimab (anti-CD 40 mAb), belimumab (anti-BAFF mAb), abatacept (CTLA4-Fc Ig), anti-tumor necrosis factor alpha (TNFα) biologic agents, immunoglobulins (i.v./s.c.), plasmapheresis, any other investigational biologic medicines under investigation for Sjögren's disease\n* Within 4 weeks OR drug-specific 5 half-lives elimination period (if longer than 4 weeks) prior to screening: i.v. or oral cyclophosphamide, mycophenolate mofetil (MMF), methotrexate, azathioprine, i.v. or oral cyclosporine A or any other immunosuppressants (e.g., JAK inhibitors or other kinase inhibitors).\n* History of hypersensitivity to any of the study drugs or their excipients, or to drugs of similar chemical classes (e.g., mAb of IgG1 class) or to any of the constituents of the study drug formulation (sucrose, L-histidine hydrochloride/L-histidine, polysorbate 20).",
+      "healthyVolunteers": false,
+      "sex": "ALL",
+      "minimumAge": "18 Years",
+      "stdAges": [
+        "ADULT",
+        "OLDER_ADULT"
+      ]
+    },
+    "contactsLocationsModule": {
+      "centralContacts": [
+        {
+          "name": "Novartis Pharmaceuticals",
+          "role": "CONTACT",
+          "phone": "1-888-669-6682",
+          "email": "novartis.email@novartis.com"
+        },
+        {
+          "name": "Novartis Pharmaceuticals",
+          "role": "CONTACT",
+          "phone": "+41613241111"
+        }
+      ],
+      "locations": [
+        {
+          "facility": "Sun Valley Arthritis Center Ltd",
+          "status": "RECRUITING",
+          "city": "Peoria",
+          "state": "Arizona",
+          "zip": "85381",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Jessica Peters",
+              "role": "CONTACT",
+              "phone": "+1 623 825 5591",
+              "email": "jessica.peters@sclamanagement.com"
+            },
+            {
+              "name": "Joy Schechtman",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 33.5806,
+            "lon": -112.23738
+          }
+        },
+        {
+          "facility": "Unity Health Rheumatology",
+          "status": "RECRUITING",
+          "city": "Searcy",
+          "state": "Arkansas",
+          "zip": "72143",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Anita LaMonica",
+              "role": "CONTACT",
+              "phone": "+1 501 278 2800",
+              "email": "anita.lamonica@unity-health.org"
+            },
+            {
+              "name": "Shailendra K Singh",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 35.25064,
+            "lon": -91.73625
+          }
+        },
+        {
+          "facility": "Advanced Medical Research",
+          "status": "RECRUITING",
+          "city": "La Palma",
+          "state": "California",
+          "zip": "90623",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Artur Arakelyan",
+              "role": "CONTACT",
+              "phone": "+1 714 752 6587",
+              "email": "aarakelyan@advmedresearch.com"
+            },
+            {
+              "name": "Gerald Ho",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 33.8464,
+            "lon": -118.04673
+          }
+        },
+        {
+          "facility": "Medvin Clinical Research",
+          "status": "RECRUITING",
+          "city": "Van Nuys",
+          "state": "California",
+          "zip": "91405",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Citlali Garcia",
+              "role": "CONTACT",
+              "phone": "+1 626 966 1909",
+              "email": "citlali@medvinresearch.com"
+            },
+            {
+              "name": "Samy Metyas",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 34.18667,
+            "lon": -118.44897
+          }
+        },
+        {
+          "facility": "Denver Arthritis Clinic",
+          "status": "RECRUITING",
+          "city": "Denver",
+          "state": "Colorado",
+          "zip": "80230",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Theresa Hernandez",
+              "role": "CONTACT",
+              "phone": "+1 303 394 2828",
+              "email": "THERNANDEZ@DACDENVER.COM"
+            },
+            {
+              "name": "Christopher Ryan Antolini",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 39.73915,
+            "lon": -104.9847
+          }
+        },
+        {
+          "facility": "Clinical Res Of W Florida",
+          "status": "RECRUITING",
+          "city": "Clearwater",
+          "state": "Florida",
+          "zip": "33765",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Bridget Huntley",
+              "role": "CONTACT",
+              "phone": "+1 727 466 0078",
+              "email": "bhuntley@crwf.com"
+            },
+            {
+              "name": "Rodney Daniel",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 27.96585,
+            "lon": -82.8001
+          }
+        },
+        {
+          "facility": "GNP Research",
+          "status": "RECRUITING",
+          "city": "Cooper City",
+          "state": "Florida",
+          "zip": "33024",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Nancy Villalobos",
+              "role": "CONTACT",
+              "email": "nancy@gnpresearch.com"
+            },
+            {
+              "name": "Mark Jaffe",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 26.05731,
+            "lon": -80.27172
+          }
+        },
+        {
+          "facility": "Clinical Research of West Florida Inc",
+          "status": "RECRUITING",
+          "city": "Tampa",
+          "state": "Florida",
+          "zip": "33606",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Sydney K Mullen",
+              "role": "CONTACT",
+              "phone": "+1 813 870 1292",
+              "email": "smullen@crwf.com"
+            },
+            {
+              "name": "John Carter",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 27.94752,
+            "lon": -82.45843
+          }
+        },
+        {
+          "facility": "Willow Rheumatology Wellness",
+          "status": "RECRUITING",
+          "city": "Willowbrook",
+          "state": "Illinois",
+          "zip": "60527",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Avni Singh",
+              "role": "CONTACT",
+              "phone": "+1 630 794 8649",
+              "email": "asingh@willowrheum.com"
+            },
+            {
+              "name": "Angela R Crowley",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 41.76975,
+            "lon": -87.93589
+          }
+        },
+        {
+          "facility": "Tufts Medical Center",
+          "status": "RECRUITING",
+          "city": "Boston",
+          "state": "Massachusetts",
+          "zip": "02111",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Elizabeth Tzavaras",
+              "role": "CONTACT",
+              "phone": "+1 504 427 7001",
+              "email": "Elizabeth.Tzavaras@tufts.edu"
+            },
+            {
+              "name": "Athena Papas",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 42.35843,
+            "lon": -71.05977
+          }
+        },
+        {
+          "facility": "Clinical Research Inst of MI",
+          "status": "RECRUITING",
+          "city": "Saint Clair Shores",
+          "state": "Michigan",
+          "zip": "48081",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Amelia Laurence",
+              "role": "CONTACT",
+              "phone": "+1 586 777 7577",
+              "email": "alaurence@researchmi.com"
+            },
+            {
+              "name": "Andrew Sulich",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 42.49698,
+            "lon": -82.88881
+          }
+        },
+        {
+          "facility": "Arthritis Rheumatology and Bone Disease Associates PA",
+          "status": "RECRUITING",
+          "city": "Voorhees Township",
+          "state": "New Jersey",
+          "zip": "08043",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Shannon Chalginow",
+              "role": "CONTACT",
+              "phone": "+1856 424 5005",
+              "email": "schalginow@arbda.com"
+            },
+            {
+              "name": "Nadishani Dissanayaka",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 40.4795,
+            "lon": -74.49062
+          }
+        },
+        {
+          "facility": "St Lawrence Health System",
+          "status": "RECRUITING",
+          "city": "Potsdam",
+          "state": "New York",
+          "zip": "13676",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Mckailey Lyndaker",
+              "role": "CONTACT",
+              "phone": "+1 315 261 5611",
+              "email": "mckailey.lyndaker@rochesterregional.org"
+            },
+            {
+              "name": "Eyal Kedar",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 44.66978,
+            "lon": -74.98131
+          }
+        },
+        {
+          "facility": "On Site Clinical Solutions Llc",
+          "status": "RECRUITING",
+          "city": "Charlotte",
+          "state": "North Carolina",
+          "zip": "28202",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Roshini Narayanaswamy",
+              "role": "CONTACT",
+              "email": "rnara@onsiteclinical.com"
+            },
+            {
+              "name": "Rakesh C Patel",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 35.22709,
+            "lon": -80.84313
+          }
+        },
+        {
+          "facility": "Carolina Arthritis Associates",
+          "status": "RECRUITING",
+          "city": "Wilmington",
+          "state": "North Carolina",
+          "zip": "28401",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Jodi Daniel",
+              "role": "CONTACT",
+              "phone": "+1 910 762 1182",
+              "email": "study@carolinaarthritis.com"
+            },
+            {
+              "name": "Mark Harris",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 34.23556,
+            "lon": -77.94604
+          }
+        },
+        {
+          "facility": "RAO Research LLC",
+          "status": "RECRUITING",
+          "city": "Oklahoma City",
+          "state": "Oklahoma",
+          "zip": "73116",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Mary Turner",
+              "role": "CONTACT",
+              "phone": "+1 405 608 8060",
+              "email": "mturner@raoklahoma.com"
+            },
+            {
+              "name": "John Goetzinger",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 35.46756,
+            "lon": -97.51643
+          }
+        },
+        {
+          "facility": "West Tennessee Research Institute",
+          "status": "RECRUITING",
+          "city": "Jackson",
+          "state": "Tennessee",
+          "zip": "38305",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Judith Padilla",
+              "role": "CONTACT",
+              "phone": "+1 731 664 0002",
+              "email": "jpadilla@arthritisclinic.org"
+            },
+            {
+              "name": "Jacob A Aelion",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 35.61452,
+            "lon": -88.81395
+          }
+        },
+        {
+          "facility": "Shelby Research LLC",
+          "status": "RECRUITING",
+          "city": "Memphis",
+          "state": "Tennessee",
+          "zip": "38119",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Subhash Eedarapalli",
+              "role": "CONTACT",
+              "phone": "+1 901 681 9670",
+              "email": "shelbyres261@outlook.com"
+            },
+            {
+              "name": "Ramesh C Gupta",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 35.14953,
+            "lon": -90.04898
+          }
+        },
+        {
+          "facility": "Novel Research LLC",
+          "status": "RECRUITING",
+          "city": "Bellaire",
+          "state": "Texas",
+          "zip": "77401",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Hassan Khan",
+              "role": "CONTACT",
+              "phone": "+1 281 944 3610",
+              "email": "khan@novelresearch.net"
+            },
+            {
+              "name": "Wajeeha Yousaf",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 29.70579,
+            "lon": -95.45883
+          }
+        },
+        {
+          "facility": "Arthritis Care of Texas",
+          "status": "RECRUITING",
+          "city": "Corpus Christi",
+          "state": "Texas",
+          "zip": "78415",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Tatum Trevino",
+              "role": "CONTACT",
+              "phone": "+1 361 400 7700",
+              "email": "tatum.trevino@sclamanagement.com"
+            },
+            {
+              "name": "Eric Ping Chiang",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 27.80058,
+            "lon": -97.39638
+          }
+        },
+        {
+          "facility": "Precision Comprehensive Clinical Research Solutions",
+          "status": "RECRUITING",
+          "city": "Euless",
+          "state": "Texas",
+          "zip": "76040",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Akshay Shetty",
+              "role": "CONTACT",
+              "email": "ashetty@pccrsolutions.com"
+            },
+            {
+              "name": "Renuka Basavaraju",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 32.83707,
+            "lon": -97.08195
+          }
+        },
+        {
+          "facility": "Abigail Neiman MD PA",
+          "status": "RECRUITING",
+          "city": "Houston",
+          "state": "Texas",
+          "zip": "77024",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Hina Arshad",
+              "role": "CONTACT",
+              "phone": "+1 832 834 5627",
+              "email": "hina@novelresearch.net"
+            },
+            {
+              "name": "Abigail Neiman",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 29.76328,
+            "lon": -95.36327
+          }
+        },
+        {
+          "facility": "Texas Arthritis and Rheumatology Associates",
+          "status": "RECRUITING",
+          "city": "Katy",
+          "state": "Texas",
+          "zip": "77450",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Muhammad Hassan",
+              "role": "CONTACT",
+              "email": "mhassan@springclinicalresearch.com"
+            },
+            {
+              "name": "Tara Jabeen Rizvi",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 29.78579,
+            "lon": -95.8244
+          }
+        },
+        {
+          "facility": "Accurate Clinical Research",
+          "status": "RECRUITING",
+          "city": "League City",
+          "state": "Texas",
+          "zip": "77573",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "David Batista",
+              "role": "CONTACT",
+              "phone": "+1 281 422 7179",
+              "email": "dbatista@accurateclinicalresearch.com"
+            },
+            {
+              "name": "Sabeen Najam",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 29.50745,
+            "lon": -95.09493
+          }
+        },
+        {
+          "facility": "TEKTON",
+          "status": "RECRUITING",
+          "city": "Leander",
+          "state": "Texas",
+          "zip": "78641",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Stephanie Garcia",
+              "role": "CONTACT",
+              "phone": "+1 512 388 5717",
+              "email": "sgarcia@tektonresearch.com"
+            },
+            {
+              "name": "Paul K Pickrell",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 30.57881,
+            "lon": -97.85307
+          }
+        },
+        {
+          "facility": "Arthritis Northwest PLLC",
+          "status": "RECRUITING",
+          "city": "Spokane",
+          "state": "Washington",
+          "zip": "99216",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Corine Nguyen",
+              "role": "CONTACT",
+              "phone": "+1 509 838 6500",
+              "email": "cnguyen@arthritisnw.com"
+            },
+            {
+              "name": "Michael C Coan",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 47.65966,
+            "lon": -117.42908
+          }
+        },
+        {
+          "facility": "Rheumatic Disease Center",
+          "status": "RECRUITING",
+          "city": "Glendale",
+          "state": "Wisconsin",
+          "zip": "53217",
+          "country": "United States",
+          "contacts": [
+            {
+              "name": "Alyssa Zaffino",
+              "role": "CONTACT",
+              "phone": "+1 414 351 4009#38",
+              "email": "alyssa.zaffino@rdcwi.com"
+            },
+            {
+              "name": "Kurt Oelke",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 43.13529,
+            "lon": -87.93564
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Caba",
+          "zip": "C1015ABO",
+          "country": "Argentina"
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Capital Federal",
+          "zip": "C1023AAB",
+          "country": "Argentina"
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "San Miguel de Tucumán",
+          "zip": "T4000AXL",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -26.81601,
+            "lon": -65.21051
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Maroochydore",
+          "state": "Queensland",
+          "zip": "4558",
+          "country": "Australia",
+          "geoPoint": {
+            "lat": -26.66008,
+            "lon": 153.09953
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Graz",
+          "zip": "8036",
+          "country": "Austria",
+          "geoPoint": {
+            "lat": 47.06733,
+            "lon": 15.44197
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Vienna",
+          "zip": "1090",
+          "country": "Austria",
+          "geoPoint": {
+            "lat": 48.20849,
+            "lon": 16.37208
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Vitória",
+          "state": "Espírito Santo",
+          "zip": "29040-091",
+          "country": "Brazil",
+          "geoPoint": {
+            "lat": -20.31944,
+            "lon": -40.33778
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Sao Jose Rio Preto",
+          "state": "São Paulo",
+          "zip": "15090-000",
+          "country": "Brazil"
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "São Paulo",
+          "state": "São Paulo",
+          "zip": "01232-010",
+          "country": "Brazil",
+          "geoPoint": {
+            "lat": -23.5475,
+            "lon": -46.63611
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "São Paulo",
+          "state": "São Paulo",
+          "zip": "01308-050",
+          "country": "Brazil",
+          "geoPoint": {
+            "lat": -23.5475,
+            "lon": -46.63611
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "São Paulo",
+          "state": "São Paulo",
+          "zip": "05403-000",
+          "country": "Brazil",
+          "geoPoint": {
+            "lat": -23.5475,
+            "lon": -46.63611
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Sydney",
+          "state": "Nova Scotia",
+          "zip": "B1P 1P3",
+          "country": "Canada",
+          "geoPoint": {
+            "lat": 46.1351,
+            "lon": -60.1831
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Rimouski",
+          "state": "Quebec",
+          "zip": "G5L 5T1",
+          "country": "Canada",
+          "geoPoint": {
+            "lat": 48.44879,
+            "lon": -68.52396
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Sherbrooke",
+          "state": "Quebec",
+          "zip": "J1E 0N8",
+          "country": "Canada",
+          "geoPoint": {
+            "lat": 45.40008,
+            "lon": -71.89908
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Hefei",
+          "state": "Anhui",
+          "zip": "230001",
+          "country": "China",
+          "geoPoint": {
+            "lat": 31.86389,
+            "lon": 117.28083
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Shenzhen",
+          "state": "Guangdong",
+          "zip": "518020",
+          "country": "China",
+          "geoPoint": {
+            "lat": 22.54554,
+            "lon": 114.0683
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Nanjing",
+          "state": "Jiangsu",
+          "zip": "210008",
+          "country": "China",
+          "geoPoint": {
+            "lat": 32.06167,
+            "lon": 118.77778
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Nanjing",
+          "state": "Jiangsu",
+          "zip": "210029",
+          "country": "China",
+          "geoPoint": {
+            "lat": 32.06167,
+            "lon": 118.77778
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Nanchang",
+          "state": "Jiangxi",
+          "zip": "330006",
+          "country": "China",
+          "geoPoint": {
+            "lat": 28.68396,
+            "lon": 115.85306
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Pingxiang",
+          "state": "Jiangxi",
+          "zip": "337000",
+          "country": "China",
+          "geoPoint": {
+            "lat": 27.61672,
+            "lon": 113.85353
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Linyi",
+          "state": "Shandong",
+          "zip": "276100",
+          "country": "China",
+          "geoPoint": {
+            "lat": 35.06306,
+            "lon": 118.34278
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Taiyuan",
+          "state": "Shanxi",
+          "zip": "030000",
+          "country": "China",
+          "geoPoint": {
+            "lat": 37.86944,
+            "lon": 112.56028
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Chengdu",
+          "state": "Sichuan",
+          "zip": "610041",
+          "country": "China",
+          "geoPoint": {
+            "lat": 30.66667,
+            "lon": 104.06667
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Hangzhou",
+          "state": "Zhejiang",
+          "zip": "310014",
+          "country": "China",
+          "geoPoint": {
+            "lat": 30.29365,
+            "lon": 120.16142
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Wenzhou",
+          "state": "Zhejiang",
+          "zip": "325000",
+          "country": "China",
+          "geoPoint": {
+            "lat": 27.99942,
+            "lon": 120.66682
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Ningbo",
+          "state": "Zhengjiang",
+          "zip": "315211",
+          "country": "China",
+          "geoPoint": {
+            "lat": 29.87819,
+            "lon": 121.54945
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Beijing",
+          "zip": "100029",
+          "country": "China",
+          "geoPoint": {
+            "lat": 39.9075,
+            "lon": 116.39723
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Beijing",
+          "zip": "100050",
+          "country": "China",
+          "geoPoint": {
+            "lat": 39.9075,
+            "lon": 116.39723
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Beijing",
+          "zip": "100730",
+          "country": "China",
+          "geoPoint": {
+            "lat": 39.9075,
+            "lon": 116.39723
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Chongqing",
+          "zip": "400010",
+          "country": "China",
+          "geoPoint": {
+            "lat": 29.56026,
+            "lon": 106.55771
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Jiujiang",
+          "zip": "332000",
+          "country": "China",
+          "geoPoint": {
+            "lat": 29.70475,
+            "lon": 116.00206
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Xinxiang",
+          "zip": "453099",
+          "country": "China",
+          "geoPoint": {
+            "lat": 35.19033,
+            "lon": 113.80151
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Barranquilla",
+          "state": "Atlántico",
+          "zip": "081007",
+          "country": "Colombia",
+          "geoPoint": {
+            "lat": 10.96854,
+            "lon": -74.78132
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Bogota",
+          "state": "Cundinamarca",
+          "zip": "110221",
+          "country": "Colombia"
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Chía",
+          "state": "Cundinamarca",
+          "zip": "250001",
+          "country": "Colombia",
+          "geoPoint": {
+            "lat": 4.85876,
+            "lon": -74.05866
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Bogotá",
+          "zip": "111211",
+          "country": "Colombia",
+          "geoPoint": {
+            "lat": 4.60971,
+            "lon": -74.08175
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Brno",
+          "zip": "638 00",
+          "country": "Czechia",
+          "geoPoint": {
+            "lat": 49.19522,
+            "lon": 16.60796
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Prague",
+          "zip": "128 00",
+          "country": "Czechia",
+          "geoPoint": {
+            "lat": 50.08804,
+            "lon": 14.42076
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Angers",
+          "state": "France",
+          "zip": "49933",
+          "country": "France",
+          "geoPoint": {
+            "lat": 47.47156,
+            "lon": -0.55202
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Bordeaux",
+          "zip": "33075",
+          "country": "France",
+          "geoPoint": {
+            "lat": 44.84124,
+            "lon": -0.58046
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Dijon",
+          "zip": "21000",
+          "country": "France",
+          "geoPoint": {
+            "lat": 47.31344,
+            "lon": 5.01391
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "La Roche-sur-Yon",
+          "zip": "85925",
+          "country": "France",
+          "geoPoint": {
+            "lat": 46.66974,
+            "lon": -1.42757
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Le Kremlin-Bicêtre",
+          "zip": "94275",
+          "country": "France",
+          "geoPoint": {
+            "lat": 48.81471,
+            "lon": 2.36073
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Le Mans",
+          "zip": "72000",
+          "country": "France",
+          "geoPoint": {
+            "lat": 48.0021,
+            "lon": 0.20251
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Lille",
+          "zip": "59037",
+          "country": "France",
+          "geoPoint": {
+            "lat": 50.63391,
+            "lon": 3.05512
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Montpellier",
+          "zip": "34295",
+          "country": "France",
+          "geoPoint": {
+            "lat": 43.61093,
+            "lon": 3.87635
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Paris",
+          "zip": "75013",
+          "country": "France",
+          "geoPoint": {
+            "lat": 48.85341,
+            "lon": 2.3488
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Saint-Priest-en-Jarez",
+          "zip": "42270",
+          "country": "France",
+          "geoPoint": {
+            "lat": 45.4739,
+            "lon": 4.37678
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Strasbourg",
+          "zip": "67000",
+          "country": "France",
+          "geoPoint": {
+            "lat": 48.58392,
+            "lon": 7.74553
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Valenciennes",
+          "zip": "59300",
+          "country": "France",
+          "geoPoint": {
+            "lat": 50.35909,
+            "lon": 3.52506
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Vandœuvre-lès-Nancy",
+          "zip": "54511",
+          "country": "France",
+          "geoPoint": {
+            "lat": 48.66115,
+            "lon": 6.17114
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Berlin",
+          "zip": "13125",
+          "country": "Germany",
+          "geoPoint": {
+            "lat": 52.52437,
+            "lon": 13.41053
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Erlangen",
+          "zip": "91056",
+          "country": "Germany",
+          "geoPoint": {
+            "lat": 49.59099,
+            "lon": 11.00783
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Gommern",
+          "zip": "39245",
+          "country": "Germany",
+          "geoPoint": {
+            "lat": 52.07391,
+            "lon": 11.82297
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Meerbusch",
+          "zip": "40668",
+          "country": "Germany",
+          "geoPoint": {
+            "lat": 51.25268,
+            "lon": 6.68807
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "München",
+          "zip": "81667",
+          "country": "Germany",
+          "geoPoint": {
+            "lat": 51.60698,
+            "lon": 13.31243
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Ratingen",
+          "zip": "40878",
+          "country": "Germany",
+          "geoPoint": {
+            "lat": 51.29724,
+            "lon": 6.84929
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Sendenhorst",
+          "zip": "48324",
+          "country": "Germany",
+          "geoPoint": {
+            "lat": 51.84303,
+            "lon": 7.82996
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Budapest",
+          "zip": "1134",
+          "country": "Hungary",
+          "geoPoint": {
+            "lat": 47.49835,
+            "lon": 19.04045
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Kaposvár",
+          "zip": "7400",
+          "country": "Hungary",
+          "geoPoint": {
+            "lat": 46.36667,
+            "lon": 17.8
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Szeged",
+          "zip": "6725",
+          "country": "Hungary",
+          "geoPoint": {
+            "lat": 46.253,
+            "lon": 20.14824
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Kochi",
+          "state": "Kerala",
+          "zip": "682018",
+          "country": "India",
+          "geoPoint": {
+            "lat": 9.93988,
+            "lon": 76.26022
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Nashik",
+          "state": "Maharashtra",
+          "zip": "422101",
+          "country": "India",
+          "geoPoint": {
+            "lat": 19.99727,
+            "lon": 73.79096
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Jaipur",
+          "state": "Rajasthan",
+          "zip": "302004",
+          "country": "India",
+          "geoPoint": {
+            "lat": 26.91962,
+            "lon": 75.78781
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Belagavi",
+          "zip": "590001",
+          "country": "India",
+          "geoPoint": {
+            "lat": 15.85212,
+            "lon": 74.50447
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Rozzano",
+          "state": "MI",
+          "zip": "20089",
+          "country": "Italy",
+          "geoPoint": {
+            "lat": 45.38193,
+            "lon": 9.1559
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Leeuwarden",
+          "state": "Provincie Friesland",
+          "zip": "8934 AD",
+          "country": "Netherlands",
+          "geoPoint": {
+            "lat": 53.20271,
+            "lon": 5.80973
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Groningen",
+          "state": "Provincie Groningen",
+          "zip": "9713 GZ",
+          "country": "Netherlands",
+          "geoPoint": {
+            "lat": 53.21917,
+            "lon": 6.56667
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Rotterdam",
+          "state": "South Holland",
+          "zip": "3015 GD",
+          "country": "Netherlands",
+          "geoPoint": {
+            "lat": 51.9225,
+            "lon": 4.47917
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Rotterdam",
+          "state": "South Holland",
+          "zip": "3079 DZ",
+          "country": "Netherlands",
+          "geoPoint": {
+            "lat": 51.9225,
+            "lon": 4.47917
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Krakow",
+          "zip": "30-688",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 50.06143,
+            "lon": 19.93658
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Warsaw",
+          "zip": "00-874",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 52.22977,
+            "lon": 21.01178
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Warsaw",
+          "zip": "02-637",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 52.22977,
+            "lon": 21.01178
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Braga",
+          "zip": "4710-243",
+          "country": "Portugal",
+          "geoPoint": {
+            "lat": 41.5514,
+            "lon": -8.42311
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Košice",
+          "zip": "040 01",
+          "country": "Slovakia",
+          "geoPoint": {
+            "lat": 48.71441,
+            "lon": 21.25802
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Poprad",
+          "zip": "058 01",
+          "country": "Slovakia",
+          "geoPoint": {
+            "lat": 49.06144,
+            "lon": 20.29798
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Bundang Gu",
+          "state": "Gyeonggi-do",
+          "zip": "13620",
+          "country": "South Korea"
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Suwon",
+          "state": "Gyeonggi-do",
+          "zip": "16499",
+          "country": "South Korea",
+          "geoPoint": {
+            "lat": 37.27818,
+            "lon": 127.03164
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Gwangju",
+          "zip": "61469",
+          "country": "South Korea",
+          "geoPoint": {
+            "lat": 35.15472,
+            "lon": 126.91556
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Seoul",
+          "zip": "06591",
+          "country": "South Korea",
+          "geoPoint": {
+            "lat": 37.566,
+            "lon": 126.9784
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Santiago Compostela",
+          "state": "A Coruna",
+          "zip": "15706",
+          "country": "Spain"
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Sabadell",
+          "state": "Barcelona",
+          "zip": "08208",
+          "country": "Spain",
+          "geoPoint": {
+            "lat": 41.54329,
+            "lon": 2.10942
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Santander",
+          "state": "Cantabria",
+          "zip": "39008",
+          "country": "Spain",
+          "geoPoint": {
+            "lat": 43.46589,
+            "lon": -3.80493
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "A Coruña",
+          "zip": "15006",
+          "country": "Spain",
+          "geoPoint": {
+            "lat": 43.37135,
+            "lon": -8.396
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Barcelona",
+          "zip": "08035",
+          "country": "Spain",
+          "geoPoint": {
+            "lat": 41.38879,
+            "lon": 2.15899
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Barcelona",
+          "zip": "08041",
+          "country": "Spain",
+          "geoPoint": {
+            "lat": 41.38879,
+            "lon": 2.15899
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Madrid",
+          "zip": "28031",
+          "country": "Spain",
+          "geoPoint": {
+            "lat": 40.4165,
+            "lon": -3.70256
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Madrid",
+          "zip": "28034",
+          "country": "Spain",
+          "geoPoint": {
+            "lat": 40.4165,
+            "lon": -3.70256
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Seville",
+          "zip": "41009",
+          "country": "Spain",
+          "geoPoint": {
+            "lat": 37.38283,
+            "lon": -5.97317
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Valencia",
+          "zip": "46010",
+          "country": "Spain",
+          "geoPoint": {
+            "lat": 39.47391,
+            "lon": -0.37966
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Basel",
+          "zip": "4031",
+          "country": "Switzerland",
+          "geoPoint": {
+            "lat": 47.55839,
+            "lon": 7.57327
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Bern",
+          "zip": "3010",
+          "country": "Switzerland",
+          "geoPoint": {
+            "lat": 46.94809,
+            "lon": 7.44744
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Hsinchu",
+          "zip": "302",
+          "country": "Taiwan",
+          "geoPoint": {
+            "lat": 24.80361,
+            "lon": 120.96861
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Kaohsiung City",
+          "zip": "81346",
+          "country": "Taiwan",
+          "geoPoint": {
+            "lat": 22.61626,
+            "lon": 120.31333
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Kaohsiung City",
+          "zip": "833",
+          "country": "Taiwan",
+          "geoPoint": {
+            "lat": 22.61626,
+            "lon": 120.31333
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Portsmouth",
+          "state": "Hants",
+          "zip": "PO6 3LY",
+          "country": "United Kingdom",
+          "geoPoint": {
+            "lat": 50.79899,
+            "lon": -1.09125
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Leeds",
+          "state": "West Yorkshire",
+          "zip": "LS7 4SA",
+          "country": "United Kingdom",
+          "geoPoint": {
+            "lat": 53.79648,
+            "lon": -1.54785
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Liverpool",
+          "zip": "L9 7AL",
+          "country": "United Kingdom",
+          "geoPoint": {
+            "lat": 53.41058,
+            "lon": -2.97794
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Manchester",
+          "zip": "M13 9WL",
+          "country": "United Kingdom",
+          "geoPoint": {
+            "lat": 53.48095,
+            "lon": -2.23743
+          }
+        },
+        {
+          "facility": "Novartis Investigative Site",
+          "status": "RECRUITING",
+          "city": "Swindon",
+          "zip": "SN3 6BB",
+          "country": "United Kingdom",
+          "geoPoint": {
+            "lat": 51.55797,
+            "lon": -1.78116
+          }
+        }
+      ]
+    },
+    "ipdSharingStatementModule": {
+      "ipdSharing": "YES",
+      "description": "Novartis is committed to sharing with qualified external researchers, access to patient-level data and supporting clinical documents from eligible studies. These requests are reviewed and approved by an independent review panel on the basis of scientific merit. All data provided is anonymized to respect the privacy of patients who have participated in the trial in line with applicable laws and regulations.\n\nThis trial data availability is according to the criteria and process described on www.clinicalstudydatarequest.com"
+    }
+  },
+  "derivedSection": {
+    "miscInfoModule": {
+      "versionHolder": "2026-12-09"
+    },
+    "conditionBrowseModule": {
+      "meshes": [
+        {
+          "id": "D005221",
+          "term": "Fatigue"
+        },
+        {
+          "id": "D001327",
+          "term": "Autoimmune Diseases"
+        },
+        {
+          "id": "D012859",
+          "term": "Sjogren's Syndrome"
+        }
+      ],
+      "ancestors": [
+        {
+          "id": "D012816",
+          "term": "Signs and Symptoms"
+        },
+        {
+          "id": "D013568",
+          "term": "Pathological Conditions, Signs and Symptoms"
+        },
+        {
+          "id": "D007154",
+          "term": "Immune System Diseases"
+        },
+        {
+          "id": "D001172",
+          "term": "Arthritis, Rheumatoid"
+        },
+        {
+          "id": "D001168",
+          "term": "Arthritis"
+        },
+        {
+          "id": "D007592",
+          "term": "Joint Diseases"
+        },
+        {
+          "id": "D009140",
+          "term": "Musculoskeletal Diseases"
+        },
+        {
+          "id": "D012216",
+          "term": "Rheumatic Diseases"
+        },
+        {
+          "id": "D014987",
+          "term": "Xerostomia"
+        },
+        {
+          "id": "D012466",
+          "term": "Salivary Gland Diseases"
+        },
+        {
+          "id": "D009059",
+          "term": "Mouth Diseases"
+        },
+        {
+          "id": "D009057",
+          "term": "Stomatognathic Diseases"
+        },
+        {
+          "id": "D015352",
+          "term": "Dry Eye Syndromes"
+        },
+        {
+          "id": "D007766",
+          "term": "Lacrimal Apparatus Diseases"
+        },
+        {
+          "id": "D005128",
+          "term": "Eye Diseases"
+        },
+        {
+          "id": "D003240",
+          "term": "Connective Tissue Diseases"
+        },
+        {
+          "id": "D017437",
+          "term": "Skin and Connective Tissue Diseases"
+        }
+      ]
+    },
+    "interventionBrowseModule": {
+      "meshes": [
+        {
+          "id": "C000656267",
+          "term": "ianalumab"
+        }
+      ]
+    }
+  },
+  "hasResults": false
+}
