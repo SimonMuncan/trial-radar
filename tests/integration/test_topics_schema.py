@@ -3,7 +3,7 @@ followed_topics view, the one-running-run indexes and the updated_at trigger."""
 
 import uuid
 from collections.abc import AsyncIterator
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 
 import pytest
 from sqlalchemy import func, insert, select, text, update
@@ -11,6 +11,8 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from trialradar.bundles.presets import PRESETS, BundlePreset, TopicRef
+from trialradar.clients.clinicaltrials import query_params
+from trialradar.clients.ports import TrialQuery
 from trialradar.db.bundles import seed_bundles
 from trialradar.db.migrate import seed
 from trialradar.db.models import (
@@ -198,7 +200,10 @@ async def test_view_drops_topics_of_an_unpublished_or_archived_bundle(
 
 
 async def start_run(session: AsyncSession, kind: str, topic_id: str | None) -> None:
-    await session.execute(insert(SyncRun).values(kind=kind, topic_id=topic_id))
+    query = TrialQuery(mesh_id=topic_id)
+    await session.execute(
+        insert(SyncRun).values(kind=kind, topic_id=topic_id, query=query.to_json())
+    )
 
 
 async def test_one_running_first_load_per_topic(session_factory: Factory) -> None:
@@ -240,6 +245,42 @@ async def test_run_kind_and_topic_must_agree(
     async with session_factory() as session:
         with pytest.raises(IntegrityError, match="ck_sync_runs_"):
             await start_run(session, kind, topic_id)
+
+
+async def test_a_run_keeps_its_frozen_query_when_the_watermark_moves(
+    session_factory: Factory,
+) -> None:
+    """Page 2 is built from the stored query, so a run that finishes meanwhile
+    and moves the daily watermark (here: a newer successful daily run) cannot
+    change it."""
+    frozen = TrialQuery(since=date(2026, 12, 8))
+    async with session_factory() as session:
+        run_id = await session.scalar(
+            insert(SyncRun).values(kind="daily", query=frozen.to_json()).returning(SyncRun.id)
+        )
+        await session.commit()
+        page_1 = query_params(TrialQuery.from_json((await session.get(SyncRun, run_id)).query))
+
+        # The watermark moves: a later daily run succeeded (the first run is
+        # marked failed to free the one-running-daily index for it).
+        await session.execute(update(SyncRun).where(SyncRun.id == run_id).values(status="failed"))
+        await session.execute(
+            insert(SyncRun).values(
+                kind="daily",
+                status="succeeded",
+                started_at=datetime(2026, 12, 10, tzinfo=UTC),
+                query=TrialQuery(since=date(2026, 12, 9)).to_json(),
+            )
+        )
+        await session.execute(update(SyncRun).where(SyncRun.id == run_id).values(status="running"))
+        await session.commit()
+        session.expunge_all()
+
+        stored = (await session.get(SyncRun, run_id)).query
+        page_2 = query_params(TrialQuery.from_json(stored))
+
+    assert stored == frozen.to_json()
+    assert page_2 == page_1 == {"query.term": "AREA[LastUpdatePostDate]RANGE[2026-12-08,MAX]"}
 
 
 # updated_at trigger

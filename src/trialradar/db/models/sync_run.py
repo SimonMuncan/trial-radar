@@ -1,9 +1,9 @@
 import uuid
-from datetime import date, datetime
+from datetime import datetime
+from typing import Any
 
 from sqlalchemy import (
     CheckConstraint,
-    Date,
     DateTime,
     ForeignKey,
     Index,
@@ -13,7 +13,7 @@ from sqlalchemy import (
     func,
     text,
 )
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
 from trialradar.db.models.base import Base
@@ -58,8 +58,10 @@ class SyncRun(Base):
     topic_id: Mapped[str | None] = mapped_column(ForeignKey("topics.mesh_id"))
     kind: Mapped[str] = mapped_column(String(16))
     status: Mapped[str] = mapped_column(String(16), server_default=text("'running'"))
-    # Daily runs: fetch trials updated on or after this date. None for other kinds.
-    since_date: Mapped[date | None] = mapped_column(Date)
+    # The run's TrialQuery (TrialQuery.to_json), frozen at start: every page is
+    # fetched with exactly this query, whatever changes meanwhile (e.g. the
+    # daily watermark). Empty for the catalog run, which has no query.
+    query: Mapped[dict[str, Any]] = mapped_column(JSONB)
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     heartbeat_at: Mapped[datetime] = mapped_column(

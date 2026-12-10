@@ -36,8 +36,8 @@ class Trial(Base):
     derived: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     # lastUpdatePostDate: volatile, so not hashed; shown in the topic overview.
     last_update_posted: Mapped[date | None] = mapped_column(Date)
-    # overallStatus, e.g. RECRUITING.
-    overall_status: Mapped[str] = mapped_column(String(32))
+    # overallStatus, e.g. RECRUITING; None when the source has none.
+    overall_status: Mapped[str | None] = mapped_column(String(32))
     # designModule phases, e.g. {PHASE2, PHASE3}; empty when not applicable.
     phases: Mapped[list[str]] = mapped_column(ARRAY(Text), server_default=text("'{}'"))
     # Distinct location countries.

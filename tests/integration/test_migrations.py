@@ -1,6 +1,7 @@
 """The migration chain against a real, empty Postgres database."""
 
 import asyncio
+from typing import Any
 
 import pytest
 from alembic import command
@@ -22,6 +23,8 @@ SCHEMA_QUERIES = {
 }
 
 USERS_REVISION = "011bd1730a07"
+TOPICS_REVISION = "03ba460dbaf7"
+NULLABLE_STATUS_REVISION = "f5e0e8659981"
 
 TOPICS = {
     "tables": {"users", "topics", "bundles", "bundle_topics", "user_topics", "user_bundles"},
@@ -77,8 +80,46 @@ def test_each_revision_downgrades_only_its_own_objects(empty_database_url: str) 
     upgrade(empty_database_url)
     config = alembic_config(empty_database_url)
 
-    command.downgrade(config, "-1")
+    command.downgrade(config, TOPICS_REVISION)
     assert schema(empty_database_url) == TOPICS
 
     command.downgrade(config, USERS_REVISION)
     assert schema(empty_database_url) == USERS_ONLY
+
+
+async def _execute(url: str, *statements: str) -> list[Any]:
+    engine = create_async_engine(url, poolclass=NullPool)
+    try:
+        async with engine.begin() as connection:
+            results = [await connection.execute(text(statement)) for statement in statements]
+            return [row for row in results[-1]] if results[-1].returns_rows else []
+    finally:
+        await engine.dispose()
+
+
+def execute(url: str, *statements: str) -> list[Any]:
+    return asyncio.run(_execute(url, *statements))
+
+
+def test_freezing_the_query_backfills_existing_runs_both_ways(empty_database_url: str) -> None:
+    url = empty_database_url
+    config = alembic_config(url)
+    command.upgrade(config, NULLABLE_STATUS_REVISION)
+    execute(
+        url,
+        "INSERT INTO topics (mesh_id, term) VALUES ('D006073', 'Gout')",
+        "INSERT INTO sync_runs (kind, topic_id, status, since_date) "
+        "VALUES ('first_load', 'D006073', 'succeeded', NULL), "
+        "('daily', NULL, 'succeeded', '2026-12-08')",
+    )
+
+    upgrade(url)
+    queries = execute(url, "SELECT kind, query FROM sync_runs ORDER BY kind")
+    assert queries == [
+        ("daily", {"mesh_id": None, "statuses": [], "since": "2026-12-08", "nct_ids": []}),
+        ("first_load", {"mesh_id": "D006073", "statuses": [], "since": None, "nct_ids": []}),
+    ]
+
+    command.downgrade(config, NULLABLE_STATUS_REVISION)
+    since = execute(url, "SELECT kind, since_date::text FROM sync_runs ORDER BY kind")
+    assert since == [("daily", "2026-12-08"), ("first_load", None)]
