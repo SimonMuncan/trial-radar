@@ -47,3 +47,10 @@ def test_package_import_applies_the_levels_before_libraries_load() -> None:
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
 
     assert out.stdout.strip() == str(logging.WARNING)
+
+
+def test_request_urls_with_query_strings_are_never_logged() -> None:
+    configure_logging()
+
+    assert not logging.getLogger("httpx").isEnabledFor(logging.INFO)
+    assert not logging.getLogger("httpcore.http11").isEnabledFor(logging.INFO)

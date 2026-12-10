@@ -16,10 +16,14 @@ import logging
 # Libraries whose INFO output is noise: Alembic announces every plugin it loads,
 # botocore where it found credentials and endpoints on every cold start, Mangum
 # a plain access line that ours replaces (its unhandled-error record is ERROR
-# and stays).
+# and stays). httpx and httpcore log every request URL with its query string,
+# which our logs never carry (the ClinicalTrials.gov adapter logs status and
+# attempt instead).
 QUIET_LOGGERS = {
     "alembic.runtime.plugins": logging.WARNING,
     "botocore": logging.WARNING,
+    "httpcore": logging.WARNING,
+    "httpx": logging.WARNING,
     "mangum.http": logging.WARNING,
 }
 
