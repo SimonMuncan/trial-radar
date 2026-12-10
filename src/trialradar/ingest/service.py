@@ -9,8 +9,15 @@ advances the checkpoint (SyncRepository.save_page, the authority on duplicates),
 and only after that commit the next page is enqueued.
 
 `plan_daily` (EventBridge Scheduler, once a day) resumes stale runs from their
-checkpoint, starts the first load of every followed topic never loaded, and
-starts the global daily run of everything updated since the watermark.
+checkpoint, starts the first load of every followed topic never loaded, starts
+the global daily run of everything updated since the watermark, the weekly
+catalog run when it is due, and a backfill when NCT IDs are pending.
+
+The catalog run scans every study's MeSH terms: it refreshes topics (term,
+study_count) and queues into pending_fetch the trials to fetch by NCT ID
+(untracked ones of followed topics, tracked ones whose topics drifted). It never
+writes trials or trial_topics; a backfill run fetches the queued IDs in batches
+through the same page chain, and save_page stays their only writer.
 
 Communicates with the explain service only through the queue and the database
 (enforced by import-linter).
@@ -21,9 +28,11 @@ import logging
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
-from typing import Any
+from typing import Any, TypeVar
 
 from trialradar.clients.ports import (
+    CatalogPageResult,
+    FinishedRun,
     IngestQueue,
     InvalidPageToken,
     KeepRule,
@@ -32,20 +41,26 @@ from trialradar.clients.ports import (
     SyncAlreadyRunning,
     SyncRepository,
     SyncRun,
+    TrialPage,
     TrialQuery,
     TrialSource,
     TrialSourceError,
 )
-from trialradar.domain.versioning import TrialSnapshot, snapshot
+from trialradar.domain.versioning import CatalogEntry, TrialSnapshot, catalog_entry, snapshot
 
 logger = logging.getLogger(__name__)
 
-# What a page of each run kind stores. The catalog run has its own flow
-# (a later step) and is not handled here.
+T = TypeVar("T", TrialSnapshot, CatalogEntry)
+
+# What a page of each trial-storing run kind keeps. The catalog run stores no
+# trials (see _catalog_page).
 KEEP_RULES: Mapping[RunKind, KeepRule] = {
     "first_load": KeepRule.ALL,
     "daily": KeepRule.FOLLOWED_OR_TRACKED,
+    "backfill": KeepRule.ALL,
 }
+# A catalog run is due when none succeeded that started within this period.
+CATALOG_EVERY = timedelta(days=7)
 
 
 @dataclass(frozen=True, slots=True)
@@ -56,6 +71,12 @@ class IngestLimits:
     resend_after: timedelta
     # A first load of a topic with more studies fails (cost guard).
     topic_max_studies: int
+    # A catalog run reporting more studies fails at its first page.
+    catalog_max_studies: int
+    # NCT IDs one backfill run takes from pending_fetch.
+    backfill_max_ids: int
+    # NCT IDs per backfill page (one filter.ids request).
+    ids_per_request: int
     # Pages per run kind, restarts included.
     max_pages: Mapping[RunKind, int]
 
@@ -76,6 +97,8 @@ class PlanResult:
     resumed: int
     first_loads: int
     daily_started: bool
+    catalog_started: bool = False
+    backfill_started: bool = False
 
 
 def daily_query(watermark: datetime) -> TrialQuery:
@@ -84,6 +107,19 @@ def daily_query(watermark: datetime) -> TrialQuery:
     and a run that started just before midnight. Re-fetching a trial is
     harmless: an unchanged hash creates no version."""
     return TrialQuery(since=watermark.astimezone(UTC).date() - timedelta(days=1))
+
+
+def backfill_request(run: SyncRun, ids_per_request: int) -> tuple[TrialQuery, str | None]:
+    """The request of a backfill run's next page and the checkpoint after it.
+
+    The frozen query holds every NCT ID of the run; the checkpoint's page token
+    is the offset of the next batch ("400", "800", ...; None for the first).
+    So each request comes only from the frozen query and the checkpoint.
+    """
+    ids = run.query.nct_ids
+    offset = int(run.page_token or 0)
+    end = offset + ids_per_request
+    return TrialQuery(nct_ids=ids[offset:end]), (str(end) if end < len(ids) else None)
 
 
 def _run_fields(run: SyncRun) -> dict[str, Any]:
@@ -98,12 +134,14 @@ class IngestService:
         queue: IngestQueue,
         limits: IngestLimits,
         *,
+        catalog_auto_start: bool = True,
         clock: Callable[[], datetime] = lambda: datetime.now(UTC),
     ) -> None:
         self._source = source
         self._repo = repository
         self._queue = queue
         self._limits = limits
+        self._catalog_auto_start = catalog_auto_start
         self._now = clock
 
     # Starting runs
@@ -135,8 +173,22 @@ class IngestService:
         else:
             daily = await self._start("daily", None, daily_query(watermark))
 
+        catalog = None
+        last_catalog = await self._repo.last_catalog_started()
+        if last_catalog is None or now - last_catalog >= CATALOG_EVERY:
+            if self._catalog_auto_start:
+                catalog = await self.start_catalog()
+            else:
+                logger.info("Catalog run due but not started: catalog_auto_start is off")
+
+        backfill = await self.start_backfill()
+
         result = PlanResult(
-            resumed=len(resumed), first_loads=first_loads, daily_started=daily is not None
+            resumed=len(resumed),
+            first_loads=first_loads,
+            daily_started=daily is not None,
+            catalog_started=catalog is not None,
+            backfill_started=backfill is not None,
         )
         logger.info(
             "Daily sync planned",
@@ -144,9 +196,31 @@ class IngestService:
                 "resumed": result.resumed,
                 "first_loads": result.first_loads,
                 "daily_started": result.daily_started,
+                "catalog_started": result.catalog_started,
+                "backfill_started": result.backfill_started,
             },
         )
         return result
+
+    async def start_catalog(self) -> SyncRun | None:
+        """Start a catalog run (the daily plan does when it is due and
+        catalog_auto_start is on). None when one is already running."""
+        return await self._start("catalog", None, TrialQuery())
+
+    async def start_backfill(self) -> SyncRun | None:
+        """Start a backfill of the pending NCT IDs; None when nothing is pending
+        or a backfill is already running."""
+        stale_before = self._now() - self._limits.stale_after
+        try:
+            run = await self._repo.start_backfill(stale_before, self._limits.backfill_max_ids)
+        except SyncAlreadyRunning:
+            logger.info("Backfill not started: one is already running")
+            return None
+        if run is None:
+            return None
+        await self._queue.send_page(PageTask(run.id, 0))
+        logger.info("Sync run started", extra={**_run_fields(run), "ids": run.total_count})
+        return run
 
     async def _start(
         self, kind: RunKind, topic_id: str | None, query: TrialQuery
@@ -190,18 +264,23 @@ class IngestService:
         if skip is not None:
             return skip
 
-        keep = KEEP_RULES.get(run.kind)
-        if keep is None:
-            return await self._fail(
-                run, f"{run.kind} runs are not handled by the page chain", fields
-            )
-        if task.page_seq >= self._limits.max_pages[run.kind]:
-            return await self._fail(
-                run, f"page limit reached: {self._limits.max_pages[run.kind]} pages", fields
-            )
+        limit = self._limits.max_pages[run.kind]
+        if task.page_seq >= limit:
+            return await self._fail(run, f"page limit reached: {limit} pages", fields)
+        if run.kind == "catalog":
+            return await self._catalog_page(run, task, fields)
+        return await self._trial_page(run, task, fields)
 
+    async def _fetch(
+        self, run: SyncRun, task: PageTask, fields: dict[str, Any], query: TrialQuery | None
+    ) -> TrialPage | PageOutcome:
+        """The page from the source (the catalog when `query` is None), or the
+        outcome when the source refused it. TrialSourceUnavailable propagates."""
         try:
-            page = await self._source.fetch_page(run.query, run.page_token)
+            if query is None:
+                return await self._source.fetch_catalog_page(run.page_token)
+            token = None if run.kind == "backfill" else run.page_token
+            return await self._source.fetch_page(query, token)
         except InvalidPageToken:
             if await self._repo.restart_run(run.id, task.page_seq):
                 await self._queue.send_page(PageTask(run.id, task.page_seq + 1))
@@ -212,6 +291,19 @@ class IngestService:
             return PageOutcome.DUPLICATE
         except TrialSourceError as exc:
             return await self._fail(run, f"source rejected the request: {exc}", fields)
+
+    async def _trial_page(
+        self, run: SyncRun, task: PageTask, fields: dict[str, Any]
+    ) -> PageOutcome:
+        if run.kind == "backfill":
+            query, next_token = backfill_request(run, self._limits.ids_per_request)
+        else:
+            query, next_token = run.query, None
+        page = await self._fetch(run, task, fields, query)
+        if isinstance(page, PageOutcome):
+            return page
+        if run.kind != "backfill":
+            next_token = page.next_page_token
 
         if (
             run.kind == "first_load"
@@ -225,14 +317,15 @@ class IngestService:
                 fields,
             )
 
-        snapshots = self._snapshots(page.studies, fields)
+        snapshots = self._parse(snapshot, page.studies, fields)
         result = await self._repo.save_page(
             run.id,
             task.page_seq,
             snapshots,
-            next_page_token=page.next_page_token,
-            total_count=page.total_count,
-            keep=keep,
+            next_page_token=next_token,
+            # A backfill's total is the number of its IDs, set at its start.
+            total_count=None if run.kind == "backfill" else page.total_count,
+            keep=KEEP_RULES[run.kind],
         )
         if not result.applied:
             logger.info("Page already stored by a concurrent delivery", extra=fields)
@@ -251,20 +344,58 @@ class IngestService:
         if result.finished is None:
             await self._queue.send_page(PageTask(run.id, task.page_seq + 1))
             return PageOutcome.STORED
+        self._log_finished(result.finished, {"new_versions": result.finished.run.new_versions})
+        return PageOutcome.FINISHED
 
-        finished = result.finished
-        done = {
-            **_run_fields(finished.run),
-            "pages": finished.run.next_page_seq,
-            "fetched": finished.run.fetched,
-            "distinct_trials": finished.distinct_trials,
-            "total_count": finished.run.total_count,
-            "new_versions": finished.run.new_versions,
-        }
-        total = finished.run.total_count
-        if total is not None and finished.distinct_trials < total:
-            logger.warning("Sync run saw fewer distinct trials than the source counted", extra=done)
-        logger.info("Sync run finished", extra=done)
+    async def _catalog_page(
+        self, run: SyncRun, task: PageTask, fields: dict[str, Any]
+    ) -> PageOutcome:
+        page = await self._fetch(run, task, fields, None)
+        if isinstance(page, PageOutcome):
+            return page
+        if page.total_count is not None and page.total_count > self._limits.catalog_max_studies:
+            return await self._fail(
+                run,
+                f"total_count {page.total_count} exceeds catalog_max_studies "
+                f"{self._limits.catalog_max_studies}: raise it with sync_max_pages_catalog",
+                fields,
+            )
+
+        entries = self._parse(catalog_entry, page.studies, fields)
+        result: CatalogPageResult = await self._repo.save_catalog_page(
+            run.id,
+            task.page_seq,
+            entries,
+            next_page_token=page.next_page_token,
+            total_count=page.total_count,
+        )
+        if not result.applied:
+            logger.info("Page already stored by a concurrent delivery", extra=fields)
+            return PageOutcome.DUPLICATE
+
+        logger.info(
+            "Catalog page counted",
+            extra={
+                **fields,
+                "studies": len(page.studies),
+                "first_seen": result.first_seen,
+                "missing": result.missing,
+                "drifted": result.drifted,
+            },
+        )
+        if result.finished is None:
+            await self._queue.send_page(PageTask(run.id, task.page_seq + 1))
+            return PageOutcome.STORED
+
+        swap = result.swap
+        assert swap is not None
+        for mesh_id in swap.followed_now_empty:
+            logger.warning(
+                "Followed topic no longer in the catalog: study_count is 0",
+                extra={**_run_fields(result.finished.run), "mesh_id": mesh_id},
+            )
+        self._log_finished(result.finished, {"topics": swap.topics})
+        await self.start_backfill()
         return PageOutcome.FINISHED
 
     async def _check_sequence(
@@ -293,21 +424,38 @@ class IngestService:
         logger.info("Duplicate page message", extra=fields)
         return PageOutcome.DUPLICATE
 
-    def _snapshots(
-        self, studies: Sequence[Mapping[str, Any]], fields: dict[str, Any]
-    ) -> list[TrialSnapshot]:
-        snapshots: list[TrialSnapshot] = []
+    def _parse(
+        self,
+        parse: Callable[[Mapping[str, Any]], T],
+        studies: Sequence[Mapping[str, Any]],
+        fields: dict[str, Any],
+    ) -> list[T]:
+        parsed: list[T] = []
         invalid = 0
         for study in studies:
             try:
-                snapshots.append(snapshot(study))
+                parsed.append(parse(study))
             except ValueError:
                 invalid += 1
         if invalid:
             logger.warning(
                 "Studies without a valid NCT ID were skipped", extra={**fields, "count": invalid}
             )
-        return snapshots
+        return parsed
+
+    def _log_finished(self, finished: FinishedRun, counters: dict[str, Any]) -> None:
+        done = {
+            **_run_fields(finished.run),
+            "pages": finished.run.next_page_seq,
+            "fetched": finished.run.fetched,
+            "distinct_trials": finished.distinct_trials,
+            "total_count": finished.run.total_count,
+            **counters,
+        }
+        total = finished.run.total_count
+        if total is not None and finished.distinct_trials < total:
+            logger.warning("Sync run saw fewer distinct trials than the source counted", extra=done)
+        logger.info("Sync run finished", extra=done)
 
     async def _fail(self, run: SyncRun, error: str, fields: dict[str, Any]) -> PageOutcome:
         if await self._repo.fail_run(run.id, error):

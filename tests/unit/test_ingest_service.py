@@ -14,6 +14,8 @@ from typing import Any
 import pytest
 
 from trialradar.clients.ports import (
+    CatalogPageResult,
+    CatalogSwap,
     FinishedRun,
     InvalidPageToken,
     KeepRule,
@@ -27,11 +29,12 @@ from trialradar.clients.ports import (
     TrialSourceError,
     TrialSourceUnavailable,
 )
-from trialradar.domain.versioning import TrialSnapshot
+from trialradar.domain.versioning import CatalogEntry, TrialSnapshot
 from trialradar.ingest.service import (
     IngestLimits,
     IngestService,
     PageOutcome,
+    backfill_request,
     daily_query,
 )
 
@@ -41,7 +44,10 @@ LIMITS = IngestLimits(
     stale_after=timedelta(hours=2),
     resend_after=timedelta(minutes=5),
     topic_max_studies=25_000,
-    max_pages={"first_load": 60, "daily": 60},
+    catalog_max_studies=700_000,
+    backfill_max_ids=20_000,
+    ids_per_request=2,
+    max_pages={"first_load": 60, "daily": 60, "catalog": 1_400, "backfill": 50},
 )
 RA = "D001172"
 
@@ -59,6 +65,7 @@ class FakeSource:
     def __init__(self, *results: TrialPage | Exception) -> None:
         self.results = list(results)
         self.calls: list[tuple[TrialQuery, str | None]] = []
+        self.catalog_calls: list[str | None] = []
 
     async def fetch_page(self, query: TrialQuery, page_token: str | None) -> TrialPage:
         self.calls.append((query, page_token))
@@ -68,7 +75,11 @@ class FakeSource:
         return result
 
     async def fetch_catalog_page(self, page_token: str | None) -> TrialPage:
-        raise AssertionError("not used")
+        self.catalog_calls.append(page_token)
+        result = self.results.pop(0)
+        if isinstance(result, Exception):
+            raise result
+        return result
 
 
 class FakeQueue:
@@ -91,6 +102,11 @@ class FakeRepository:
         self.watermark: datetime | None = None
         self.to_load: list[str] = []
         self.apply_pages = True
+        # A recent catalog by default: tests about the catalog set their own.
+        self.last_catalog: datetime | None = NOW - timedelta(days=1)
+        self.catalog_pages: list[tuple[int, list[CatalogEntry]]] = []
+        self.followed_now_empty: tuple[str, ...] = ()
+        self.pending: list[str] = []
 
     def add(self, kind: RunKind = "first_load", **changes: Any) -> SyncRun:
         topic = RA if kind == "first_load" else None
@@ -155,6 +171,43 @@ class FakeRepository:
             finished = await self.finish_run(run_id)
         return SavePageResult(applied=True, stored=len(snapshots), finished=finished)
 
+    async def save_catalog_page(
+        self,
+        run_id: uuid.UUID,
+        page_seq: int,
+        entries: Sequence[CatalogEntry],
+        *,
+        next_page_token: str | None,
+        total_count: int | None,
+    ) -> CatalogPageResult:
+        run = self.runs[run_id]
+        if run.status != "running" or run.next_page_seq != page_seq:
+            return CatalogPageResult(applied=False)
+        self.catalog_pages.append((page_seq, list(entries)))
+        self.seen.setdefault(run_id, set()).update(e.nct_id for e in entries)
+        self._set(
+            run_id,
+            next_page_seq=page_seq + 1,
+            page_token=next_page_token,
+            total_count=total_count if total_count is not None else run.total_count,
+        )
+        if next_page_token is not None:
+            return CatalogPageResult(applied=True, first_seen=len(entries))
+        swap = CatalogSwap(topics=7, followed_now_empty=self.followed_now_empty)
+        return CatalogPageResult(applied=True, finished=await self.finish_run(run_id), swap=swap)
+
+    async def start_backfill(self, stale_before: datetime, max_ids: int) -> SyncRun | None:
+        if any(r.kind == "backfill" and r.status == "running" for r in self.runs.values()):
+            raise SyncAlreadyRunning("backfill")
+        if not self.pending:
+            return None
+        ids, self.pending = sorted(self.pending[:max_ids]), self.pending[max_ids:]
+        run = await self.start_run("backfill", None, TrialQuery(nct_ids=tuple(ids)), stale_before)
+        return self._set(run.id, total_count=len(ids))
+
+    async def last_catalog_started(self) -> datetime | None:
+        return self.last_catalog
+
     async def restart_run(self, run_id: uuid.UUID, page_seq: int) -> bool:
         run = self.runs[run_id]
         if run.status != "running" or run.next_page_seq != page_seq:
@@ -198,11 +251,15 @@ def page(
 
 
 def build(
-    *results: TrialPage | Exception, repo: FakeRepository | None = None
+    *results: TrialPage | Exception,
+    repo: FakeRepository | None = None,
+    catalog_auto_start: bool = True,
 ) -> tuple[IngestService, FakeSource, FakeRepository, FakeQueue]:
     source, queue = FakeSource(*results), FakeQueue()
     repo = repo or FakeRepository()
-    service = IngestService(source, repo, queue, LIMITS, clock=lambda: NOW)
+    service = IngestService(
+        source, repo, queue, LIMITS, catalog_auto_start=catalog_auto_start, clock=lambda: NOW
+    )
     return service, source, repo, queue
 
 
@@ -417,12 +474,104 @@ async def test_the_page_limit_fails_the_run_without_fetching() -> None:
     assert repo.errors[run.id] == "page limit reached: 60 pages"
 
 
-async def test_a_catalog_run_is_not_handled_by_the_page_chain() -> None:
-    service, source, repo, _ = build()
+# Catalog runs
+
+
+def catalog_study(nct_id: str, *meshes: str) -> dict[str, Any]:
+    return {
+        "protocolSection": {"identificationModule": {"nctId": nct_id}},
+        "derivedSection": {
+            "conditionBrowseModule": {"meshes": [{"id": m, "term": m} for m in meshes]}
+        },
+    }
+
+
+async def test_a_catalog_page_is_counted_and_chains_the_next() -> None:
+    service, source, repo, queue = build(
+        page(catalog_study("NCT00000001", RA), {"bad": 1}, token="c1", total=615_411)
+    )
+    run = repo.add("catalog", query=TrialQuery(), next_page_seq=0)
+
+    assert await service.handle_page(PageTask(run.id, 0)) is PageOutcome.STORED
+
+    assert source.catalog_calls == [None] and source.calls == []
+    ((seq, entries),) = repo.catalog_pages
+    assert (seq, entries) == (0, [CatalogEntry("NCT00000001", {RA: RA})])
+    assert queue.sent == [PageTask(run.id, 1)]
+
+
+async def test_a_catalog_page_uses_the_checkpoint_token() -> None:
+    service, source, repo, _ = build(page(catalog_study("NCT00000001"), token="c3"))
+    run = repo.add("catalog", query=TrialQuery(), next_page_seq=2, page_token="c2")
+
+    await service.handle_page(PageTask(run.id, 2))
+
+    assert source.catalog_calls == ["c2"]
+
+
+async def test_a_catalog_over_its_maximum_fails_before_counting() -> None:
+    service, _, repo, queue = build(page(token="c1", total=700_001))
     run = repo.add("catalog", query=TrialQuery())
 
     assert await service.handle_page(PageTask(run.id, 0)) is PageOutcome.FAILED
-    assert source.calls == []
+
+    assert repo.catalog_pages == [] and queue.sent == []
+    assert repo.errors[run.id].startswith("total_count 700001 exceeds catalog_max_studies")
+
+
+async def test_the_last_catalog_page_warns_about_emptied_topics_and_starts_a_backfill(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    service, _, repo, queue = build(page(catalog_study("NCT00000001", RA), total=1))
+    repo.followed_now_empty = ("D000001",)
+    repo.pending = ["NCT00000009"]
+    run = repo.add("catalog", query=TrialQuery())
+
+    with caplog.at_level(logging.INFO, "trialradar.ingest"):
+        assert await service.handle_page(PageTask(run.id, 0)) is PageOutcome.FINISHED
+
+    (emptied,) = [r for r in caplog.records if r.levelno == logging.WARNING]
+    assert emptied.mesh_id == "D000001"  # type: ignore[attr-defined]
+    finished = next(r for r in caplog.records if r.message == "Sync run finished")
+    assert finished.topics == 7  # type: ignore[attr-defined]
+    (backfill_task,) = queue.sent
+    backfill = repo.runs[backfill_task.sync_run_id]
+    assert (backfill.kind, backfill.query.nct_ids, backfill_task.page_seq) == (
+        "backfill",
+        ("NCT00000009",),
+        0,
+    )
+
+
+# Backfill runs
+
+
+def test_backfill_batches_come_from_the_frozen_ids_and_the_offset() -> None:
+    repo = FakeRepository()
+    ids = ("NCT00000001", "NCT00000002", "NCT00000003")
+    run = repo.add("backfill", query=TrialQuery(nct_ids=ids))
+
+    assert backfill_request(run, 2) == (TrialQuery(nct_ids=ids[:2]), "2")
+    assert backfill_request(dataclasses.replace(run, page_token="2"), 2) == (
+        TrialQuery(nct_ids=ids[2:]),
+        None,
+    )
+
+
+async def test_a_backfill_fetches_its_batches_and_finishes() -> None:
+    ids = ("NCT00650767", "NCT01711359", "NCT03843125")
+    service, source, repo, queue = build(page(B, A, total=2), page(study("NCT03843125")))
+    run = repo.add("backfill", query=TrialQuery(nct_ids=ids), total_count=3)
+
+    assert await service.handle_page(PageTask(run.id, 0)) is PageOutcome.STORED
+    assert await service.handle_page(queue.sent[0]) is PageOutcome.FINISHED
+
+    assert source.calls == [
+        (TrialQuery(nct_ids=ids[:2]), None),
+        (TrialQuery(nct_ids=ids[2:]), None),
+    ]
+    assert [keep for _, _, keep in repo.saved] == [KeepRule.ALL, KeepRule.ALL]
+    assert repo.runs[run.id].total_count == 3, "the API's per-batch total is not stored"
 
 
 async def test_logs_carry_no_page_token_or_query(caplog: pytest.LogCaptureFixture) -> None:
@@ -504,3 +653,62 @@ async def test_plan_daily_leaves_a_live_daily_run_alone() -> None:
     assert not result.daily_started
     assert queue.sent == []
     assert repo.runs[live.id].status == "running"
+
+
+async def test_plan_daily_starts_the_catalog_when_none_succeeded_this_week() -> None:
+    repo = FakeRepository()
+    repo.last_catalog = NOW - timedelta(days=7)
+    service, _, repo, queue = build(repo=repo)
+
+    result = await service.plan_daily()
+
+    assert result.catalog_started
+    (task,) = queue.sent
+    assert repo.runs[task.sync_run_id].kind == "catalog"
+
+
+async def test_plan_daily_starts_the_first_catalog_of_a_new_install() -> None:
+    repo = FakeRepository()
+    repo.last_catalog = None
+    service, _, _, _ = build(repo=repo)
+
+    assert (await service.plan_daily()).catalog_started
+
+
+async def test_plan_daily_skips_a_recent_catalog() -> None:
+    repo = FakeRepository()
+    repo.last_catalog = NOW - timedelta(days=6, hours=23)
+    service, _, _, _ = build(repo=repo)
+
+    assert not (await service.plan_daily()).catalog_started
+
+
+async def test_plan_daily_starts_a_backfill_when_ids_are_pending() -> None:
+    repo = FakeRepository()
+    repo.pending = ["NCT00000002", "NCT00000001"]
+    service, _, repo, queue = build(repo=repo)
+
+    result = await service.plan_daily()
+
+    assert result.backfill_started
+    (task,) = queue.sent
+    assert repo.runs[task.sync_run_id].query.nct_ids == ("NCT00000001", "NCT00000002")
+
+
+async def test_plan_daily_leaves_a_due_catalog_alone_when_auto_start_is_off() -> None:
+    repo = FakeRepository()
+    repo.last_catalog = None
+    service, _, _, queue = build(repo=repo, catalog_auto_start=False)
+
+    assert not (await service.plan_daily()).catalog_started
+    assert queue.sent == []
+
+
+async def test_a_catalog_can_be_started_by_hand_once_at_a_time() -> None:
+    service, _, _, queue = build(catalog_auto_start=False)
+
+    run = await service.start_catalog()
+
+    assert run is not None and run.kind == "catalog" and run.query == TrialQuery()
+    assert queue.sent == [PageTask(run.id, 0)]
+    assert await service.start_catalog() is None

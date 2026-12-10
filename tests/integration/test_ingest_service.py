@@ -1,6 +1,7 @@
 """IngestService with the real repository on Postgres; the source and the
 queue are fakes (no network, no SQS)."""
 
+import copy
 import json
 from collections.abc import AsyncIterator
 from datetime import UTC, date, datetime, timedelta
@@ -12,7 +13,16 @@ from sqlalchemy import insert, select, text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from trialradar.clients.ports import PageTask, TrialPage, TrialQuery
-from trialradar.db.models import SyncRun, Topic, Trial, TrialVersion, User, UserTopic
+from trialradar.db.models import (
+    PendingFetch,
+    SyncRun,
+    Topic,
+    Trial,
+    TrialTopic,
+    TrialVersion,
+    User,
+    UserTopic,
+)
 from trialradar.db.sync import SqlSyncRepository
 from trialradar.ingest.service import IngestLimits, IngestService, PageOutcome
 
@@ -25,7 +35,10 @@ LIMITS = IngestLimits(
     stale_after=timedelta(hours=2),
     resend_after=timedelta(minutes=5),
     topic_max_studies=25_000,
-    max_pages={"first_load": 60, "daily": 60},
+    catalog_max_studies=700_000,
+    backfill_max_ids=20_000,
+    ids_per_request=400,
+    max_pages={"first_load": 60, "daily": 60, "catalog": 1_400, "backfill": 50},
 )
 
 
@@ -44,7 +57,8 @@ class ScriptedSource:
         return self.pages.pop(0)
 
     async def fetch_catalog_page(self, page_token: str | None) -> TrialPage:
-        raise AssertionError("not used")
+        self.calls.append((TrialQuery(), page_token))
+        return self.pages.pop(0)
 
 
 class ListQueue:
@@ -59,7 +73,7 @@ class ListQueue:
 async def factory(session_factory: Factory) -> AsyncIterator[Factory]:
     async with session_factory() as session:
         await session.execute(
-            text("TRUNCATE users, topics, bundles, sync_runs, trials, trial_topics CASCADE")
+            text("TRUNCATE users, topics, bundles, sync_runs, trials, pending_fetch CASCADE")
         )
         await session.execute(insert(Topic).values(mesh_id=RA, term="Arthritis, Rheumatoid"))
         await session.commit()
@@ -83,6 +97,7 @@ async def add_succeeded(factory: Factory, kind: str, topic: str | None, started:
 async def test_a_watermark_change_mid_run_does_not_change_page_two_query(
     factory: Factory,
 ) -> None:
+    await add_succeeded(factory, "catalog", None, datetime.now(UTC))  # not due
     await add_succeeded(factory, "daily", None, datetime(2026, 12, 8, 6, tzinfo=UTC))
     source = ScriptedSource(
         TrialPage([study("NCT01711359")], next_page_token="t1", total_count=2),
@@ -103,6 +118,7 @@ async def test_a_watermark_change_mid_run_does_not_change_page_two_query(
 
 
 async def test_a_followed_topic_is_first_loaded_page_by_page(factory: Factory) -> None:
+    await add_succeeded(factory, "catalog", None, datetime.now(UTC))  # not due
     async with factory() as session:
         user_id = await session.scalar(insert(User).values(cognito_sub="sub-1").returning(User.id))
         await session.execute(insert(UserTopic).values(user_id=user_id, mesh_id=RA))
@@ -120,7 +136,7 @@ async def test_a_followed_topic_is_first_loaded_page_by_page(factory: Factory) -
         await service.handle_page(queue.sent.pop(0))
 
     async with factory() as session:
-        run = await session.scalar(select(SyncRun))
+        run = await session.scalar(select(SyncRun).where(SyncRun.kind == "first_load"))
         loaded_at = await session.scalar(select(Topic.loaded_at))
         trials = set(await session.scalars(select(Trial.nct_id)))
         versions = list(await session.scalars(select(TrialVersion.version)))
@@ -133,3 +149,48 @@ async def test_a_followed_topic_is_first_loaded_page_by_page(factory: Factory) -
 
     # The next plan starts the daily run from this first load.
     assert (await service.plan_daily()).daily_started
+
+
+async def test_a_drifted_tracked_trial_is_refetched_by_the_backfill(factory: Factory) -> None:
+    """NLM recodes a trial's MeSH without a new update date: the daily run never
+    sees it, the catalog finds the drift, the backfill re-fetches it and
+    save_page brings trial_topics and derived in line with the source."""
+    original = study("NCT01711359")
+    recoded = copy.deepcopy(original)
+    recoded["derivedSection"]["conditionBrowseModule"] = {
+        "meshes": [{"id": "D006073", "term": "Gout"}],
+        "ancestors": [{"id": "D007592", "term": "Joint Diseases"}],
+    }
+    repo = SqlSyncRepository(factory)
+    queue = ListQueue()
+    source = ScriptedSource(
+        TrialPage([original], next_page_token=None, total_count=1),  # first load
+        TrialPage([recoded], next_page_token=None, total_count=1),  # catalog
+        TrialPage([recoded], next_page_token=None, total_count=1),  # backfill
+    )
+    service = IngestService(source, repo, queue, LIMITS)
+
+    await service.start_first_load(RA)
+    await service.handle_page(queue.sent.pop(0))
+    catalog = await repo.start_run("catalog", None, TrialQuery(), datetime(2000, 1, 1, tzinfo=UTC))
+    assert await service.handle_page(PageTask(catalog.id, 0)) is PageOutcome.FINISHED
+
+    async with factory() as session:
+        assert list(await session.scalars(select(PendingFetch.nct_id))) == []
+    (backfill_task,) = queue.sent
+    backfill = await repo.get_run(backfill_task.sync_run_id)
+    assert backfill is not None and backfill.query.nct_ids == ("NCT01711359",)
+    assert await service.handle_page(queue.sent.pop(0)) is PageOutcome.FINISHED
+
+    async with factory() as session:
+        topics = set(
+            await session.scalars(
+                select(TrialTopic.mesh_id).where(TrialTopic.nct_id == "NCT01711359")
+            )
+        )
+        derived = await session.scalar(select(Trial.derived).where(Trial.nct_id == "NCT01711359"))
+        versions = list(await session.scalars(select(TrialVersion.version)))
+    assert topics == {"D006073", "D007592"}
+    assert derived == recoded["derivedSection"]
+    assert versions == [1], "MeSH is not hashed: no new version"
+    assert source.calls[-1] == (TrialQuery(nct_ids=("NCT01711359",)), None)
