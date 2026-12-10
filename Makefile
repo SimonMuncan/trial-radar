@@ -24,7 +24,7 @@ HOST_UID := $(shell id -u)
 HOST_GID := $(shell id -g)
 export FLOCI_IMAGE FLOCI_UI_IMAGE OLLAMA_IMAGE POSTGRES_IMAGE TOFU_IMAGE OLLAMA_MODEL OLLAMA_EMBED_MODEL HOST_UID HOST_GID
 
-.PHONY: help install dev test test-integration test-live lint check migrate migration migrate-lambda admin image up up-llm up-ui down nuke logs infra infra-plan infra-destroy doctor pin wait uv-check
+.PHONY: help install dev test test-integration test-live lint check migrate migration migrate-lambda plan catalog admin image up up-llm up-ui down nuke logs infra infra-plan infra-destroy doctor pin wait uv-check
 
 help: ## List available commands
 	@grep -hE '^[a-z-]+:.*## ' $(firstword $(MAKEFILE_LIST)) | awk -F':.*## ' '{printf "  make %-18s %s\n", $$1, $$2}'
@@ -61,6 +61,12 @@ migration: uv-check ## Generate a migration from model changes: make migration M
 
 migrate-lambda: uv-check ## Run migrations through the migrate Lambda (as the deploy flow will)
 	@$(UV) python scripts/invoke_lambda.py $$($(TOFU) output -raw migrate_function_name 2>/dev/null)
+
+plan: uv-check ## Run the daily plan now (as the 06:00 UTC schedule does); harmless to repeat
+	@$(UV) python scripts/send_ingest_message.py "$$($(TOFU) output -raw ingest_queue_url 2>/dev/null)" plan_daily
+
+catalog: uv-check ## Start a catalog run (~616 pages; off by default locally, catalog_auto_start)
+	@$(UV) python scripts/send_ingest_message.py "$$($(TOFU) output -raw ingest_queue_url 2>/dev/null)" start_catalog
 
 admin: uv-check ## Add a user to the Cognito admin group: make admin EMAIL=you@example.com
 	@test -n "$(EMAIL)" || { echo 'Usage: make admin EMAIL=you@example.com'; exit 1; }

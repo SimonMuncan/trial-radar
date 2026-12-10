@@ -1,7 +1,3 @@
-output "uploads_bucket" {
-  value = aws_s3_bucket.uploads.bucket
-}
-
 output "ingest_queue_url" {
   value = aws_sqs_queue.ingest.id
 }
@@ -44,6 +40,10 @@ output "api_function_name" {
 
 output "migrate_function_name" {
   value = aws_lambda_function.migrate.function_name
+}
+
+output "ingest_function_name" {
+  value = aws_lambda_function.ingest.function_name
 }
 
 output "api_url" {

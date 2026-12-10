@@ -196,13 +196,13 @@ def postgres() -> str:
 
 @check("Infra provisioned")
 def infra() -> str:
-    bucket, queue = f"{INFRA_PREFIX}-uploads", f"{INFRA_PREFIX}-ingest"
+    queue, function = f"{INFRA_PREFIX}-ingest", f"{INFRA_PREFIX}-ingest"
     try:
-        boto3.client("s3").head_bucket(Bucket=bucket)
         boto3.client("sqs").get_queue_url(QueueName=queue)
+        boto3.client("lambda").get_function(FunctionName=function)
     except ClientError as exc:
         raise Skip("resources missing (make infra)") from exc
-    return f"{bucket}, {queue}"
+    return f"queue {queue}, function {function}"
 
 
 def main() -> int:
