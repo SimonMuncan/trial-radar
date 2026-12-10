@@ -58,7 +58,7 @@ NO_MESH = snapshot(study("NCT07231211"))
 async def repo(session_factory: Factory) -> AsyncIterator[SqlSyncRepository]:
     async with session_factory() as session:
         await session.execute(
-            text("TRUNCATE topics, bundles, sync_runs, trials, trial_topics CASCADE")
+            text("TRUNCATE topics, bundles, sync_runs, trials, pending_fetch CASCADE")
         )
         await session.execute(
             insert(Topic).values(

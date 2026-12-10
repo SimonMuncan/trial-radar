@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime
 from typing import Any, Literal, Protocol
 
-from trialradar.domain.versioning import TrialSnapshot
+from trialradar.domain.versioning import CatalogEntry, TrialSnapshot
 
 
 @dataclass(frozen=True, slots=True)
@@ -84,7 +84,7 @@ class TrialPage:
     total_count: int | None
 
 
-RunKind = Literal["first_load", "daily", "catalog"]
+RunKind = Literal["first_load", "daily", "catalog", "backfill"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -108,7 +108,7 @@ class SyncRun:
 class KeepRule(enum.Enum):
     """Which fetched trials a page stores."""
 
-    # Every trial (first load of a topic, reconciliation by NCT ID).
+    # Every trial (first load of a topic, backfill by NCT ID).
     ALL = "all"
     # Trials already tracked, or mapping to a followed topic (daily run).
     FOLLOWED_OR_TRACKED = "followed_or_tracked"
@@ -135,6 +135,33 @@ class SavePageResult:
     finished: FinishedRun | None = None
 
 
+@dataclass(frozen=True, slots=True)
+class CatalogSwap:
+    """What the last catalog page did to topics."""
+
+    # Topics the catalog reported (inserted or updated).
+    topics: int
+    # Followed topics that dropped to study_count 0: no study maps to them
+    # any more (e.g. a descriptor merged or retired in NLM's yearly update).
+    followed_now_empty: tuple[str, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class CatalogPageResult:
+    # False when the run was not running or not at this page; nothing written.
+    applied: bool
+    # Studies this run saw for the first time (the ones counted).
+    first_seen: int = 0
+    # NCT IDs this page added to pending_fetch: untracked trials that map to
+    # a followed topic, and tracked trials whose stored topics differ.
+    missing: int = 0
+    drifted: int = 0
+    # Set on the last page: the run finished and its counts went into topics,
+    # in the same transaction.
+    finished: FinishedRun | None = None
+    swap: CatalogSwap | None = None
+
+
 class SyncAlreadyRunning(Exception):
     """A run of this topic (first load) or global kind is already running."""
 
@@ -147,7 +174,8 @@ class SyncRepository(Protocol):
     ) -> SyncRun:
         """Start a run with its frozen query. A running run of the same topic or
         global kind whose heartbeat is older than `stale_before` is marked failed
-        first. Raises SyncAlreadyRunning when a live one exists."""
+        first (a backfill's IDs go back to pending_fetch). Raises
+        SyncAlreadyRunning when a live one exists."""
         ...
 
     async def get_run(self, run_id: uuid.UUID) -> SyncRun | None: ...
@@ -169,6 +197,35 @@ class SyncRepository(Protocol):
         missing token could be mistaken for "start from the first page"."""
         ...
 
+    async def save_catalog_page(
+        self,
+        run_id: uuid.UUID,
+        page_seq: int,
+        entries: Sequence[CatalogEntry],
+        *,
+        next_page_token: str | None,
+        total_count: int | None,
+    ) -> CatalogPageResult:
+        """Count a catalog page into the run's staging and queue the trials to
+        (re)fetch, atomically with the checkpoint, if the run is running and at
+        `page_seq`. Never writes trials or trial_topics: save_page is their only
+        writer. Without a next page token the counts replace those in topics
+        and the run finishes, in the same transaction."""
+        ...
+
+    async def start_backfill(self, stale_before: datetime, max_ids: int) -> SyncRun | None:
+        """Start a backfill run that takes up to `max_ids` NCT IDs (oldest
+        first) out of pending_fetch into its frozen query, with total_count set
+        to their number. 'missing' IDs tracked by then are dropped, not
+        fetched. A stale backfill is taken over first and its IDs go
+        back to pending_fetch. None when nothing is pending; raises
+        SyncAlreadyRunning when a live backfill exists."""
+        ...
+
+    async def last_catalog_started(self) -> datetime | None:
+        """Start of the last successful catalog run, or None."""
+        ...
+
     async def restart_run(self, run_id: uuid.UUID, page_seq: int) -> bool:
         """After an invalid page token: the next page is a first page again
         (no token), under the next page_seq. False if not at `page_seq`."""
@@ -181,7 +238,8 @@ class SyncRepository(Protocol):
         ...
 
     async def fail_run(self, run_id: uuid.UUID, error: str) -> bool:
-        """Mark a running run failed with its error. False if not running."""
+        """Mark a running run failed with its error; a backfill's IDs go back to
+        pending_fetch in the same transaction. False if not running."""
         ...
 
     async def daily_watermark(self) -> datetime | None:
