@@ -50,6 +50,12 @@ variable "cognito_auto_confirm" {
   default     = false
 }
 
+variable "catalog_auto_start" {
+  description = "Let the daily plan start the weekly catalog run when due (TRIALRADAR_CATALOG_AUTO_START). Off locally: start one by hand. Passed to the ingest Lambda once it exists (phase 1 step 6)."
+  type        = bool
+  default     = true
+}
+
 variable "log_level" {
   description = "Application log level of the Lambdas (JSON logs; docs/architecture.md, Logging)."
   type        = string

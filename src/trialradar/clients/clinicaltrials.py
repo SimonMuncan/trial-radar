@@ -48,6 +48,9 @@ CATALOG_FIELDS = (
     "derivedSection.conditionBrowseModule.ancestors"
 )
 SORT = "LastUpdatePostDate:asc"
+# The server answers 414 from ~8 KB of URL; each NCT ID in filter.ids costs 14
+# characters (comma encoded), so 400 IDs stay near 5.8 KB with every parameter.
+MAX_IDS_PER_REQUEST = 400
 
 # Values interpolated into the Essie expression or filters are validated, so a
 # bad value can never change the meaning of the query.
@@ -83,6 +86,10 @@ def query_params(query: TrialQuery) -> dict[str, str]:
         bad = [i for i in query.nct_ids if not NCT_ID.fullmatch(i)]
         if bad:
             raise ValueError(f"not an NCT ID: {bad!r}")
+        if len(query.nct_ids) > MAX_IDS_PER_REQUEST:
+            raise ValueError(
+                f"{len(query.nct_ids)} NCT IDs in one request; at most {MAX_IDS_PER_REQUEST}"
+            )
         params["filter.ids"] = ",".join(query.nct_ids)
     return params
 

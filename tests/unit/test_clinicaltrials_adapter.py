@@ -136,6 +136,14 @@ def test_values_that_could_change_the_query_are_rejected(query: TrialQuery) -> N
         query_params(query)
 
 
+def test_at_most_400_ids_go_into_one_request() -> None:
+    ids = tuple(f"NCT{n:08d}" for n in range(401))
+
+    assert query_params(TrialQuery(nct_ids=ids[:400]))["filter.ids"].count(",") == 399
+    with pytest.raises(ValueError, match="at most 400"):
+        query_params(TrialQuery(nct_ids=ids))
+
+
 # Pages
 
 

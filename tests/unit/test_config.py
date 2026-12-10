@@ -35,7 +35,55 @@ def test_a_first_load_page_limit_below_two_full_passes_is_rejected() -> None:
 
 
 def test_a_smaller_page_size_raises_the_required_first_load_limit() -> None:
-    Settings(_env_file=None, ctgov_page_size=500, sync_max_pages_first_load=100)
+    Settings(
+        _env_file=None,
+        ctgov_page_size=500,
+        sync_max_pages_first_load=100,
+        sync_max_pages_catalog=2_800,
+    )
 
     with pytest.raises(ValidationError, match="must be at least 100: 50 pages of 500"):
-        Settings(_env_file=None, ctgov_page_size=500)
+        Settings(_env_file=None, ctgov_page_size=500, sync_max_pages_catalog=2_800)
+
+
+def test_the_default_limits_are_valid() -> None:
+    settings = Settings(_env_file=None)
+
+    assert settings.sync_max_pages_catalog >= 2 * 700
+    assert settings.sync_max_pages_backfill >= 20_000 / 400
+
+
+def test_a_catalog_page_limit_below_two_full_passes_is_rejected() -> None:
+    with pytest.raises(ValidationError, match=r"sync_max_pages_catalog .* at least 1400"):
+        Settings(_env_file=None, sync_max_pages_catalog=1_399)
+
+
+def test_a_larger_catalog_needs_a_larger_page_limit() -> None:
+    with pytest.raises(ValidationError, match="at least 1600"):
+        Settings(_env_file=None, catalog_max_studies=800_000)
+
+
+def test_a_backfill_page_limit_must_cover_its_batches() -> None:
+    with pytest.raises(ValidationError, match=r"sync_max_pages_backfill .* at least 50"):
+        Settings(_env_file=None, sync_max_pages_backfill=49)
+    with pytest.raises(ValidationError, match="at least 100"):
+        Settings(_env_file=None, ctgov_ids_per_request=200)
+
+
+def test_an_id_batch_must_fit_in_one_page() -> None:
+    with pytest.raises(ValidationError, match="must not exceed ctgov_page_size"):
+        Settings(
+            _env_file=None,
+            ctgov_page_size=300,
+            sync_max_pages_first_load=200,
+            sync_max_pages_catalog=5_000,
+        )
+
+
+def test_more_than_400_ids_per_request_is_rejected() -> None:
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None, ctgov_ids_per_request=401)
+
+
+def test_the_catalog_starts_automatically_by_default() -> None:
+    assert Settings(_env_file=None).catalog_auto_start is True

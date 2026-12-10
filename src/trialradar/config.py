@@ -42,6 +42,18 @@ class Settings(BaseSettings):
     # Cost guard: a topic whose study_count (all statuses, incl. narrower terms)
     # exceeds it cannot be followed directly.
     topic_max_studies: int = 25_000
+    # A catalog run whose total_count exceeds this fails at its first page, so
+    # its page limit below stays meaningful (615,411 studies in 2026-12; the
+    # registry grows by ~40,000 a year): raise both together.
+    catalog_max_studies: int = Field(default=700_000, gt=0)
+    # Whether the daily plan starts the weekly catalog run when it is due. Off
+    # locally (infra/envs/local.tfvars): every fresh database would otherwise
+    # scan all ~616 catalog pages, and a catalog racing the first loads queues
+    # their trials as missing. Start one by hand instead.
+    catalog_auto_start: bool = True
+    # NCT IDs one backfill run takes from pending_fetch; the rest waits for the
+    # next one.
+    backfill_max_ids: int = Field(default=20_000, gt=0)
 
     # A running sync run whose heartbeat (last saved page) is older than this is
     # stale: the daily plan resumes it from its checkpoint, and a new start of
@@ -64,12 +76,20 @@ class Settings(BaseSettings):
     # ~1,250 updates.
     sync_max_pages_first_load: int = Field(default=60, gt=0)
     sync_max_pages_daily: int = Field(default=60, gt=0)
+    # Checked below: twice the pages of catalog_max_studies (one full restart).
+    sync_max_pages_catalog: int = Field(default=1_400, gt=0)
+    # Checked below: the batches of backfill_max_ids (a backfill never restarts).
+    sync_max_pages_backfill: int = Field(default=50, gt=0)
 
     # ClinicalTrials.gov API v2 (no key; public rate limit applies)
     ctgov_base_url: str = "https://clinicaltrials.gov/api/v2"
     # Studies per page: the unit of work of one ingest invocation. The API's
     # maximum is 1,000; a full page is ~18 MB of JSON.
     ctgov_page_size: int = Field(default=1_000, ge=1, le=1_000)
+    # NCT IDs per filter.ids request (one backfill page). The server rejects
+    # URLs from ~8 KB (HTTP 414); with encoded commas an ID costs 14
+    # characters, so 400 IDs make ~5.8 KB. The adapter refuses more than 400.
+    ctgov_ids_per_request: int = Field(default=400, ge=1, le=400)
     # Per attempt. A full page takes ~2 s; the rest is headroom.
     ctgov_timeout_seconds: float = Field(default=30.0, gt=0)
     # Attempts per page on timeouts, 429 and 5xx, and the total time spent
@@ -94,15 +114,31 @@ class Settings(BaseSettings):
     agent_max_tool_calls: int = 4
 
     @model_validator(mode="after")
-    def _first_load_fits_its_page_limit(self) -> Self:
-        pages = math.ceil(self.topic_max_studies / self.ctgov_page_size)
-        # One full restart (an invalid token on the last page) re-reads every page.
-        required = 2 * pages
-        if self.sync_max_pages_first_load < required:
+    def _runs_fit_their_page_limits(self) -> Self:
+        size = self.ctgov_page_size
+        # One full restart (an invalid token on the last page) re-reads every
+        # page, so paged runs need twice their pages.
+        for name, studies, limit in (
+            ("first_load", self.topic_max_studies, self.sync_max_pages_first_load),
+            ("catalog", self.catalog_max_studies, self.sync_max_pages_catalog),
+        ):
+            pages = math.ceil(studies / size)
+            if limit < 2 * pages:
+                raise ValueError(
+                    f"sync_max_pages_{name} ({limit}) must be at least {2 * pages}: "
+                    f"{pages} pages of {size} for {studies} studies, twice for one restart"
+                )
+        if self.ctgov_ids_per_request > size:
             raise ValueError(
-                f"sync_max_pages_first_load ({self.sync_max_pages_first_load}) must be at "
-                f"least {required}: {pages} pages of {self.ctgov_page_size} for "
-                f"topic_max_studies ({self.topic_max_studies}), twice for one restart"
+                f"ctgov_ids_per_request ({self.ctgov_ids_per_request}) must not exceed "
+                f"ctgov_page_size ({size}): a batch is fetched as one page"
+            )
+        batches = math.ceil(self.backfill_max_ids / self.ctgov_ids_per_request)
+        if self.sync_max_pages_backfill < batches:
+            raise ValueError(
+                f"sync_max_pages_backfill ({self.sync_max_pages_backfill}) must be at least "
+                f"{batches}: backfill_max_ids ({self.backfill_max_ids}) in batches of "
+                f"{self.ctgov_ids_per_request}"
             )
         return self
 
