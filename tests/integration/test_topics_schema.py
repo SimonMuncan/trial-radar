@@ -40,10 +40,14 @@ PRESET = BundlePreset(
 
 @pytest.fixture(autouse=True)
 async def clean(session_factory: Factory) -> AsyncIterator[None]:
-    yield
+    """Before each test, like the other files: tests run in random order and
+    share one database, so no test may rely on another having cleaned up."""
     async with session_factory() as session:
-        await session.execute(text("TRUNCATE topics, bundles, sync_runs, trials CASCADE"))
+        await session.execute(
+            text("TRUNCATE users, topics, bundles, sync_runs, trials, pending_fetch CASCADE")
+        )
         await session.commit()
+    yield
 
 
 async def run_seed(factory: Factory, preset: BundlePreset = PRESET) -> int:
