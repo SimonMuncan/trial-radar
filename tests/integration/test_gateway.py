@@ -6,16 +6,10 @@ Gateway rejections have the body {"message": ...}; FastAPI answers {"detail": ..
 A gateway-shaped 401/403 therefore proves the Lambda was not invoked.
 """
 
-import contextlib
-import uuid
-from collections.abc import Iterator
 from pathlib import Path
 
-import boto3
 import pytest
 import requests
-
-from trialradar.config import get_settings
 
 pytestmark = pytest.mark.integration
 
@@ -34,12 +28,9 @@ def api_url() -> str:
 
 
 @pytest.fixture
-def email() -> Iterator[str]:
-    address = f"gateway-{uuid.uuid4().hex[:8]}@example.com"
-    yield address
-    cognito = boto3.client("cognito-idp")
-    with contextlib.suppress(cognito.exceptions.UserNotFoundException):
-        cognito.admin_delete_user(UserPoolId=get_settings().cognito_user_pool_id, Username=address)
+def email(deployed_email: str) -> str:
+    """Deleted afterwards, with its users row in the development database."""
+    return deployed_email
 
 
 def get(url: str, token: str | None = None) -> requests.Response:

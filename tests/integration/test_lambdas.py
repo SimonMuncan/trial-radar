@@ -6,17 +6,13 @@ Cognito (Floci) and PostgreSQL from its own container.
 """
 
 import base64
-import contextlib
 import json
 import os
 import uuid
-from collections.abc import Iterator
 from typing import Any
 
 import boto3
 import pytest
-
-from trialradar.config import get_settings
 
 pytestmark = pytest.mark.integration
 
@@ -93,12 +89,9 @@ def access_line(lines: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 @pytest.fixture
-def email() -> Iterator[str]:
-    address = f"lambda-{uuid.uuid4().hex[:8]}@example.com"
-    yield address
-    cognito = boto3.client("cognito-idp")
-    with contextlib.suppress(cognito.exceptions.UserNotFoundException):
-        cognito.admin_delete_user(UserPoolId=get_settings().cognito_user_pool_id, Username=address)
+def email(deployed_email: str) -> str:
+    """Deleted afterwards, with its users row in the development database."""
+    return deployed_email
 
 
 def test_migrate_lambda_reports_the_head_revision_and_seeds_presets() -> None:
