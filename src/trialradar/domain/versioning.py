@@ -126,6 +126,35 @@ def normalize(study: Mapping[str, Any]) -> dict[str, Any]:
     return {"protocolSection": protocol, "hasResults": bool(study.get("hasResults"))}
 
 
+def without_derived_references(document: Mapping[str, Any]) -> dict[str, Any]:
+    """A stored document without the references NLM links on its own (type
+    DERIVED: publications found in PubMed), as if they had never been added.
+
+    Not applied to the hash today: `make version-noise` measures how many new
+    versions differ only in these. If that is significant, normalize() can
+    apply this too (a dropped field: re-normalizing stored documents, no new
+    baseline). Never mutates `document`.
+    """
+    copy: dict[str, Any] = json.loads(json.dumps(document))
+    protocol = copy.get("protocolSection")
+    if not isinstance(protocol, dict):
+        return copy
+    module = protocol.get("referencesModule")
+    if isinstance(module, dict) and isinstance(module.get("references"), list):
+        kept = [
+            ref
+            for ref in module["references"]
+            if not (isinstance(ref, dict) and ref.get("type") == "DERIVED")
+        ]
+        if kept:
+            module["references"] = kept
+        else:
+            del module["references"]
+        if not module:
+            del protocol["referencesModule"]
+    return copy
+
+
 def content_hash(normalized: Mapping[str, Any]) -> str:
     """sha256 (hex) of the canonical JSON: sorted keys, compact separators,
     UTF-8. Key order never changes the hash; list order does (normalize puts

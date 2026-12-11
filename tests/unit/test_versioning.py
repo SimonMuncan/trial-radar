@@ -18,6 +18,7 @@ from trialradar.domain.versioning import (
     snapshot,
     topic_ids,
     trial_facts,
+    without_derived_references,
 )
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "ctgov"
@@ -634,3 +635,44 @@ def test_a_catalog_entry_without_mesh_has_no_topics() -> None:
 def test_a_catalog_entry_needs_a_valid_nct_id() -> None:
     with pytest.raises(ValueError):
         catalog_entry({"protocolSection": {"identificationModule": {"nctId": "x"}}})
+
+
+# DERIVED references (version noise measurement)
+
+
+def with_references(*types: str, **module: object) -> dict[str, object]:
+    refs = [{"pmid": str(i), "type": t} for i, t in enumerate(types)]
+    return {
+        "protocolSection": {"referencesModule": {**module, "references": refs}},
+        "hasResults": False,
+    }
+
+
+def test_only_derived_references_are_dropped() -> None:
+    document = with_references("BACKGROUND", "DERIVED", "RESULT")
+
+    stripped = without_derived_references(document)
+
+    refs = stripped["protocolSection"]["referencesModule"]["references"]
+    assert [r["type"] for r in refs] == ["BACKGROUND", "RESULT"]
+    assert len(document["protocolSection"]["referencesModule"]["references"]) == 3  # type: ignore[index]
+
+
+def test_a_document_whose_only_change_is_a_derived_reference_compares_equal() -> None:
+    before: dict[str, object] = {"protocolSection": {}, "hasResults": False}
+    after = with_references("DERIVED")
+    with_links = with_references("DERIVED", seeAlsoLinks=[{"url": "https://example.org"}])
+
+    assert without_derived_references(after) == without_derived_references(before)
+    assert without_derived_references(with_links) == {
+        "protocolSection": {"referencesModule": {"seeAlsoLinks": [{"url": "https://example.org"}]}},
+        "hasResults": False,
+    }
+
+
+def test_documents_without_references_are_unchanged() -> None:
+    for nct_id in NCT_IDS:
+        document = normalize(json.loads((FIXTURES / f"{nct_id}.json").read_text()))
+        refs = document["protocolSection"].get("referencesModule", {}).get("references", [])
+        if not any(r.get("type") == "DERIVED" for r in refs):
+            assert without_derived_references(document) == document
