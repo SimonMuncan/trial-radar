@@ -87,3 +87,29 @@ def test_more_than_400_ids_per_request_is_rejected() -> None:
 
 def test_the_catalog_starts_automatically_by_default() -> None:
     assert Settings(_env_file=None).catalog_auto_start is True
+
+
+def test_follow_and_search_defaults() -> None:
+    settings = Settings()
+
+    assert settings.max_followed_topics == 50
+    assert settings.refollow_reload_after_hours == 24
+    # Well below the gateway's 29 s.
+    assert settings.api_lock_timeout_seconds == 5
+    # Below pg_trgm's default 0.6, which misses typos such as "lupis".
+    assert settings.search_similarity_threshold == 0.45
+
+
+@pytest.mark.parametrize(
+    "setting",
+    [
+        {"search_similarity_threshold": 1.1},
+        {"search_similarity_threshold": -0.1},
+        {"api_lock_timeout_seconds": 0},
+        {"max_followed_topics": 0},
+        {"search_max_results": 101},
+    ],
+)
+def test_follow_and_search_settings_are_bounded(setting: dict[str, float]) -> None:
+    with pytest.raises(ValidationError):
+        Settings(**setting)  # type: ignore[arg-type]

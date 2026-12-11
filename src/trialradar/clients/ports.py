@@ -12,9 +12,10 @@ import enum
 import uuid
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from typing import Any, Literal, Protocol
 
+from trialradar.domain.follows import FirstLoad
 from trialradar.domain.versioning import CatalogEntry, TrialSnapshot
 
 
@@ -71,6 +72,13 @@ class TrialQuery:
             since=date.fromisoformat(since) if since else None,
             nct_ids=tuple(nct_ids),
         )
+
+
+def first_load_query(mesh_id: str) -> TrialQuery:
+    """A topic's first load: every study tagged with it or a narrower term, all
+    statuses. Started by the daily plan and by a topic gaining its first
+    follower."""
+    return TrialQuery(mesh_id=mesh_id)
 
 
 @dataclass(frozen=True, slots=True)
@@ -237,9 +245,10 @@ class SyncRepository(Protocol):
         per-run record is deleted), or None if it was not running."""
         ...
 
-    async def fail_run(self, run_id: uuid.UUID, error: str) -> bool:
+    async def fail_run(self, run_id: uuid.UUID, error: str, *, at_page: int | None = None) -> bool:
         """Mark a running run failed with its error; a backfill's IDs go back to
-        pending_fetch in the same transaction. False if not running."""
+        pending_fetch in the same transaction. With `at_page`, only if the run
+        is still at that page. False if nothing was failed."""
         ...
 
     async def daily_watermark(self) -> datetime | None:
@@ -274,6 +283,220 @@ class IngestQueue(Protocol):
     """The ingest queue (SQS); its consumer is IngestService.handle_page."""
 
     async def send_page(self, task: PageTask) -> None: ...
+
+
+# Topics, bundles and follows
+
+
+@dataclass(frozen=True, slots=True)
+class FollowPolicy:
+    """The rules a change to follows is checked against, under its locks."""
+
+    # Cost guard: a topic above it cannot be followed directly or added to a
+    # bundle, and gaining a follower through a bundle does not load it.
+    topic_max_studies: int
+    # Noise limit on direct follows per user (bundles do not count).
+    max_followed_topics: int
+    # Churn guard: a topic whose last first load started within this window
+    # is not loaded again when it regains a follower.
+    reload_after: timedelta
+
+
+@dataclass(frozen=True, slots=True)
+class StartedLoad:
+    """A first load started by a change to follows; page 0 is sent after commit."""
+
+    sync_run_id: uuid.UUID
+    mesh_id: str
+
+
+@dataclass(frozen=True, slots=True)
+class FollowChange:
+    """What a change to follows did to the topics it touched."""
+
+    # Whether a follow row (or a bundle) actually changed; False for a repeat.
+    changed: bool
+    # Per touched topic, sorted by MeSH ID: whether a first load started, and why not.
+    topics: Mapping[str, FirstLoad]
+    started: tuple[StartedLoad, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class TopicView:
+    """A topic as one user sees it."""
+
+    mesh_id: str
+    term: str
+    study_count: int | None
+    loaded_at: datetime | None
+    # A first load is running.
+    loading: bool
+    # Anyone follows it (directly or through a bundle).
+    has_followers: bool
+    followed_directly: bool = False
+    # Published, non-archived bundles through which this user follows it.
+    via_bundles: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class BundleView:
+    slug: str
+    name: str
+    description: str | None
+    published: bool
+    archived_at: datetime | None
+    topics: tuple[TopicView, ...]
+    # The calling user follows the bundle.
+    following: bool = False
+
+
+@dataclass(frozen=True, slots=True)
+class BundleUpdate:
+    """An admin's change to a bundle; None leaves a field as it is."""
+
+    name: str | None = None
+    description: str | None = None
+    published: bool | None = None
+    archived: bool | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class TrialFilter:
+    """Trial overview filters; an empty tuple means no filter. Values within
+    one filter combine with OR, filters with AND."""
+
+    statuses: tuple[str, ...] = ()
+    phases: tuple[str, ...] = ()
+    countries: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class TrialRow:
+    nct_id: str
+    title: str | None
+    overall_status: str | None
+    phases: tuple[str, ...]
+    countries: tuple[str, ...]
+    last_update_posted: date | None
+
+
+class TopicsError(Exception):
+    """An expected failure of a topics or follows request; the message is for
+    the client."""
+
+
+class TopicNotFound(TopicsError):
+    def __init__(self, mesh_id: str) -> None:
+        super().__init__(f"Unknown topic {mesh_id}.")
+
+
+class BundleNotFound(TopicsError):
+    def __init__(self, slug: str) -> None:
+        super().__init__(f"Unknown bundle {slug}.")
+
+
+class BundleExists(TopicsError):
+    def __init__(self, slug: str) -> None:
+        super().__init__(f"A bundle {slug} already exists.")
+
+
+class InvalidBundleState(TopicsError):
+    """E.g. publishing an archived bundle."""
+
+
+class TopicTooBroad(TopicsError):
+    def __init__(self, term: str, study_count: int, limit: int) -> None:
+        super().__init__(
+            f"{term} has {study_count:,} studies; the limit is {limit:,}. "
+            "Search for a narrower term."
+        )
+
+
+class FollowLimitReached(TopicsError):
+    def __init__(self, limit: int) -> None:
+        super().__init__(f"You follow {limit} topics, the maximum; unfollow one first.")
+
+
+class TopicNotLoaded(TopicsError):
+    def __init__(self, term: str, loading: bool) -> None:
+        state = "its first load is running" if loading else "it has never been loaded"
+        super().__init__(f"No trials for {term} yet: {state}.")
+
+
+class TopicsBusy(TopicsError):
+    """The topic rows stayed locked past the lock timeout (e.g. by the weekly
+    catalog swap); the request can be retried shortly."""
+
+    def __init__(self) -> None:
+        super().__init__("Topics are being updated; retry in a few seconds.")
+
+
+class TopicRepository(Protocol):
+    """Topics, bundles and follows. Every method is one transaction.
+
+    A method that changes follows locks the user (direct follows), the bundle
+    and then the touched topics in MeSH ID order, compares their followers
+    before and after, and starts first loads (domain.follows) in the same
+    transaction. It raises TopicsBusy when a lock is not granted within the
+    lock timeout.
+    """
+
+    async def search(self, user_id: uuid.UUID, query: str, limit: int) -> list[TopicView]:
+        """Topics whose term matches, best match first, then most studies.
+        Topics without studies are left out unless the user follows them."""
+        ...
+
+    async def get_topic(self, user_id: uuid.UUID, mesh_id: str) -> TopicView | None: ...
+
+    async def user_topics(self, user_id: uuid.UUID) -> list[TopicView]:
+        """Every topic the user follows, directly or through a bundle."""
+        ...
+
+    async def follow_topic(
+        self, user_id: uuid.UUID, mesh_id: str, policy: FollowPolicy
+    ) -> FollowChange: ...
+
+    async def unfollow_topic(
+        self, user_id: uuid.UUID, mesh_id: str, policy: FollowPolicy
+    ) -> FollowChange: ...
+
+    async def bundles(self, user_id: uuid.UUID, *, include_unpublished: bool) -> list[BundleView]:
+        """Published, non-archived bundles; every bundle for admins."""
+        ...
+
+    async def get_bundle(
+        self, user_id: uuid.UUID, slug: str, *, include_unpublished: bool
+    ) -> BundleView | None: ...
+
+    async def follow_bundle(
+        self, user_id: uuid.UUID, slug: str, policy: FollowPolicy
+    ) -> FollowChange: ...
+
+    async def unfollow_bundle(
+        self, user_id: uuid.UUID, slug: str, policy: FollowPolicy
+    ) -> FollowChange: ...
+
+    async def create_bundle(
+        self, slug: str, name: str, description: str | None, created_by: uuid.UUID
+    ) -> BundleView: ...
+
+    async def update_bundle(
+        self, slug: str, update: BundleUpdate, policy: FollowPolicy
+    ) -> FollowChange: ...
+
+    async def add_bundle_topic(
+        self, slug: str, mesh_id: str, policy: FollowPolicy
+    ) -> FollowChange: ...
+
+    async def remove_bundle_topic(
+        self, slug: str, mesh_id: str, policy: FollowPolicy
+    ) -> FollowChange: ...
+
+    async def trials(
+        self, mesh_id: str, trial_filter: TrialFilter, after: str | None, limit: int
+    ) -> list[TrialRow]:
+        """Trials mapped to the topic, by NCT ID after `after`."""
+        ...
 
 
 @dataclass(frozen=True, slots=True)

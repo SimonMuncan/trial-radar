@@ -42,6 +42,12 @@ class Settings(BaseSettings):
     # Cost guard: a topic whose study_count (all statuses, incl. narrower terms)
     # exceeds it cannot be followed directly.
     topic_max_studies: int = 25_000
+    # Noise limit on topics one user follows directly (bundles do not count).
+    max_followed_topics: int = Field(default=50, gt=0)
+    # Churn guard: a topic that regains its first follower is not loaded again
+    # when its last first load started within this many hours; the weekly
+    # catalog queues the trials it missed meanwhile.
+    refollow_reload_after_hours: float = Field(default=24, ge=0)
     # A catalog run whose total_count exceeds this fails at its first page, so
     # its page limit below stays meaningful (615,411 studies in 2026-12; the
     # registry grows by ~40,000 a year): raise both together.
@@ -98,10 +104,27 @@ class Settings(BaseSettings):
     ctgov_max_attempts: int = Field(default=3, ge=1)
     ctgov_retry_budget_seconds: float = Field(default=20.0, ge=0)
 
+    # API
+    # How long a request waits for locked topic rows (the weekly catalog swap
+    # locks all of them) before answering 503 with Retry-After: well below the
+    # gateway's 29 s, so the client gets an answer instead of a bare 504.
+    api_lock_timeout_seconds: float = Field(default=5.0, gt=0)
+    # Topic search: pg_trgm word_similarity threshold for the <% operator, and
+    # the most results returned. Measured on the 6,055 catalog topics (2026-12):
+    # the extension's default 0.6 misses common typos ("lupis" scores 0.50,
+    # "artritis" 0.58); 0.45 finds them with a margin and returns the same as
+    # 0.5 for them, while 0.4 and below multiply the matches ("artritis": 78 at
+    # 0.4, 406 at 0.3).
+    search_similarity_threshold: float = Field(default=0.45, ge=0, le=1)
+    search_max_results: int = Field(default=20, gt=0, le=100)
+
     # Messaging and storage
     # The ingest queue: page chains, the daily plan (EventBridge Scheduler) and
     # manual starts (make plan, make catalog). Set by OpenTofu on the Lambda.
     ingest_queue_url: str = ""
+    # The queue's maxReceiveCount (set by OpenTofu from the same value): on a
+    # message's last delivery a failing page fails its run before the DLQ.
+    ingest_max_receive_count: int = Field(default=5, ge=1)
     summary_queue_url: str = ""
     vector_bucket: str = ""
     vector_index: str = "trial-summaries"
