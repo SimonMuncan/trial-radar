@@ -29,6 +29,7 @@ output "env_local" {
     TRIALRADAR_COGNITO_ISSUER=${local.cognito_issuer}
     TRIALRADAR_COGNITO_JWKS_URL=${var.host_aws_endpoint}/${aws_cognito_user_pool.users.id}/.well-known/jwks.json
     TRIALRADAR_COGNITO_AUTO_CONFIRM=${var.cognito_auto_confirm}
+    TRIALRADAR_INGEST_QUEUE_URL=${aws_sqs_queue.ingest.url}
     # Not an app setting: the gateway URL, for integration tests and curl.
     API_URL=${local.api_url}
   EOT

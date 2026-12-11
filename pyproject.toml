@@ -96,6 +96,7 @@ name = "Services and auth do not depend on web or Lambda entry points"
 type = "forbidden"
 source_modules = [
     "trialradar.bundles",
+    "trialradar.topics",
     "trialradar.auth",
     "trialradar.ingest",
     "trialradar.summary",

@@ -106,3 +106,21 @@ def test_gateway_rejects_id_tokens_by_scope(api_url: str, email: str) -> None:
 
     assert response.status_code == 403
     assert response.json() == GATEWAY_FORBIDDEN
+
+
+def test_topics_and_bundles_through_the_gateway(api_url: str, email: str) -> None:
+    """Reads only: the deployed api Lambda builds its topic service (ingest
+    queue URL) and reaches the seeded topics and bundles. Following is covered
+    against the test database; here it would start real loads."""
+    post(f"{api_url}/auth/signup", {"email": email, "password": PASSWORD})
+    token = post(f"{api_url}/auth/login", {"email": email, "password": PASSWORD}).json()[
+        "access_token"
+    ]
+
+    search = get(f"{api_url}/topics?q=gout", token=token)
+    bundles = get(f"{api_url}/bundles", token=token)
+
+    assert search.status_code == 200, search.text
+    assert "D006073" in [topic["mesh_id"] for topic in search.json()]
+    assert bundles.status_code == 200, bundles.text
+    assert "rheumatology" in [bundle["slug"] for bundle in bundles.json()]

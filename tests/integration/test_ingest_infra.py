@@ -126,6 +126,34 @@ def test_the_ingest_role_touches_only_its_queue_and_its_logs(queue: dict[str, st
     )
 
 
+def test_the_api_role_may_send_to_the_ingest_queue_and_nothing_else_there(
+    queue: dict[str, str],
+) -> None:
+    """A follow starts a first load and sends its page 0; the API never
+    receives or deletes. Locally it may also auto-confirm sign-ups."""
+    api = f"{PREFIX}-api"
+    env = boto3.client("lambda").get_function_configuration(FunctionName=api)["Environment"]
+    pool_id = env["Variables"]["TRIALRADAR_COGNITO_USER_POOL_ID"]
+    pool_arn = boto3.client("cognito-idp").describe_user_pool(UserPoolId=pool_id)["UserPool"]["Arn"]
+    logs = f"{log_group_arn(f'/aws/lambda/{api}')}:*"
+
+    assert sorted(statements(api), key=str) == sorted(
+        [
+            (frozenset({"logs:CreateLogStream", "logs:PutLogEvents"}), frozenset({logs}), "Allow"),
+            (frozenset({"sqs:SendMessage"}), frozenset({queue["QueueArn"]}), "Allow"),
+            (frozenset({"cognito-idp:AdminConfirmSignUp"}), frozenset({pool_arn}), "Allow"),
+        ],
+        key=str,
+    )
+
+
+def test_the_api_function_knows_the_ingest_queue(queue: dict[str, str]) -> None:
+    config = boto3.client("lambda").get_function_configuration(FunctionName=f"{PREFIX}-api")
+    url = config["Environment"]["Variables"]["TRIALRADAR_INGEST_QUEUE_URL"]
+
+    assert urllib.parse.urlparse(url).path == urllib.parse.urlparse(queue["url"]).path
+
+
 def test_the_scheduler_role_may_only_send_to_the_ingest_queue(queue: dict[str, str]) -> None:
     role = boto3.client("iam").get_role(RoleName=f"{PREFIX}-scheduler")["Role"]
     trust = role["AssumeRolePolicyDocument"]
