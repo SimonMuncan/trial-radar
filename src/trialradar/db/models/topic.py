@@ -37,9 +37,12 @@ class Topic(Base):
     # too long for one daily run): the next plan loads the topic again while
     # loaded_at stays set, so its overview keeps working.
     reload_requested_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
-    # Consecutive failed first loads; at sync_max_attempts the plan skips the
-    # topic until it is released (make quarantine-release). Reset on success.
+    # Consecutive failed first loads, and when the last one failed. From
+    # sync_max_attempts on, the plan backs off: it loads the topic again only
+    # 1 day x 2^(failures - sync_max_attempts) after the last failure, at most
+    # sync_max_backoff_days. Both reset on success or release.
     load_failures: Mapped[int] = mapped_column(Integer, server_default=text("0"))
+    last_load_failed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     # Last catalog run that reported the topic.
     refreshed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

@@ -225,6 +225,7 @@ async def test_one_broken_study_is_quarantined_and_the_other_999_are_stored(
         stored_run = await session.scalar(select(SyncRun).where(SyncRun.id == run.id))
     assert [(h.nct_id, h.sync_run_id) for h in held] == [("NCT00000500", run.id)]
     assert held[0].error.startswith("DataError")
+    assert held[0].reason == "data_error"
     assert stored_run is not None and stored_run.next_page_seq == 1, "the page moved on"
     (record,) = caplog.records
     assert record.getMessage() == "Trial quarantined: it could not be stored"

@@ -77,9 +77,13 @@ class Settings(BaseSettings):
     sync_resend_after_seconds: int = Field(default=300, gt=0)
     # Give-up point for work that keeps failing: a stale run resumed this many
     # times is failed; a topic whose first load failed this many times in a row
-    # is no longer planned; an NCT ID in this many failed backfills is
-    # quarantined. All wait for make quarantine-release.
+    # backs off; an NCT ID in this many failed backfills is quarantined.
     sync_max_attempts: int = Field(default=3, ge=1)
+    # Longest wait before ingestion retries on its own: a backed-off topic is
+    # loaded again after 1, 2, 4, ... days, at most this; a trial quarantined
+    # by failed backfills is queued again after this. Data errors wait for
+    # make quarantine-release.
+    sync_max_backoff_days: int = Field(default=7, ge=1)
     # Page limits per run kind (a run's restarts count): a runaway chain fails
     # instead of paging forever. A first load holds at most topic_max_studies
     # trials (25 pages of 1,000) and must survive one restart from its last

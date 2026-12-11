@@ -39,9 +39,13 @@ its own savepoint; a trial that still fails goes to quarantined_trials and the
 rest of the page is stored. Quarantined trials are skipped by later pages and
 backfills until released. Other errors (connection, timeouts) fail the page.
 
-Giving up (sync_max_attempts, default 3): a stale run already resumed that many
-times is failed; a topic whose first load failed that many times in a row is no
-longer planned; an NCT ID held by that many failed backfills is quarantined.
+Giving up (sync_max_attempts, default 3), never for good on a transient cause:
+a stale run already resumed that many times is failed; a topic whose first
+load failed that many times in a row backs off (loaded again 1, 2, 4, ... days
+after its last failure, at most sync_max_backoff_days); an NCT ID held by that
+many failed backfills is quarantined as 'retry_exhausted' and queued again by
+the plan after sync_max_backoff_days. Only 'data_error' trials (the database
+refused them) wait for a manual release.
 
 Every statement has a fixed number of bind parameters, however large the page:
 lists go in as one array (`= ANY(:ids)`, `unnest(:a, :b)`) and rows with
@@ -55,17 +59,20 @@ trial-topic links on average (one trial maps to up to ~400 topics).
 import logging
 import uuid
 from collections.abc import Iterable, Sequence
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Any
 
 from sqlalchemy import (
     Date,
     DateTime,
+    Double,
     Integer,
+    Interval,
     Text,
     and_,
     any_,
     case,
+    cast,
     column,
     delete,
     exists,
@@ -121,6 +128,9 @@ logger = logging.getLogger(__name__)
 # Errors that one trial's data can cause; anything else fails the page.
 POISON_ERRORS = (DataError, IntegrityError)
 MAX_ERROR_CHARS = 2_000
+# Backoff exponents beyond this already exceed any sensible maximum; capping it
+# keeps 2^n days inside PostgreSQL's interval range however often a topic fails.
+MAX_BACKOFF_EXPONENT = 20
 
 # Locks every topic row in MeSH ID order without sending them back (~6,000).
 LOCK_ALL_TOPICS = text(
@@ -240,12 +250,17 @@ def _json_rows(columns: dict[str, Any], rows: list[dict[str, Any]]) -> Any:
 
 class SqlSyncRepository:
     def __init__(
-        self, session_factory: async_sessionmaker[AsyncSession], *, max_attempts: int = 3
+        self,
+        session_factory: async_sessionmaker[AsyncSession],
+        *,
+        max_attempts: int = 3,
+        max_backoff: timedelta = timedelta(days=7),
     ) -> None:
         if max_attempts < 1:
             raise ValueError("max_attempts must be at least 1")
         self._sessions = session_factory
         self._max_attempts = max_attempts
+        self._max_backoff = max_backoff
 
     # Runs
 
@@ -431,13 +446,41 @@ class SqlSyncRepository:
                 select(Topic.mesh_id)
                 .where(
                     or_(Topic.loaded_at.is_(None), Topic.reload_requested_at > Topic.loaded_at),
-                    Topic.load_failures < self._max_attempts,
+                    or_(
+                        Topic.load_failures < self._max_attempts,
+                        Topic.last_load_failed_at.is_(None),
+                        Topic.last_load_failed_at + self._backoff() <= func.now(),
+                    ),
                     Topic.mesh_id.in_(select(followed_topics.c.mesh_id)),
                     Topic.mesh_id.not_in(running),
                 )
                 .order_by(Topic.mesh_id)
             )
             return list(rows)
+
+    def _backoff(self) -> Any:
+        """A backed-off topic's wait: 1 day x 2^(failures - max_attempts),
+        at most max_backoff (SQL, per row)."""
+        exponent = func.least(Topic.load_failures - self._max_attempts, MAX_BACKOFF_EXPONENT)
+        days = func.least(func.power(2, exponent), self._max_backoff / timedelta(days=1))
+        # In seconds, so a max_backoff that is not whole days works too.
+        return func.make_interval(0, 0, 0, 0, 0, 0, cast(days * 86_400, Double))
+
+    async def requeue_exhausted_trials(self) -> int:
+        async with self._sessions() as session, session.begin():
+            ids = list(
+                await session.scalars(
+                    delete(QuarantinedTrial)
+                    .where(
+                        QuarantinedTrial.reason == "retry_exhausted",
+                        QuarantinedTrial.last_seen_at
+                        <= func.now() - literal(self._max_backoff, Interval()),
+                    )
+                    .returning(QuarantinedTrial.nct_id)
+                )
+            )
+            await self._queue_fetches(session, sorted(ids), "drift")
+            return len(ids)
 
     async def claim_stale_runs(self, stale_before: datetime) -> StaleRuns:
         stale = and_(SyncRunRow.status == "running", SyncRunRow.heartbeat_at < stale_before)
@@ -544,7 +587,7 @@ class SqlSyncRepository:
             except POISON_ERRORS as exc:
                 poisoned += 1
                 error = _error_text(exc)
-                await self._quarantine(session, [snap.nct_id], error, run_id)
+                await self._quarantine(session, [snap.nct_id], error, run_id, "data_error")
                 logger.error(
                     "Trial quarantined: it could not be stored",
                     extra={"sync_run_id": str(run_id), "nct_id": snap.nct_id, "error": error},
@@ -762,7 +805,7 @@ class SqlSyncRepository:
             await session.execute(
                 update(Topic)
                 .where(Topic.mesh_id == row.topic_id)
-                .values(loaded_at=row.started_at, load_failures=0)
+                .values(loaded_at=row.started_at, load_failures=0, last_load_failed_at=None)
             )
         seen = await session.scalar(select(func.count()).where(SyncRunTrial.sync_run_id == run_id))
         await self._forget_seen(session, run_id)
@@ -834,6 +877,7 @@ class SqlSyncRepository:
                     given_up,
                     f"in {self._max_attempts} failed backfills; last: {error}",
                     run.id,
+                    "retry_exhausted",
                 )
                 logger.error(
                     "Trials quarantined: their backfills kept failing",
@@ -843,12 +887,12 @@ class SqlSyncRepository:
             failures = await session.scalar(
                 update(Topic)
                 .where(Topic.mesh_id == run.topic_id)
-                .values(load_failures=Topic.load_failures + 1)
+                .values(load_failures=Topic.load_failures + 1, last_load_failed_at=func.now())
                 .returning(Topic.load_failures)
             )
             if failures == self._max_attempts:
                 logger.error(
-                    "Topic no longer planned: its first load failed too often in a row",
+                    "Topic load backed off: its first load failed too often in a row",
                     extra={
                         "sync_run_id": str(run.id),
                         "mesh_id": run.topic_id,
@@ -897,14 +941,21 @@ class SqlSyncRepository:
         )
 
     async def _quarantine(
-        self, session: AsyncSession, nct_ids: Sequence[str], error: str, run_id: uuid.UUID
+        self,
+        session: AsyncSession,
+        nct_ids: Sequence[str],
+        error: str,
+        run_id: uuid.UUID,
+        reason: str,
     ) -> None:
-        """Record trials as quarantined (again: last_seen_at and error move on)."""
+        """Record trials as quarantined (again: last_seen_at, reason and error
+        move on)."""
         ids = _unnest(nct_id=_texts(sorted(set(nct_ids))))
         stmt = pg_insert(QuarantinedTrial).from_select(
-            ["nct_id", "error", "sync_run_id"],
+            ["nct_id", "reason", "error", "sync_run_id"],
             select(
                 ids.c.nct_id,
+                literal(reason, Text),
                 literal(error[:MAX_ERROR_CHARS], Text),
                 literal(run_id, PG_UUID(as_uuid=True)),
             ),
@@ -913,6 +964,7 @@ class SqlSyncRepository:
             stmt.on_conflict_do_update(
                 index_elements=[QuarantinedTrial.nct_id],
                 set_={
+                    "reason": stmt.excluded.reason,
                     "error": stmt.excluded.error,
                     "sync_run_id": stmt.excluded.sync_run_id,
                     "last_seen_at": func.now(),

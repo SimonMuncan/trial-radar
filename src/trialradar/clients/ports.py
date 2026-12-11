@@ -220,8 +220,8 @@ class SyncRepository(Protocol):
 
         Quarantined trials are skipped. If storing the page raises a data or
         integrity error, it is stored trial by trial instead, each in its own
-        savepoint: a trial that fails is quarantined (and logged), the rest is
-        stored. Any other error fails the page."""
+        savepoint: a trial that fails is quarantined as 'data_error' (and
+        logged), the rest is stored. Any other error fails the page."""
         ...
 
     async def fall_back_to_reloads(self, run_id: uuid.UUID, total_count: int | None) -> int | None:
@@ -275,8 +275,8 @@ class SyncRepository(Protocol):
     async def fail_run(self, run_id: uuid.UUID, error: str, *, at_page: int | None = None) -> bool:
         """Mark a running run failed with its error, in one transaction with:
         a backfill's IDs going back to pending_fetch with attempts + 1 (those
-        reaching the maximum go to quarantined_trials instead); a first load's
-        topic counting one more consecutive load failure. With `at_page`, only
+        reaching the maximum go to quarantined_trials as 'retry_exhausted'); a
+        first load's topic counting one more consecutive load failure. With `at_page`, only
         if the run is still at that page. False if nothing was failed."""
         ...
 
@@ -289,8 +289,14 @@ class SyncRepository(Protocol):
 
     async def topics_to_load(self) -> list[str]:
         """Followed topics with no running run that were never loaded or had a
-        reload requested since their last load, unless their consecutive load
-        failures reached the maximum."""
+        reload requested since their last load. A topic whose consecutive load
+        failures reached the maximum is left out until its backoff (1 day x
+        2^(failures - maximum), capped) has passed since its last failure."""
+        ...
+
+    async def requeue_exhausted_trials(self) -> int:
+        """Move trials quarantined as 'retry_exhausted' longer than the maximum
+        backoff back to pending_fetch (attempts 0); returns how many."""
         ...
 
     async def claim_stale_runs(self, stale_before: datetime) -> StaleRuns:

@@ -76,7 +76,11 @@ async def build_service(settings: Settings) -> AsyncIterator[IngestService]:
         queue = SqsIngestQueue(boto3.client("sqs"), settings.ingest_queue_url)
         yield IngestService(
             source,
-            SqlSyncRepository(get_session_factory(), max_attempts=settings.sync_max_attempts),
+            SqlSyncRepository(
+                get_session_factory(),
+                max_attempts=settings.sync_max_attempts,
+                max_backoff=timedelta(days=settings.sync_max_backoff_days),
+            ),
             queue,
             limits(settings),
             catalog_auto_start=settings.catalog_auto_start,

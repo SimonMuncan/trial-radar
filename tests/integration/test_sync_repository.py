@@ -724,7 +724,17 @@ async def test_a_stale_run_resumed_three_times_is_failed_the_fourth_time(
     assert await load_failures(session_factory, RA) == 1, "a failed first load counts"
 
 
-async def test_a_topic_whose_first_load_failed_three_times_is_no_longer_planned(
+async def failed_ago(factory: Factory, mesh_id: str, ago: timedelta) -> None:
+    async with factory() as session:
+        await session.execute(
+            update(Topic)
+            .where(Topic.mesh_id == mesh_id)
+            .values(last_load_failed_at=func.now() - ago)
+        )
+        await session.commit()
+
+
+async def test_a_topic_whose_first_load_failed_three_times_backs_off_for_a_day(
     repo: SqlSyncRepository, session_factory: Factory, caplog: pytest.LogCaptureFixture
 ) -> None:
     await follow(session_factory, RA)
@@ -735,12 +745,39 @@ async def test_a_topic_whose_first_load_failed_three_times_is_no_longer_planned(
             assert await repo.fail_run(await first_load(repo, RA), "HTTP 400: broken")
 
     assert await load_failures(session_factory, RA) == 3
+    assert await repo.topics_to_load() == [], "backed off"
+    await failed_ago(session_factory, RA, timedelta(hours=23))
     assert await repo.topics_to_load() == []
+    await failed_ago(session_factory, RA, timedelta(days=1, minutes=1))
+    assert await repo.topics_to_load() == [RA], "a transient outage recovers on its own"
     (record,) = caplog.records
-    assert record.getMessage() == (
-        "Topic no longer planned: its first load failed too often in a row"
-    )
+    assert record.getMessage() == "Topic load backed off: its first load failed too often in a row"
     assert record.mesh_id == RA  # type: ignore[attr-defined]
+
+
+async def test_the_backoff_doubles_and_is_capped_at_seven_days(
+    repo: SqlSyncRepository, session_factory: Factory, caplog: pytest.LogCaptureFixture
+) -> None:
+    await follow(session_factory, RA)
+    with caplog.at_level(logging.ERROR, "trialradar.db.sync"):
+        for _ in range(4):
+            assert await repo.fail_run(await first_load(repo, RA), "boom")
+    assert len(caplog.records) == 1, "logged once, when the backoff starts"
+
+    # 4 failures: 2 days.
+    await failed_ago(session_factory, RA, timedelta(days=1, hours=23))
+    assert await repo.topics_to_load() == []
+    await failed_ago(session_factory, RA, timedelta(days=2, minutes=1))
+    assert await repo.topics_to_load() == [RA]
+
+    # Many failures: never more than 7 days, and no interval overflow.
+    async with session_factory() as session:
+        await session.execute(update(Topic).values(load_failures=500))
+        await session.commit()
+    await failed_ago(session_factory, RA, timedelta(days=6, hours=23))
+    assert await repo.topics_to_load() == []
+    await failed_ago(session_factory, RA, timedelta(days=7, minutes=1))
+    assert await repo.topics_to_load() == [RA]
 
 
 async def test_a_successful_first_load_resets_the_failures(
@@ -752,6 +789,9 @@ async def test_a_successful_first_load_resets_the_failures(
     await repo.finish_run(await first_load(repo, RA))
 
     assert await load_failures(session_factory, RA) == 0
+    async with session_factory() as session:
+        failed_at = await session.scalar(select(Topic.last_load_failed_at))
+    assert failed_at is None
 
 
 # Daily fallback and reloads

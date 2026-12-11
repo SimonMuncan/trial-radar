@@ -546,6 +546,9 @@ async def test_ids_of_three_failed_backfills_are_quarantined(
 
     assert await pending(session_factory) == []
     assert await quarantined(session_factory) == ["NCT00000001"]
+    async with session_factory() as session:
+        reason = await session.scalar(select(QuarantinedTrial.reason))
+    assert reason == "retry_exhausted"
     assert await repo.start_backfill(FAR_PAST, max_ids=10) is None
     (record,) = caplog.records
     assert record.getMessage() == "Trials quarantined: their backfills kept failing"
@@ -555,7 +558,9 @@ async def test_a_backfill_skips_quarantined_ids(
     repo: SqlSyncRepository, session_factory: Factory
 ) -> None:
     async with session_factory() as session:
-        await session.execute(insert(QuarantinedTrial).values(nct_id="NCT00000001", error="x"))
+        await session.execute(
+            insert(QuarantinedTrial).values(nct_id="NCT00000001", reason="data_error", error="x")
+        )
         await session.commit()
     await queue(session_factory, "NCT00000001", "NCT00000002")
 
@@ -578,3 +583,43 @@ async def test_an_id_queued_again_meanwhile_keeps_the_higher_attempt_count(
 
     assert await attempts(session_factory) == {"NCT00000001": 1}
     assert await reasons(session_factory) == {"NCT00000001": "drift"}
+
+
+async def test_exhausted_trials_are_queued_again_after_seven_days_data_errors_never(
+    repo: SqlSyncRepository, session_factory: Factory
+) -> None:
+    old = datetime.now(UTC) - timedelta(days=7, minutes=1)
+    recent = datetime.now(UTC) - timedelta(days=6)
+    async with session_factory() as session:
+        await session.execute(
+            insert(QuarantinedTrial).values(
+                [
+                    {
+                        "nct_id": "NCT00000001",
+                        "reason": "retry_exhausted",
+                        "error": "x",
+                        "last_seen_at": old,
+                    },
+                    {
+                        "nct_id": "NCT00000002",
+                        "reason": "retry_exhausted",
+                        "error": "x",
+                        "last_seen_at": recent,
+                    },
+                    {
+                        "nct_id": "NCT00000003",
+                        "reason": "data_error",
+                        "error": "x",
+                        "last_seen_at": old,
+                    },
+                ]
+            )
+        )
+        await session.commit()
+
+    assert await repo.requeue_exhausted_trials() == 1
+
+    assert await quarantined(session_factory) == ["NCT00000002", "NCT00000003"]
+    assert await attempts(session_factory) == {"NCT00000001": 0}
+    assert await reasons(session_factory) == {"NCT00000001": "drift"}
+    assert await repo.requeue_exhausted_trials() == 0

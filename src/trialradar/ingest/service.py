@@ -111,6 +111,8 @@ class PlanResult:
     backfill_started: bool = False
     # Stale runs failed instead of resumed: resumed too often.
     given_up: int = 0
+    # Trials quarantined by failed backfills, queued again after the backoff.
+    requeued: int = 0
 
 
 def daily_query(watermark: datetime) -> TrialQuery:
@@ -196,6 +198,11 @@ class IngestService:
             else:
                 logger.info("Catalog run due but not started: catalog_auto_start is off")
 
+        requeued = await self._repo.requeue_exhausted_trials()
+        if requeued:
+            logger.info(
+                "Quarantined trials queued again after their backoff", extra={"count": requeued}
+            )
         backfill = await self.start_backfill()
 
         result = PlanResult(
@@ -205,6 +212,7 @@ class IngestService:
             catalog_started=catalog is not None,
             backfill_started=backfill is not None,
             given_up=len(stale.failed),
+            requeued=requeued,
         )
         logger.info(
             "Daily sync planned",
@@ -215,6 +223,7 @@ class IngestService:
                 "catalog_started": result.catalog_started,
                 "backfill_started": result.backfill_started,
                 "given_up": result.given_up,
+                "requeued": result.requeued,
             },
         )
         return result

@@ -116,6 +116,9 @@ def test_follow_and_search_settings_are_bounded(setting: dict[str, float]) -> No
 
 
 def test_ingest_gives_up_after_three_attempts_by_default() -> None:
-    assert Settings().sync_max_attempts == 3
+    settings = Settings()
+    assert (settings.sync_max_attempts, settings.sync_max_backoff_days) == (3, 7)
     with pytest.raises(ValidationError):
         Settings(sync_max_attempts=0)
+    with pytest.raises(ValidationError):
+        Settings(sync_max_backoff_days=0)

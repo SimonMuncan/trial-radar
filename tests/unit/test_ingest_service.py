@@ -112,6 +112,8 @@ class FakeRepository:
         # Followed topics, for the daily fallback's reload requests.
         self.followed: list[str] = []
         self.fallbacks: list[tuple[uuid.UUID, int | None]] = []
+        # Trials quarantined by failed backfills whose backoff has passed.
+        self.exhausted_due: list[str] = []
 
     def add(self, kind: RunKind = "first_load", **changes: Any) -> SyncRun:
         topic = RA if kind == "first_load" else None
@@ -256,6 +258,11 @@ class FakeRepository:
             if r.resumes < MAX_ATTEMPTS
         ]
         return StaleRuns(resumed=resumed, failed=failed)
+
+    async def requeue_exhausted_trials(self) -> int:
+        due, self.exhausted_due = self.exhausted_due, []
+        self.pending.extend(due)
+        return len(due)
 
     async def fall_back_to_reloads(self, run_id: uuid.UUID, total_count: int | None) -> int | None:
         run = self.runs[run_id]
@@ -845,3 +852,15 @@ async def test_only_the_daily_run_falls_back() -> None:
 
     assert outcome is PageOutcome.FAILED
     assert repo.fallbacks == []
+
+
+async def test_plan_daily_queues_exhausted_trials_again_before_the_backfill() -> None:
+    repo = FakeRepository()
+    repo.exhausted_due = ["NCT00000001"]
+    service, _, repo, queue = build(repo=repo)
+
+    result = await service.plan_daily()
+
+    assert (result.requeued, result.backfill_started) == (1, True)
+    (task,) = queue.sent
+    assert repo.runs[task.sync_run_id].query.nct_ids == ("NCT00000001",)
