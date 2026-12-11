@@ -24,7 +24,7 @@ HOST_UID := $(shell id -u)
 HOST_GID := $(shell id -g)
 export FLOCI_IMAGE FLOCI_UI_IMAGE OLLAMA_IMAGE POSTGRES_IMAGE TOFU_IMAGE OLLAMA_MODEL OLLAMA_EMBED_MODEL HOST_UID HOST_GID
 
-.PHONY: help install dev test test-integration test-live lint check migrate migration migrate-lambda plan catalog dlq dlq-redrive version-noise admin image up up-llm up-ui down nuke logs infra infra-plan infra-destroy doctor pin wait uv-check
+.PHONY: help install dev test test-integration test-live lint check migrate migration migrate-lambda plan catalog dlq dlq-redrive quarantine quarantine-release version-noise admin image up up-llm up-ui down nuke logs infra infra-plan infra-destroy doctor pin wait uv-check
 
 help: ## List available commands
 	@grep -hE '^[a-z-]+:.*## ' $(firstword $(MAKEFILE_LIST)) | awk -F':.*## ' '{printf "  make %-18s %s\n", $$1, $$2}'
@@ -75,6 +75,12 @@ dlq: uv-check ## Show the ingest dead-letter queue: depth, kind and sync_run_id 
 
 dlq-redrive: uv-check ## Move every dead letter back to the ingest queue
 	@$(UV) python scripts/dlq.py redrive $(QUEUE_URLS)
+
+quarantine: uv-check ## List quarantined trials and topics no longer planned
+	@$(UV) python scripts/quarantine.py list
+
+quarantine-release: uv-check ## Release all, or one: make quarantine-release ID=NCT01234567 (or ID=D001172)
+	@$(UV) python scripts/quarantine.py release "$(ID)"
 
 version-noise: uv-check ## Count new versions that differ only in DERIVED references (NLM)
 	@$(UV) python scripts/version_noise.py
