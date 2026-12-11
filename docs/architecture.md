@@ -218,16 +218,19 @@ Run kinds:
 - **Poison trials:** a page is stored with one statement per table. When that
   raises a data or integrity error, the page is stored again trial by trial,
   each in its own savepoint (about 13 s for a full page of a broad topic); a
-  trial that still fails goes to `quarantined_trials` with its error (one
-  ERROR log) and the rest of the page is stored. Later pages and backfills skip
-  it. Connection errors and timeouts still fail the page.
-- **Giving up** (`sync_max_attempts`, 3): a stale run already resumed 3 times
-  is failed instead of resumed; a topic whose first load failed 3 times in a
-  row is no longer planned (one ERROR; reset by a successful load); an NCT ID
-  held by 3 failed backfills is quarantined. `make quarantine` lists what was
-  given up on; `make quarantine-release` releases all of it, one trial (queued
-  for the next backfill) or one topic (planned again). A source outage of
-  about three days therefore stops the topics and IDs it hit until released.
+  trial that still fails goes to `quarantined_trials` as `data_error` with its
+  error (one ERROR log) and the rest of the page is stored. Later pages and
+  backfills skip it until `make quarantine-release`. Connection errors and
+  timeouts still fail the page.
+- **Giving up, never for good on a transient cause** (`sync_max_attempts` 3,
+  `sync_max_backoff_days` 7): a stale run already resumed 3 times is failed
+  instead of resumed. A topic whose first load failed 3 times in a row backs
+  off: the plan loads it again 1, 2, 4 days after its last failure, then every
+  7 days (one ERROR when the backoff starts; a successful load resets it). An
+  NCT ID held by 3 failed backfills is quarantined as `retry_exhausted`, and
+  `plan_daily` queues it again 7 days later. `make quarantine` lists both
+  kinds with their reason and next retry; `make quarantine-release` releases
+  everything, one trial (queued for the next backfill) or one topic.
 - **Daily gap fallback:** when page 0 of a daily run reports more studies than
   its budget (60 pages of 1,000; about 2 to 3 months of updates at the measured
   ~1,000 per weekday), the run fetches nothing: it sets `reload_requested_at`
@@ -519,7 +522,8 @@ The schema is managed by Alembic; see Database Migrations. Built in phase 1:
 
 - `users`: `id`, `cognito_sub` (unique), `created_at` (no email; Cognito owns it)
 - `topics`: `mesh_id` (PK), `term` (trigram index), `study_count`,
-  `loaded_at`, `reload_requested_at`, `load_failures`, `refreshed_at`
+  `loaded_at`, `reload_requested_at`, `load_failures`, `last_load_failed_at`,
+  `refreshed_at`
 - `bundles`: `id`, `slug`, `name`, `description`, `published`, `archived_at`,
   `created_by`; `bundle_topics`: `bundle_id`, `mesh_id`
 - `user_topics`, `user_bundles`: what a user follows, with `followed_at`;
@@ -539,8 +543,8 @@ The schema is managed by Alembic; see Database Migrations. Built in phase 1:
 - `sync_run_trials`: distinct trials seen by a run (`total_count` check)
 - `catalog_topics`: a catalog run's staged topics, swapped in on its last page
 - `pending_fetch`: NCT IDs queued for a backfill, with `reason` and `attempts`
-- `quarantined_trials`: `nct_id` (PK), `error`, `first_seen_at`,
-  `last_seen_at`, `sync_run_id`
+- `quarantined_trials`: `nct_id` (PK), `reason` (`data_error` or
+  `retry_exhausted`), `error`, `first_seen_at`, `last_seen_at`, `sync_run_id`
 
 Planned:
 
@@ -778,7 +782,8 @@ Rheumatology (10 topics) holds 8,100 trials with 103,214 trial-topic links.
 - **Outages.** A page survives about 110 s of source errors per delivery and 5
   deliveries (about 90 min); then its run fails and the next `plan_daily`
   starts what is still due. After 3 such failures in a row a topic or NCT ID
-  waits for `make quarantine-release`.
+  backs off; after an outage of any length, ingestion recovers on its own
+  within 7 days (sooner with `make quarantine-release`).
 - **Daily fallback gap.** When a daily run falls back to reloads, tracked
   trials outside the followed topics (kept because a topic was once followed)
   miss the changes of that gap until the weekly catalog run queues the ones

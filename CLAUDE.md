@@ -71,7 +71,10 @@ make quarantine  # trials and topics ingest gave up on | make quarantine-release
   the Cognito sub, emails, tokens, passwords, query strings or request bodies;
   a user appears only as `users.id`.
 - New behavior comes with unit tests; integration tests are marked `integration`
-  and run against the local stack.
+  and run against the local stack. Repository and service tests use a throwaway
+  database per session; tests through deployed Lambdas use the dev database and
+  delete only their own rows (`deployed_email`). A session check fails the run
+  if any dev table's row count changed.
 - `.env` holds only pinned image digests and is committed.
 - Migrations: a committed migration may be edited only while it is not pushed;
   once pushed, every change is a new migration.
