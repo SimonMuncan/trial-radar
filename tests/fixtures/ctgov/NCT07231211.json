@@ -1,0 +1,322 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT07231211",
+      "orgStudyIdInfo": {
+        "id": "SHR-4610-101"
+      },
+      "organization": {
+        "fullName": "Shanghai Shengdi Pharmaceutical Co., Ltd",
+        "class": "INDUSTRY"
+      },
+      "briefTitle": "A Study of SHR-4610 Injection in Patients With Advanced Solid Tumors",
+      "officialTitle": "An Open-label, Multicenter Phase I/II Clinical Study of SHR-4610 Injection in Patients With Advanced Solid Tumors to Evaluate Safety, Tolerability, Pharmacokinetics and Efficacy"
+    },
+    "statusModule": {
+      "statusVerifiedDate": "2026-01",
+      "overallStatus": "RECRUITING",
+      "expandedAccessInfo": {
+        "hasExpandedAccess": false
+      },
+      "startDateStruct": {
+        "date": "2025-11-20",
+        "type": "ACTUAL"
+      },
+      "primaryCompletionDateStruct": {
+        "date": "2026-10",
+        "type": "ESTIMATED"
+      },
+      "completionDateStruct": {
+        "date": "2027-12",
+        "type": "ESTIMATED"
+      },
+      "studyFirstSubmitDate": "2025-11-13",
+      "studyFirstSubmitQcDate": "2025-11-13",
+      "studyFirstPostDateStruct": {
+        "date": "2025-11-17",
+        "type": "ACTUAL"
+      },
+      "lastUpdateSubmitDate": "2026-09-04",
+      "lastUpdatePostDateStruct": {
+        "date": "2026-09-10",
+        "type": "ACTUAL"
+      }
+    },
+    "sponsorCollaboratorsModule": {
+      "responsibleParty": {
+        "type": "SPONSOR"
+      },
+      "leadSponsor": {
+        "name": "Shanghai Shengdi Pharmaceutical Co., Ltd",
+        "class": "INDUSTRY"
+      }
+    },
+    "oversightModule": {
+      "isFdaRegulatedDrug": false,
+      "isFdaRegulatedDevice": false
+    },
+    "descriptionModule": {
+      "briefSummary": "This study is an open, multicenter Phase I/II clinical trial, divided into two stages: dose exploration (including dose escalation and dose extension) and efficacy extension."
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Solid Tumors"
+      ]
+    },
+    "designModule": {
+      "studyType": "INTERVENTIONAL",
+      "phases": [
+        "PHASE1",
+        "PHASE2"
+      ],
+      "designInfo": {
+        "allocation": "NON_RANDOMIZED",
+        "interventionModel": "SINGLE_GROUP",
+        "primaryPurpose": "TREATMENT",
+        "maskingInfo": {
+          "masking": "NONE"
+        }
+      },
+      "enrollmentInfo": {
+        "count": 258,
+        "type": "ESTIMATED"
+      }
+    },
+    "armsInterventionsModule": {
+      "armGroups": [
+        {
+          "label": "Cohort 1 Group",
+          "type": "EXPERIMENTAL",
+          "description": "SHR-4610 dose A in dose escalation stage.",
+          "interventionNames": [
+            "Drug: SHR-4610 Injection"
+          ]
+        },
+        {
+          "label": "Cohort 2 Group",
+          "type": "EXPERIMENTAL",
+          "description": "SHR-4610 dose B in dose escalation stage.",
+          "interventionNames": [
+            "Drug: SHR-4610 Injection"
+          ]
+        },
+        {
+          "label": "Cohort 3 Group",
+          "type": "EXPERIMENTAL",
+          "description": "SHR-4610 dose C in dose escalation stage.",
+          "interventionNames": [
+            "Drug: SHR-4610 Injection"
+          ]
+        },
+        {
+          "label": "Cohort 4 Group",
+          "type": "EXPERIMENTAL",
+          "description": "SHR-4610 dose D in dose escalation stage.",
+          "interventionNames": [
+            "Drug: SHR-4610 Injection"
+          ]
+        },
+        {
+          "label": "Cohort 5 Group",
+          "type": "EXPERIMENTAL",
+          "description": "SHR-4610 dose A/B/C/D in dose expansion stage.",
+          "interventionNames": [
+            "Drug: SHR-4610 Injection"
+          ]
+        },
+        {
+          "label": "Cohort 6 Group",
+          "type": "EXPERIMENTAL",
+          "description": "SHR-4610 dose A/B/C/D in efficacy expansion stage.",
+          "interventionNames": [
+            "Drug: SHR-4610 Injection"
+          ]
+        },
+        {
+          "label": "Cohort 7：SHR-4610 dose D +SHR-A1811 dose A in Satefy run in Stage",
+          "type": "EXPERIMENTAL",
+          "interventionNames": [
+            "Drug: SHR-4610 Injection",
+            "Drug: SHR-A1811 for injection"
+          ]
+        },
+        {
+          "label": "Cohort 8：SHR-4610 dose D+SHR-A1811 dose A in Satefy run in Efficacy expansion stage",
+          "type": "EXPERIMENTAL",
+          "interventionNames": [
+            "Drug: SHR-4610 Injection",
+            "Drug: SHR-A1811 for injection"
+          ]
+        }
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "SHR-4610 Injection",
+          "description": "SHR-4610 injection",
+          "armGroupLabels": [
+            "Cohort 1 Group",
+            "Cohort 2 Group",
+            "Cohort 3 Group",
+            "Cohort 4 Group",
+            "Cohort 5 Group",
+            "Cohort 6 Group",
+            "Cohort 7：SHR-4610 dose D +SHR-A1811 dose A in Satefy run in Stage",
+            "Cohort 8：SHR-4610 dose D+SHR-A1811 dose A in Satefy run in Efficacy expansion stage"
+          ]
+        },
+        {
+          "type": "DRUG",
+          "name": "SHR-A1811 for injection",
+          "description": "SHR-A1811 for injection",
+          "armGroupLabels": [
+            "Cohort 7：SHR-4610 dose D +SHR-A1811 dose A in Satefy run in Stage",
+            "Cohort 8：SHR-4610 dose D+SHR-A1811 dose A in Satefy run in Efficacy expansion stage"
+          ]
+        }
+      ]
+    },
+    "outcomesModule": {
+      "primaryOutcomes": [
+        {
+          "measure": "The Dose-Limiting Toxicity (DLT)",
+          "timeFrame": "Post-dose at day 1 to the end of treatment visit, about 1 year."
+        },
+        {
+          "measure": "The Maximum Tolerated Dose (MTD)",
+          "timeFrame": "Post-dose at day 1 to the end of treatment visit, about 1 year."
+        },
+        {
+          "measure": "Recommended dosage for Phase II (RP2D)",
+          "timeFrame": "Post-dose at day 1 to the end of treatment visit, about 1 year."
+        },
+        {
+          "measure": "Incidence and severity of adverse events (AEs)",
+          "timeFrame": "Up to 90 days after the last administration."
+        }
+      ],
+      "secondaryOutcomes": [
+        {
+          "measure": "Objective Response Rate (ORR)",
+          "timeFrame": "From the first administration to the end of treatment visit, about 1 year."
+        },
+        {
+          "measure": "Duration of relief (DOR)",
+          "timeFrame": "From the first administration to the end of treatment visit, about 1 year."
+        },
+        {
+          "measure": "Disease Control Rate (DCR)",
+          "timeFrame": "From the first administration to the end of treatment visit, about 1 year."
+        },
+        {
+          "measure": "Time to Response (TTR)",
+          "timeFrame": "From the first administration to the end of treatment visit, about 1 year."
+        },
+        {
+          "measure": "Progression-free survival (PFS)",
+          "timeFrame": "From the first administration to the end of treatment visit, about 1 year."
+        },
+        {
+          "measure": "Time to the maximum plasma concentration (Tmax)",
+          "timeFrame": "From Day 1 pre-dose to 30 days after the last administration."
+        },
+        {
+          "measure": "Maximum concentration of SHR-4610 (Cmax)",
+          "timeFrame": "From Day 1 pre-dose to 30 days after the last administration."
+        },
+        {
+          "measure": "SHR-4610 serum trough concentration (Ctrough)",
+          "timeFrame": "From Day 1 pre-dose to 30 days after the last administration."
+        },
+        {
+          "measure": "Area under the concentration versus time curve of SHR-4610 from time zero to time t (AUC0-t)",
+          "timeFrame": "From Day 1 pre-dose to 30 days after the last administration."
+        }
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n1. Subjects must voluntarily agree to participate in the trial and sign a written informed consent form;\n2. Age range: 18-75 years old, both male and female are welcome;\n3. Patients with histologically or cytologically confirmed unresectable locally advanced or metastatic solid tumors which is relapsed or refractory to standard treatment, or lack of standard treatment;\n4. Have at least one measurable tumor lesion per RECIST v1.1;\n5. ECOG performance status of 0-1;\n6. Life expectancy ≥ 12 weeks;\n7. Adequate bone marrow and organ function.\n\nExclusion Criteria:\n\n1. Patients with active central nervous system metastases or meningeal metastases;\n2. Systemic antitumor therapy was received 4 weeks before the start of the study;\n3. Moderate or severe ascites with clinical symptoms; Uncontrolled or moderate or higher pleural effusion or pericardial effusion;\n4. Have poorly controlled or severe cardiovascular disease;\n5. Subjects with active hepatitis B or active hepatitis C;\n6. Adverse reactions of previous anti-tumor treatment have not recovered to Grade ≤ 1 per NCI-CTCAE v5.0.",
+      "healthyVolunteers": false,
+      "sex": "ALL",
+      "minimumAge": "18 Years",
+      "maximumAge": "75 Years",
+      "stdAges": [
+        "ADULT",
+        "OLDER_ADULT"
+      ]
+    },
+    "contactsLocationsModule": {
+      "centralContacts": [
+        {
+          "name": "Yunpeng Jin",
+          "role": "CONTACT",
+          "phone": "+86-021-61053363",
+          "email": "yunpeng.jin.yj1@hengrui.com"
+        },
+        {
+          "name": "Yuting Wang",
+          "role": "CONTACT",
+          "phone": "+86-021-61053363",
+          "email": "yuting.wang@hengrui.com"
+        }
+      ],
+      "locations": [
+        {
+          "facility": "Zhejiang Cancer Hospital",
+          "status": "RECRUITING",
+          "city": "Hangzhou",
+          "state": "Zhejiang",
+          "zip": "310022",
+          "country": "China",
+          "contacts": [
+            {
+              "name": "Xiangdong Cheng",
+              "role": "CONTACT",
+              "phone": "+86-0571-88888888",
+              "email": "Chengxd1316@126.com"
+            },
+            {
+              "name": "Xiangdong Cheng",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "geoPoint": {
+            "lat": 30.29365,
+            "lon": 120.16142
+          }
+        }
+      ]
+    },
+    "ipdSharingStatementModule": {
+      "ipdSharing": "UNDECIDED"
+    }
+  },
+  "derivedSection": {
+    "miscInfoModule": {
+      "versionHolder": "2026-12-09"
+    },
+    "interventionBrowseModule": {
+      "meshes": [
+        {
+          "id": "D007267",
+          "term": "Injections"
+        }
+      ],
+      "ancestors": [
+        {
+          "id": "D004333",
+          "term": "Drug Administration Routes"
+        },
+        {
+          "id": "D004358",
+          "term": "Drug Therapy"
+        },
+        {
+          "id": "D013812",
+          "term": "Therapeutics"
+        }
+      ]
+    }
+  },
+  "hasResults": false
+}

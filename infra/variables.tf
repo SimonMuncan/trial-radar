@@ -50,6 +50,18 @@ variable "cognito_auto_confirm" {
   default     = false
 }
 
+variable "catalog_auto_start" {
+  description = "Let the daily plan start the weekly catalog run when due (TRIALRADAR_CATALOG_AUTO_START). Off locally: start one by hand (make catalog)."
+  type        = bool
+  default     = true
+}
+
+variable "daily_plan_enabled" {
+  description = "Whether EventBridge Scheduler sends the daily plan at 06:00 UTC. Off locally: a real plan would start runs on the development database while tests use it; run make plan instead."
+  type        = bool
+  default     = true
+}
+
 variable "log_level" {
   description = "Application log level of the Lambdas (JSON logs; docs/architecture.md, Logging)."
   type        = string

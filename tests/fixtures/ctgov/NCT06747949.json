@@ -1,0 +1,2251 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT06747949",
+      "orgStudyIdInfo": {
+        "id": "HZNP-DAZ-304"
+      },
+      "secondaryIdInfos": [
+        {
+          "id": "20230050",
+          "type": "OTHER",
+          "domain": "Amgen"
+        },
+        {
+          "id": "2024-517513-32-00",
+          "type": "OTHER",
+          "domain": "EU CT Number"
+        }
+      ],
+      "organization": {
+        "fullName": "Amgen",
+        "class": "INDUSTRY"
+      },
+      "briefTitle": "A Long-term Extension Study of Dazodalibep in Participants With Sjögren's Syndrome (SS)",
+      "officialTitle": "A Multicenter, Open-Label, Long-term, Extension Study to Evaluate the Safety and Tolerability of Dazodalibep in Participants With Sjögren's Syndrome (SS)"
+    },
+    "statusModule": {
+      "statusVerifiedDate": "2026-04",
+      "overallStatus": "RECRUITING",
+      "expandedAccessInfo": {
+        "hasExpandedAccess": false
+      },
+      "startDateStruct": {
+        "date": "2025-02-25",
+        "type": "ACTUAL"
+      },
+      "primaryCompletionDateStruct": {
+        "date": "2029-12-11",
+        "type": "ESTIMATED"
+      },
+      "completionDateStruct": {
+        "date": "2029-12-11",
+        "type": "ESTIMATED"
+      },
+      "studyFirstSubmitDate": "2024-12-19",
+      "studyFirstSubmitQcDate": "2024-12-19",
+      "studyFirstPostDateStruct": {
+        "date": "2024-12-24",
+        "type": "ACTUAL"
+      },
+      "lastUpdateSubmitDate": "2026-04-27",
+      "lastUpdatePostDateStruct": {
+        "date": "2026-04-28",
+        "type": "ACTUAL"
+      }
+    },
+    "sponsorCollaboratorsModule": {
+      "responsibleParty": {
+        "type": "SPONSOR"
+      },
+      "leadSponsor": {
+        "name": "Amgen",
+        "class": "INDUSTRY"
+      }
+    },
+    "oversightModule": {
+      "oversightHasDmc": false,
+      "isFdaRegulatedDrug": true,
+      "isFdaRegulatedDevice": false
+    },
+    "descriptionModule": {
+      "briefSummary": "The primary objective of this study is to evaluate the long-term safety and tolerability of dazodalibep."
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Sjögren's Syndrome"
+      ],
+      "keywords": [
+        "Cluster of differentiation 40 (CD40)",
+        "Dazodalibep",
+        "AMG 611"
+      ]
+    },
+    "designModule": {
+      "studyType": "INTERVENTIONAL",
+      "phases": [
+        "PHASE3"
+      ],
+      "designInfo": {
+        "allocation": "NA",
+        "interventionModel": "SINGLE_GROUP",
+        "primaryPurpose": "TREATMENT",
+        "maskingInfo": {
+          "masking": "NONE"
+        }
+      },
+      "enrollmentInfo": {
+        "count": 844,
+        "type": "ESTIMATED"
+      }
+    },
+    "armsInterventionsModule": {
+      "armGroups": [
+        {
+          "label": "Dazodalibep",
+          "type": "EXPERIMENTAL",
+          "description": "Participants who completed the 48-week dazodalibep or placebo treatment in trials HZNP-DAZ-301 or HZNP-DAZ-303 will receive assigned dose Dose A of dazodalibep for an additional 132 weeks.",
+          "interventionNames": [
+            "Drug: Dazodalibep"
+          ]
+        }
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "Dazodalibep",
+          "description": "Dazodalibep will be given intravenously (IV).",
+          "armGroupLabels": [
+            "Dazodalibep"
+          ],
+          "otherNames": [
+            "AMG 611"
+          ]
+        }
+      ]
+    },
+    "outcomesModule": {
+      "primaryOutcomes": [
+        {
+          "measure": "Number of Participants with Treatment-emergent Adverse Events (TEAEs)",
+          "description": "Includes treatment emergent serious adverse events (TESAEs) and adverse events of special interest (AESIs).",
+          "timeFrame": "Up to 152 weeks"
+        }
+      ],
+      "secondaryOutcomes": [
+        {
+          "measure": "Number of Participants with Anti-drug Antibodies (ADAs) During the Study",
+          "timeFrame": "Up to 132 weeks"
+        },
+        {
+          "measure": "Plasma Concentration of Dazodalibep",
+          "timeFrame": "Up to 132 weeks"
+        }
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\nParticipants are eligible to be included in the study only if all the following criteria apply:\n\n* Participant has provided informed consent before initiation of any study specific activities/procedures.\n* Must have been eligible to receive and have received IP (dazodalibep or placebo) and completed the study (through Week 48) in one of the phase 3 SS dazodalibep studies (HZNP-DAZ-301, or HZNP-DAZ-303).\n* Must be able to receive Dose 1 of this LTE study at the Week 48 Visit (+28 days) for the prior pivotal phase 3 SS dazodalibep studies (HZNP DAZ-301, or HZNP DAZ-303).\n\nExclusion Criteria:\n\nParticipants are excluded from the study if any of the following criteria apply:\n\n* Clinically significant active infection at Day 1, in the opinion of the Investigator, including ongoing and chronic infection requiring antibiotics or antiviral medication.\n* Planned participation in another clinical study with an IP or procedure during the LTE study. Other investigational procedures and participation in observational research studies while participating in this study are excluded.\n* Any condition or change in health status observed or reported during the phase 3 SS studies (HZNP-DAZ-301, or HZNP-DAZ-303) that, in the opinion of the Investigator or the Sponsor, would interfere with evaluation and interpretation of participant safety or alter the risk-benefit associated with IP administration.\n* Planned surgeries or hospitalizations that, in the opinion of the Investigator or the Sponsor, would interfere with evaluation and interpretation of participant safety.\n* Individuals who plan to receive live (attenuated) vaccine during the LTE study.\n* Female participants of childbearing potential unwilling to use protocol-specified method of contraception during treatment and for an additional 12 weeks after the last dose of investigational product.\n* Female participants who are pregnant or lactating or planning to become pregnant during the study.\n* Participant has known sensitivity to any of the products or components to be administered during dosing.\n* Participant likely to not be available to complete all protocol-required study visits or procedures, and/or to comply with all required study procedures to the best of the participant and investigator's knowledge.\n* History or evidence of any other clinically significant disorder, condition, or disease that, in the opinion of the investigator or Amgen physician, if consulted, would pose a risk to participant safety or interfere with the study evaluation.",
+      "healthyVolunteers": false,
+      "sex": "ALL",
+      "minimumAge": "18 Years",
+      "stdAges": [
+        "ADULT",
+        "OLDER_ADULT"
+      ]
+    },
+    "contactsLocationsModule": {
+      "centralContacts": [
+        {
+          "name": "Amgen Call Center",
+          "role": "CONTACT",
+          "phone": "866-572-6436",
+          "email": "medinfo@amgen.com"
+        }
+      ],
+      "overallOfficials": [
+        {
+          "name": "MD",
+          "affiliation": "Amgen",
+          "role": "STUDY_DIRECTOR"
+        }
+      ],
+      "locations": [
+        {
+          "facility": "Arizona Arthritis & Rheumatology Associates - Avondale",
+          "status": "RECRUITING",
+          "city": "Avondale",
+          "state": "Arizona",
+          "zip": "85392",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 33.4356,
+            "lon": -112.3496
+          }
+        },
+        {
+          "facility": "Arizona Arthritis and Rheumatology Associates - Flagstaff - 399 S Malpais Ln",
+          "status": "RECRUITING",
+          "city": "Flagstaff",
+          "state": "Arizona",
+          "zip": "86001-6269",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 35.19807,
+            "lon": -111.65127
+          }
+        },
+        {
+          "facility": "Arizona Arthritis and Rheumatology Associates - Gilbert - 3645 S Rome St",
+          "status": "RECRUITING",
+          "city": "Gilbert",
+          "state": "Arizona",
+          "zip": "85297-7336",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 33.35283,
+            "lon": -111.78903
+          }
+        },
+        {
+          "facility": "Arizona Arthritis and Rheumatology Associates - Glendale - 5681 W Beverly Ln",
+          "status": "RECRUITING",
+          "city": "Glendale",
+          "state": "Arizona",
+          "zip": "85306-9800",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 33.53865,
+            "lon": -112.18599
+          }
+        },
+        {
+          "facility": "Arizona Arthritis and Rheumatology Associates - Tucson - 2001 W Orange Grove Rd",
+          "status": "RECRUITING",
+          "city": "Tucson",
+          "state": "Arizona",
+          "zip": "85704-1139",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 32.22174,
+            "lon": -110.92648
+          }
+        },
+        {
+          "facility": "Samy Metyas MD Inc",
+          "status": "RECRUITING",
+          "city": "Covina",
+          "state": "California",
+          "zip": "91723",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 34.09001,
+            "lon": -117.89034
+          }
+        },
+        {
+          "facility": "UCSD Altman Clinical and Translational Research Institute Building",
+          "status": "RECRUITING",
+          "city": "La Jolla",
+          "state": "California",
+          "zip": "92037-1337",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 32.84727,
+            "lon": -117.2742
+          }
+        },
+        {
+          "facility": "Tekton Research, LLC - 2121 E Harmony Rd - PPDS",
+          "status": "RECRUITING",
+          "city": "Fort Collins",
+          "state": "Colorado",
+          "zip": "80528-3400",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 40.58526,
+            "lon": -105.08442
+          }
+        },
+        {
+          "facility": "Bradenton Research Center Inc",
+          "status": "RECRUITING",
+          "city": "Bradenton",
+          "state": "Florida",
+          "zip": "34205-1704",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 27.49893,
+            "lon": -82.57482
+          }
+        },
+        {
+          "facility": "Clinical Research of West Florida Inc - Clearwater",
+          "status": "RECRUITING",
+          "city": "Clearwater",
+          "state": "Florida",
+          "zip": "33765-2616",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 27.96585,
+            "lon": -82.8001
+          }
+        },
+        {
+          "facility": "BayCare Medical Group Primary Care and Rheumatology - Tampa",
+          "status": "RECRUITING",
+          "city": "Tampa",
+          "state": "Florida",
+          "zip": "33614-7101",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 27.94752,
+            "lon": -82.45843
+          }
+        },
+        {
+          "facility": "Tufts University School of Dental Medicine",
+          "status": "RECRUITING",
+          "city": "Boston",
+          "state": "Massachusetts",
+          "zip": "02111-1527",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 42.35843,
+            "lon": -71.05977
+          }
+        },
+        {
+          "facility": "Shores Rheumatology",
+          "status": "RECRUITING",
+          "city": "Saint Clair Shores",
+          "state": "Michigan",
+          "zip": "48081-1274",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 42.49698,
+            "lon": -82.88881
+          }
+        },
+        {
+          "facility": "Kansas City Physician Partners-8350 N Saint Clair Ave",
+          "status": "RECRUITING",
+          "city": "Kansas City",
+          "state": "Missouri",
+          "zip": "64151",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 39.09973,
+            "lon": -94.57857
+          }
+        },
+        {
+          "facility": "Arthritis, Rheumatic & Bone Disease Associates - Voorhees",
+          "status": "RECRUITING",
+          "city": "Voorhees Township",
+          "state": "New Jersey",
+          "zip": "08043-4501",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 40.4795,
+            "lon": -74.49062
+          }
+        },
+        {
+          "facility": "Arthritis and Osteoporosis Consultants of The Carolinas - Charlotte - 1918 Randolph Rd",
+          "status": "RECRUITING",
+          "city": "Charlotte",
+          "state": "North Carolina",
+          "zip": "28207-1100",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 35.22709,
+            "lon": -80.84313
+          }
+        },
+        {
+          "facility": "Duke Early Phase Clinical Research Unit - PPDS",
+          "status": "RECRUITING",
+          "city": "Durham",
+          "state": "North Carolina",
+          "zip": "27710-0001",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 35.99403,
+            "lon": -78.89862
+          }
+        },
+        {
+          "facility": "Onsite Clinical Solutions, LLC - Salisbury",
+          "status": "RECRUITING",
+          "city": "Salisbury",
+          "state": "North Carolina",
+          "zip": "28144",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 35.67097,
+            "lon": -80.47423
+          }
+        },
+        {
+          "facility": "Arthritis & Osteoporosis Center of Southwest Ohio - Miamisburg",
+          "status": "RECRUITING",
+          "city": "Miamisburg",
+          "state": "Ohio",
+          "zip": "45342-3585",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 39.64284,
+            "lon": -84.28661
+          }
+        },
+        {
+          "facility": "University of Toledo Medical Center",
+          "status": "RECRUITING",
+          "city": "Toledo",
+          "state": "Ohio",
+          "zip": "43614-2595",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 41.66394,
+            "lon": -83.55521
+          }
+        },
+        {
+          "facility": "STAT Research-600 Aviator Ct",
+          "status": "RECRUITING",
+          "city": "Vandalia",
+          "state": "Ohio",
+          "zip": "45377-9474",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 39.89061,
+            "lon": -84.19883
+          }
+        },
+        {
+          "facility": "Murfreesboro Medical Clinic Westlawn",
+          "status": "RECRUITING",
+          "city": "Murfreesboro",
+          "state": "Tennessee",
+          "zip": "37128",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 35.84562,
+            "lon": -86.39027
+          }
+        },
+        {
+          "facility": "Accurate Clinical Management-Baytown",
+          "status": "RECRUITING",
+          "city": "Baytown",
+          "state": "Texas",
+          "zip": "77521-2279",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 29.7355,
+            "lon": -94.97743
+          }
+        },
+        {
+          "facility": "Precision Comprehensive Clinical Research Solutions",
+          "status": "RECRUITING",
+          "city": "Colleyville",
+          "state": "Texas",
+          "zip": "76034-5913",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 32.88096,
+            "lon": -97.15501
+          }
+        },
+        {
+          "facility": "R & H Clinical Research-777 S Fry Rd",
+          "status": "RECRUITING",
+          "city": "Katy",
+          "state": "Texas",
+          "zip": "77450-2297",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 29.78579,
+            "lon": -95.8244
+          }
+        },
+        {
+          "facility": "Houston Rheumatology & Arthritis Specialists - PLLC - PPDS",
+          "status": "RECRUITING",
+          "city": "Katy",
+          "state": "Texas",
+          "zip": "77494-1341",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 29.78579,
+            "lon": -95.8244
+          }
+        },
+        {
+          "facility": "Biopharma Informatic - Ridge Road - PPDS",
+          "status": "RECRUITING",
+          "city": "McAllen",
+          "state": "Texas",
+          "zip": "78503-1527",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 26.20341,
+            "lon": -98.23001
+          }
+        },
+        {
+          "facility": "Advanced Rheumatology of Houston",
+          "status": "RECRUITING",
+          "city": "The Woodlands",
+          "state": "Texas",
+          "zip": "77382-2935",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 30.15799,
+            "lon": -95.48938
+          }
+        },
+        {
+          "facility": "DM Clinical Research - Migraine and COPD - PPDS",
+          "status": "RECRUITING",
+          "city": "Tomball",
+          "state": "Texas",
+          "zip": "77375",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 30.09716,
+            "lon": -95.61605
+          }
+        },
+        {
+          "facility": "Western Washington Medical Group, Bothell - Rheumatology",
+          "status": "RECRUITING",
+          "city": "Bothell",
+          "state": "Washington",
+          "zip": "98021",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 47.76232,
+            "lon": -122.2054
+          }
+        },
+        {
+          "facility": "Rheumatology and Pulmonary Clinic",
+          "status": "RECRUITING",
+          "city": "Beckley",
+          "state": "West Virginia",
+          "zip": "25801-2805",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 37.77817,
+            "lon": -81.18816
+          }
+        },
+        {
+          "facility": "Consultorios Médicos Dr. Doreski - Fundacion Respirar - PPDS",
+          "status": "RECRUITING",
+          "city": "Ciudad Autónoma de Buenos Aires",
+          "state": "Buenos Aires",
+          "zip": "C1426ABP",
+          "country": "Argentina"
+        },
+        {
+          "facility": "Instituto CER S.A.",
+          "status": "RECRUITING",
+          "city": "Quilmes",
+          "state": "Buenos Aires",
+          "zip": "B1878DVB",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -34.72065,
+            "lon": -58.25454
+          }
+        },
+        {
+          "facility": "Instituto de Investigaciones Clinicas Quilmes SRL",
+          "status": "RECRUITING",
+          "city": "Quilmes",
+          "state": "Buenos Aires",
+          "zip": "B1878GEG",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -34.72065,
+            "lon": -58.25454
+          }
+        },
+        {
+          "facility": "MR Medicina Reumatologica",
+          "status": "RECRUITING",
+          "city": "San Fernando",
+          "state": "Buenos Aires",
+          "zip": "B1646GHP",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -34.44104,
+            "lon": -58.56279
+          }
+        },
+        {
+          "facility": "DOM Centro de Reumatología",
+          "status": "RECRUITING",
+          "city": "Buenos Aires",
+          "state": "Ciudad Autónoma de BuenosAires",
+          "zip": "C1111",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -34.61315,
+            "lon": -58.37723
+          }
+        },
+        {
+          "facility": "Centro de Investigaciones Reumatológicas",
+          "status": "RECRUITING",
+          "city": "San Miguel de Tucumán",
+          "state": "Tucumán Province",
+          "zip": "T4000AXL",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -26.81601,
+            "lon": -65.21051
+          }
+        },
+        {
+          "facility": "Centro Medico Privado de Reumatologia - PPDS",
+          "status": "RECRUITING",
+          "city": "San Miguel de Tucumán",
+          "state": "Tucumán Province",
+          "zip": "T4000AXL",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -26.81601,
+            "lon": -65.21051
+          }
+        },
+        {
+          "facility": "Clínica Mayo de U.M.C.B. S.R.L",
+          "status": "RECRUITING",
+          "city": "San Miguel de Tucumán",
+          "state": "Tucumán Province",
+          "zip": "T4000IHE",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -26.81601,
+            "lon": -65.21051
+          }
+        },
+        {
+          "facility": "Aprillus Asistencia e Investigacion - Terrada 89",
+          "status": "RECRUITING",
+          "city": "Buenos Aires",
+          "zip": "1406",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -34.61315,
+            "lon": -58.37723
+          }
+        },
+        {
+          "facility": "Hospital General de Agudos Dr. José María Ramos Mejia",
+          "status": "RECRUITING",
+          "city": "Buenos Aires",
+          "zip": "C1121ADC",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -34.61315,
+            "lon": -58.37723
+          }
+        },
+        {
+          "facility": "Sanatorio Agote - Swiss Medical Group - PPDS",
+          "status": "RECRUITING",
+          "city": "Buenos Aires",
+          "zip": "C1425EOE",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -34.61315,
+            "lon": -58.37723
+          }
+        },
+        {
+          "facility": "Centro Medico Arsema",
+          "status": "RECRUITING",
+          "city": "Buenos Aires",
+          "zip": "C1427CCL",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -34.61315,
+            "lon": -58.37723
+          }
+        },
+        {
+          "facility": "Sanatorio Allende S.A.-Hipolito Yrigoyen 384",
+          "status": "RECRUITING",
+          "city": "Córdoba",
+          "zip": "X5000JHQ",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -31.40648,
+            "lon": -64.18853
+          }
+        },
+        {
+          "facility": "Framingham Centro Médico",
+          "status": "RECRUITING",
+          "city": "La Plata",
+          "zip": "B1902COS",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -34.92126,
+            "lon": -57.95442
+          }
+        },
+        {
+          "facility": "Centro Polivalente de Asistencia e Investigación Clínica - CER San Juan",
+          "status": "RECRUITING",
+          "city": "San Juan",
+          "zip": "J5402DIL",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -31.53726,
+            "lon": -68.52568
+          }
+        },
+        {
+          "facility": "The Queen Elizabeth Hospital",
+          "status": "RECRUITING",
+          "city": "Woodville South",
+          "state": "South Australia",
+          "zip": "5011",
+          "country": "Australia",
+          "geoPoint": {
+            "lat": -34.88186,
+            "lon": 138.53477
+          }
+        },
+        {
+          "facility": "UZ Gent",
+          "status": "RECRUITING",
+          "city": "Ghent",
+          "zip": "9000",
+          "country": "Belgium",
+          "geoPoint": {
+            "lat": 51.05,
+            "lon": 3.71667
+          }
+        },
+        {
+          "facility": "SER - Serviços Especializados em Reumatologia da Bahia S/S - ME",
+          "status": "RECRUITING",
+          "city": "Salvador",
+          "state": "Estado de Bahia",
+          "zip": "40150-150",
+          "country": "Brazil",
+          "geoPoint": {
+            "lat": -12.97563,
+            "lon": -38.49096
+          }
+        },
+        {
+          "facility": "Centro de Estudos em Terapias Inovadoras",
+          "status": "RECRUITING",
+          "city": "Curitiba",
+          "state": "Paraná",
+          "zip": "80030-110",
+          "country": "Brazil",
+          "geoPoint": {
+            "lat": -25.42778,
+            "lon": -49.27306
+          }
+        },
+        {
+          "facility": "LMK Servicos Medicos SS",
+          "status": "RECRUITING",
+          "city": "Porto Alegre",
+          "state": "Rio Grande do Sul",
+          "zip": "90480-000",
+          "country": "Brazil",
+          "geoPoint": {
+            "lat": -30.03283,
+            "lon": -51.23019
+          }
+        },
+        {
+          "facility": "Clinique de Rhumatologie Du Centre Du Quebec",
+          "status": "RECRUITING",
+          "city": "Trois-Rivières",
+          "state": "Quebec",
+          "zip": "G8Z 1Y2",
+          "country": "Canada",
+          "geoPoint": {
+            "lat": 46.34515,
+            "lon": -72.5477
+          }
+        },
+        {
+          "facility": "Centro de Investigacion de Enfermedades Respiratorias e inmunologicas",
+          "status": "RECRUITING",
+          "city": "Viña del Mar",
+          "state": "Valparaiso",
+          "zip": "2520000",
+          "country": "Chile",
+          "geoPoint": {
+            "lat": -33.02457,
+            "lon": -71.55183
+          }
+        },
+        {
+          "facility": "Enroll SpA - Dr. Manuel Barros Borgono - PPDS",
+          "status": "RECRUITING",
+          "city": "Providencia",
+          "zip": "7500000",
+          "country": "Chile",
+          "geoPoint": {
+            "lat": -33.43107,
+            "lon": -70.60454
+          }
+        },
+        {
+          "facility": "BIOCINETIC Ltda",
+          "status": "RECRUITING",
+          "city": "Santiago",
+          "zip": "8350595",
+          "country": "Chile",
+          "geoPoint": {
+            "lat": -33.45694,
+            "lon": -70.64827
+          }
+        },
+        {
+          "facility": "Centro de especialidades médicas Vanguardia",
+          "status": "RECRUITING",
+          "city": "Temuco",
+          "zip": "4810345",
+          "country": "Chile",
+          "geoPoint": {
+            "lat": -38.73628,
+            "lon": -72.59738
+          }
+        },
+        {
+          "facility": "Clinical Research Chile SpA - PPDS",
+          "status": "RECRUITING",
+          "city": "Valdivia",
+          "zip": "5110683",
+          "country": "Chile",
+          "geoPoint": {
+            "lat": -39.81422,
+            "lon": -73.24589
+          }
+        },
+        {
+          "facility": "Polyclinic Bonifarm",
+          "status": "RECRUITING",
+          "city": "Zagreb",
+          "state": "City of Zagreb",
+          "zip": "10000",
+          "country": "Croatia",
+          "geoPoint": {
+            "lat": 45.81444,
+            "lon": 15.97798
+          }
+        },
+        {
+          "facility": "University Hospital of Split",
+          "status": "RECRUITING",
+          "city": "Split",
+          "zip": "21000",
+          "country": "Croatia",
+          "geoPoint": {
+            "lat": 43.50891,
+            "lon": 16.43915
+          }
+        },
+        {
+          "facility": "CHU de Bordeaux - Hôpital Saint-André",
+          "status": "RECRUITING",
+          "city": "Bordeaux",
+          "zip": "33000",
+          "country": "France",
+          "geoPoint": {
+            "lat": 44.84124,
+            "lon": -0.58046
+          }
+        },
+        {
+          "facility": "CHU de Brest - Hôpital La Cavale Blanche",
+          "status": "RECRUITING",
+          "city": "Brest",
+          "zip": "29200",
+          "country": "France",
+          "geoPoint": {
+            "lat": 48.39029,
+            "lon": -4.48628
+          }
+        },
+        {
+          "facility": "GHRMSA - Hôpital Emile Muller",
+          "status": "RECRUITING",
+          "city": "Mulhouse",
+          "zip": "68100",
+          "country": "France",
+          "geoPoint": {
+            "lat": 47.75205,
+            "lon": 7.32866
+          }
+        },
+        {
+          "facility": "AP-HP - Hôpital Saint Antoine",
+          "status": "RECRUITING",
+          "city": "Paris",
+          "zip": "75012",
+          "country": "France",
+          "geoPoint": {
+            "lat": 48.85341,
+            "lon": 2.3488
+          }
+        },
+        {
+          "facility": "Hôpitaux Universitaires de Strasbourg",
+          "status": "RECRUITING",
+          "city": "Strasbourg",
+          "zip": "67091",
+          "country": "France",
+          "geoPoint": {
+            "lat": 48.58392,
+            "lon": 7.74553
+          }
+        },
+        {
+          "facility": "University Clinic Heidelberg",
+          "status": "RECRUITING",
+          "city": "Heidelberg",
+          "state": "Baden-Wurttemberg",
+          "zip": "69120",
+          "country": "Germany",
+          "geoPoint": {
+            "lat": 49.40768,
+            "lon": 8.69079
+          }
+        },
+        {
+          "facility": "Rheumazentrum Prof. Dr. med. Gunther Neeck-Standort Bad Doberan",
+          "status": "RECRUITING",
+          "city": "Bad Doberan",
+          "state": "Mecklenburg-Vorpommern",
+          "zip": "18209",
+          "country": "Germany",
+          "geoPoint": {
+            "lat": 54.10712,
+            "lon": 11.90051
+          }
+        },
+        {
+          "facility": "Rheumazentrum Greifswald",
+          "status": "RECRUITING",
+          "city": "Greifswald Hansestadt",
+          "state": "Mecklenburg-Vorpommern",
+          "zip": "17493",
+          "country": "Germany"
+        },
+        {
+          "facility": "MVZ Rheuma",
+          "status": "RECRUITING",
+          "city": "Hamburg",
+          "zip": "20095",
+          "country": "Germany",
+          "geoPoint": {
+            "lat": 53.55073,
+            "lon": 9.99302
+          }
+        },
+        {
+          "facility": "Naval Hospital of Athens",
+          "status": "RECRUITING",
+          "city": "Athens",
+          "state": "Attica",
+          "zip": "115 21",
+          "country": "Greece",
+          "geoPoint": {
+            "lat": 37.98376,
+            "lon": 23.72784
+          }
+        },
+        {
+          "facility": "Laiko General Hospital of Athens",
+          "status": "RECRUITING",
+          "city": "Athens",
+          "state": "Attica",
+          "zip": "115 27",
+          "country": "Greece",
+          "geoPoint": {
+            "lat": 37.98376,
+            "lon": 23.72784
+          }
+        },
+        {
+          "facility": "University General Hospital of Larissa",
+          "status": "RECRUITING",
+          "city": "Larissa",
+          "state": "Larisa",
+          "zip": "411 10",
+          "country": "Greece",
+          "geoPoint": {
+            "lat": 39.62847,
+            "lon": 22.42112
+          }
+        },
+        {
+          "facility": "Euromedica Kianous Stavros",
+          "status": "RECRUITING",
+          "city": "Thessaloniki",
+          "zip": "546 36",
+          "country": "Greece",
+          "geoPoint": {
+            "lat": 40.64072,
+            "lon": 22.93493
+          }
+        },
+        {
+          "facility": "Bekes Varmegyei Kozponti Korhaz",
+          "status": "RECRUITING",
+          "city": "Gyula",
+          "state": "Bekes County",
+          "zip": "5700",
+          "country": "Hungary",
+          "geoPoint": {
+            "lat": 46.65,
+            "lon": 21.28333
+          }
+        },
+        {
+          "facility": "Vasarhelyi Sarkanyfu Kft.",
+          "status": "RECRUITING",
+          "city": "Hódmezovásárhely",
+          "state": "Csongrád megye",
+          "zip": "6800",
+          "country": "Hungary"
+        },
+        {
+          "facility": "Debreceni Egyetem Klinikai Kozpont Nagyerdei Campus",
+          "status": "RECRUITING",
+          "city": "Debrecen",
+          "state": "Hajdú-Bihar",
+          "zip": "4032",
+          "country": "Hungary",
+          "geoPoint": {
+            "lat": 47.53167,
+            "lon": 21.62444
+          }
+        },
+        {
+          "facility": "Del-pesti Centrumkorhaz- Orszagos Hematologiai és Infektologiai Intezet - Albert Flórián út 5-7",
+          "status": "RECRUITING",
+          "city": "Budapest",
+          "zip": "1097",
+          "country": "Hungary",
+          "geoPoint": {
+            "lat": 47.49835,
+            "lon": 19.04045
+          }
+        },
+        {
+          "facility": "Meir Medical Center",
+          "status": "RECRUITING",
+          "city": "Kafr Saba",
+          "state": "Central District",
+          "zip": "4428164",
+          "country": "Israel",
+          "geoPoint": {
+            "lat": 32.175,
+            "lon": 34.90694
+          }
+        },
+        {
+          "facility": "The Chaim Sheba Medical Center - PPDS",
+          "status": "RECRUITING",
+          "city": "Ramat Gan",
+          "state": "Tel Aviv",
+          "zip": "5262100",
+          "country": "Israel",
+          "geoPoint": {
+            "lat": 32.08227,
+            "lon": 34.81065
+          }
+        },
+        {
+          "facility": "Azienda Sanitaria Universitaria Friuli Centrale - PO Universitario Santa Maria della Misericordia",
+          "status": "RECRUITING",
+          "city": "Udine",
+          "state": "Friuli Venezia Giulia",
+          "zip": "33100",
+          "country": "Italy",
+          "geoPoint": {
+            "lat": 46.0693,
+            "lon": 13.23715
+          }
+        },
+        {
+          "facility": "Fondazione Policlinico Universitario A Gemelli - Rome - PPDS",
+          "status": "RECRUITING",
+          "city": "Rome",
+          "state": "Lazio",
+          "zip": "00168",
+          "country": "Italy",
+          "geoPoint": {
+            "lat": 41.89193,
+            "lon": 12.51133
+          }
+        },
+        {
+          "facility": "Fondazione Policlinico Universitario Campus Bio-Medico",
+          "status": "RECRUITING",
+          "city": "Rome",
+          "state": "Lazio",
+          "zip": "128",
+          "country": "Italy",
+          "geoPoint": {
+            "lat": 41.89193,
+            "lon": 12.51133
+          }
+        },
+        {
+          "facility": "Fondazione IRCCS Cà Granda Ospedale Maggiore Policlinico",
+          "status": "RECRUITING",
+          "city": "Milan",
+          "state": "Lombardy",
+          "zip": "20122",
+          "country": "Italy",
+          "geoPoint": {
+            "lat": 45.46427,
+            "lon": 9.18951
+          }
+        },
+        {
+          "facility": "A.O.U. Città della Salute e della Scienza di Torino",
+          "status": "RECRUITING",
+          "city": "Turin",
+          "state": "Piedmont",
+          "zip": "10126",
+          "country": "Italy",
+          "geoPoint": {
+            "lat": 45.07049,
+            "lon": 7.68682
+          }
+        },
+        {
+          "facility": "Azienda Ospedaliera Universitaria Integrata Di Verona",
+          "status": "RECRUITING",
+          "city": "Verona",
+          "state": "Veneto",
+          "zip": "37126",
+          "country": "Italy",
+          "geoPoint": {
+            "lat": 45.43854,
+            "lon": 10.9938
+          }
+        },
+        {
+          "facility": "Azienda Ospedaliero Universitaria Pisana - Stabilimento Santa Chiara",
+          "status": "RECRUITING",
+          "city": "Pisa",
+          "zip": "56126",
+          "country": "Italy",
+          "geoPoint": {
+            "lat": 43.70853,
+            "lon": 10.4036
+          }
+        },
+        {
+          "facility": "AUSL di Reggio Emilia - IRCCS - Arcispedale Santa Maria Nuova",
+          "status": "RECRUITING",
+          "city": "Reggio Emilia",
+          "zip": "42123",
+          "country": "Italy",
+          "geoPoint": {
+            "lat": 44.69825,
+            "lon": 10.63125
+          }
+        },
+        {
+          "facility": "Chubu Rosai Hospital",
+          "status": "RECRUITING",
+          "city": "Nagoya-shi",
+          "state": "Akita",
+          "zip": "455-0018",
+          "country": "Japan"
+        },
+        {
+          "facility": "Japan Community Health Care Organization (JCHO) Chukyo Hospital",
+          "status": "RECRUITING",
+          "city": "Nagoya-shi",
+          "state": "Akita",
+          "zip": "457-0866",
+          "country": "Japan"
+        },
+        {
+          "facility": "Daido Clinic",
+          "status": "RECRUITING",
+          "city": "Nagoya",
+          "state": "Akita",
+          "zip": "457-8511",
+          "country": "Japan"
+        },
+        {
+          "facility": "Sapporo Medical University Hospital",
+          "status": "RECRUITING",
+          "city": "Sapporo",
+          "state": "Hokkaidô",
+          "zip": "060-8543",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 43.06667,
+            "lon": 141.35
+          }
+        },
+        {
+          "facility": "Hokkaido University Hospital",
+          "status": "RECRUITING",
+          "city": "Sapporo",
+          "state": "Hokkaidô",
+          "zip": "060-8648",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 43.06667,
+            "lon": 141.35
+          }
+        },
+        {
+          "facility": "Hospital of the University of Occupational and Environmental Health, Japan",
+          "status": "RECRUITING",
+          "city": "Kita Kyushu-shi",
+          "state": "Hukuoka",
+          "zip": "807-8556",
+          "country": "Japan"
+        },
+        {
+          "facility": "University of Tsukuba Hospital",
+          "status": "RECRUITING",
+          "city": "Tsukuba",
+          "state": "Ibaraki",
+          "zip": "305-8576",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 36.08333,
+            "lon": 140.11667
+          }
+        },
+        {
+          "facility": "Kanazawa Medical University Hospital",
+          "status": "RECRUITING",
+          "city": "Kahoku",
+          "state": "Ishikawa-ken",
+          "zip": "920-0293",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 36.75758,
+            "lon": 136.71162
+          }
+        },
+        {
+          "facility": "Kanazawa University Hospital",
+          "status": "RECRUITING",
+          "city": "Kanazawa",
+          "state": "Ishikawa-ken",
+          "zip": "920-8641",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 36.6,
+            "lon": 136.61667
+          }
+        },
+        {
+          "facility": "National Hospital Organization Yokohama Medical Center",
+          "status": "RECRUITING",
+          "city": "Yokohama",
+          "state": "Kanagawa",
+          "zip": "245-8575",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 35.43333,
+            "lon": 139.65
+          }
+        },
+        {
+          "facility": "University Hospital, Kyoto Prefectural University of Medicine",
+          "status": "RECRUITING",
+          "city": "Kyoto",
+          "state": "Kyôto",
+          "zip": "602-8566",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 35.02107,
+            "lon": 135.75385
+          }
+        },
+        {
+          "facility": "Kyoto University Hospital",
+          "status": "RECRUITING",
+          "city": "Kyoto",
+          "state": "Kyôto",
+          "zip": "606-8507",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 35.02107,
+            "lon": 135.75385
+          }
+        },
+        {
+          "facility": "Nagasaki University Hospital",
+          "status": "RECRUITING",
+          "city": "Nagasaki",
+          "state": "Nagasaki",
+          "zip": "852-8501",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 32.75,
+            "lon": 129.88333
+          }
+        },
+        {
+          "facility": "Sasebo Chuo Hospital",
+          "status": "RECRUITING",
+          "city": "Sasebo-Shi",
+          "state": "Nagasaki",
+          "zip": "857-1165",
+          "country": "Japan"
+        },
+        {
+          "facility": "Kurashiki Medical Clinic",
+          "status": "RECRUITING",
+          "city": "Kurashiki-Shi",
+          "state": "Okayama-ken",
+          "zip": "710-0824",
+          "country": "Japan"
+        },
+        {
+          "facility": "Saitama Medical University Hospital",
+          "status": "RECRUITING",
+          "city": "Iruma-Gun Moroyama-Machi",
+          "state": "Saitama",
+          "zip": "350-0451",
+          "country": "Japan"
+        },
+        {
+          "facility": "Hamamatsu University Hospital",
+          "status": "RECRUITING",
+          "city": "Hamamatsu",
+          "state": "Shizuoka",
+          "zip": "431-3192",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 34.7,
+            "lon": 137.73333
+          }
+        },
+        {
+          "facility": "St. Luke's International Hospital",
+          "status": "RECRUITING",
+          "city": "Chuo-Ku",
+          "state": "Tokyo",
+          "zip": "104-0044",
+          "country": "Japan"
+        },
+        {
+          "facility": "Tokyo Medical Center",
+          "status": "RECRUITING",
+          "city": "Meguro-Ku",
+          "state": "Tokyo",
+          "zip": "152-0021",
+          "country": "Japan"
+        },
+        {
+          "facility": "Keio University Hospital",
+          "status": "RECRUITING",
+          "city": "Shinjuku-Ku",
+          "state": "Tokyo",
+          "zip": "160-8582",
+          "country": "Japan"
+        },
+        {
+          "facility": "Nihon University Itabashi Hospital",
+          "status": "RECRUITING",
+          "city": "tabashi City",
+          "state": "Tokyo",
+          "zip": "173-0032",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 35.74893,
+            "lon": 139.71497
+          }
+        },
+        {
+          "facility": "Mediadvance Clinical S.A.P.I. de C.V.",
+          "status": "RECRUITING",
+          "city": "Parques de San Felipe",
+          "state": "Chihuahua",
+          "zip": "31203",
+          "country": "Mexico",
+          "geoPoint": {
+            "lat": 28.65167,
+            "lon": -106.08889
+          }
+        },
+        {
+          "facility": "Centro de Investigación en Artritis y Osteoporosis - PPDS",
+          "status": "RECRUITING",
+          "city": "Mexicali",
+          "state": "Estado de Baja California",
+          "zip": "21200",
+          "country": "Mexico",
+          "geoPoint": {
+            "lat": 32.62781,
+            "lon": -115.45446
+          }
+        },
+        {
+          "facility": "Centro de Estudios de Investigacion Basica Y Clinica SC",
+          "status": "RECRUITING",
+          "city": "Guadalajara",
+          "state": "Jalisco",
+          "zip": "44690",
+          "country": "Mexico",
+          "geoPoint": {
+            "lat": 20.67738,
+            "lon": -103.34749
+          }
+        },
+        {
+          "facility": "Centro de Investigación y Tratamiento Reumatológico S.C",
+          "status": "RECRUITING",
+          "city": "Mexico City",
+          "state": "Mexico City",
+          "zip": "11850",
+          "country": "Mexico",
+          "geoPoint": {
+            "lat": 19.42847,
+            "lon": -99.12766
+          }
+        },
+        {
+          "facility": "Cryptex Investigación Clínica, S.A. de C.V.",
+          "status": "RECRUITING",
+          "city": "Mexico City",
+          "state": "Mexico City",
+          "zip": "6100",
+          "country": "Mexico",
+          "geoPoint": {
+            "lat": 19.42847,
+            "lon": -99.12766
+          }
+        },
+        {
+          "facility": "Clinstile, S.A. de C.V.",
+          "status": "RECRUITING",
+          "city": "Mexico City",
+          "zip": "6700",
+          "country": "Mexico",
+          "geoPoint": {
+            "lat": 19.42847,
+            "lon": -99.12766
+          }
+        },
+        {
+          "facility": "Unidad de Atención Medica e Investigación en Salud",
+          "status": "RECRUITING",
+          "city": "Mérida",
+          "zip": "97000",
+          "country": "Mexico",
+          "geoPoint": {
+            "lat": 20.967,
+            "lon": -89.62318
+          }
+        },
+        {
+          "facility": "Consultorio de Reumatologia",
+          "status": "RECRUITING",
+          "city": "México",
+          "zip": "7760",
+          "country": "Mexico",
+          "geoPoint": {
+            "lat": 31.00435,
+            "lon": -108.15213
+          }
+        },
+        {
+          "facility": "Optimal Clinical Trials Ltd - PPDS",
+          "status": "RECRUITING",
+          "city": "Auckland",
+          "state": "North Island",
+          "zip": "1003",
+          "country": "New Zealand",
+          "geoPoint": {
+            "lat": -36.84853,
+            "lon": 174.76349
+          }
+        },
+        {
+          "facility": "Health New Zealand - Te Whatu Ora - Waikato (Waikato Hospital)",
+          "status": "RECRUITING",
+          "city": "Hamilton",
+          "zip": "3240",
+          "country": "New Zealand",
+          "geoPoint": {
+            "lat": -37.78333,
+            "lon": 175.28333
+          }
+        },
+        {
+          "facility": "Aotearoa Clinical Trials Trust - Middlemore Hospital - PPDS",
+          "status": "RECRUITING",
+          "city": "Papatoetoe",
+          "zip": "2025",
+          "country": "New Zealand",
+          "geoPoint": {
+            "lat": -36.9682,
+            "lon": 174.84019
+          }
+        },
+        {
+          "facility": "Clinica San Antonio S.A.C",
+          "status": "RECRUITING",
+          "city": "Trujillo",
+          "state": "La Libertad",
+          "zip": "13008",
+          "country": "Peru",
+          "geoPoint": {
+            "lat": -8.11599,
+            "lon": -79.02998
+          }
+        },
+        {
+          "facility": "Medicentro Biociencias Peru S.R.L.",
+          "status": "RECRUITING",
+          "city": "Pueblo Libre",
+          "state": "Lima region",
+          "zip": "1508",
+          "country": "Peru",
+          "geoPoint": {
+            "lat": -11.47556,
+            "lon": -77.14222
+          }
+        },
+        {
+          "facility": "Hospital Militar Central Luis Arias Schereiber",
+          "status": "RECRUITING",
+          "city": "Jesus Maria",
+          "zip": "15001",
+          "country": "Peru",
+          "geoPoint": {
+            "lat": -12.06982,
+            "lon": -77.04495
+          }
+        },
+        {
+          "facility": "Instituto de Ginecologia y Reproduccion - PPDS",
+          "status": "RECRUITING",
+          "city": "Santiago de Surco",
+          "zip": "33",
+          "country": "Peru",
+          "geoPoint": {
+            "lat": -12.13588,
+            "lon": -77.00742
+          }
+        },
+        {
+          "facility": "Pratia Poznan - PPDS",
+          "status": "RECRUITING",
+          "city": "Poznan",
+          "state": "Greater Poland Voivodeship",
+          "zip": "60-192",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 52.40692,
+            "lon": 16.92993
+          }
+        },
+        {
+          "facility": "Med-Polonia Sp. z o.o.",
+          "status": "RECRUITING",
+          "city": "Poznan",
+          "state": "Greater Poland Voivodeship",
+          "zip": "60-693",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 52.40692,
+            "lon": 16.92993
+          }
+        },
+        {
+          "facility": "Malopolskie Centrum Kliniczne",
+          "status": "RECRUITING",
+          "city": "Krakow",
+          "state": "Lesser Poland Voivodeship",
+          "zip": "30-149",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 50.06143,
+            "lon": 19.93658
+          }
+        },
+        {
+          "facility": "Centrum Medyczne Oporow",
+          "status": "RECRUITING",
+          "city": "Wroclaw",
+          "state": "Lower Silesian Voivodeship",
+          "zip": "52-416",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 51.10286,
+            "lon": 17.03006
+          }
+        },
+        {
+          "facility": "ETG Lublin - PPDS",
+          "status": "RECRUITING",
+          "city": "Lublin",
+          "state": "Lublin Voivodeship",
+          "zip": "20-412",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 51.25058,
+            "lon": 22.57009
+          }
+        },
+        {
+          "facility": "Zespol Poradni Specjalistycznych REUMED- Wallenroda 2F/4",
+          "status": "RECRUITING",
+          "city": "Lublin",
+          "state": "Lublin Voivodeship",
+          "zip": "20-607",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 51.25058,
+            "lon": 22.57009
+          }
+        },
+        {
+          "facility": "MICS Centrum Medyczne Warszawa, Wronia - MICS",
+          "status": "RECRUITING",
+          "city": "Warsaw",
+          "state": "Masovian Voivodeship",
+          "zip": "00-874",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 52.22977,
+            "lon": 21.01178
+          }
+        },
+        {
+          "facility": "MTZ Clinical Research Powered by PRATIA - PPDS",
+          "status": "RECRUITING",
+          "city": "Warsaw",
+          "state": "Masovian Voivodeship",
+          "zip": "02-172",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 52.22977,
+            "lon": 21.01178
+          }
+        },
+        {
+          "facility": "Centrum Medyczne Reuma Park",
+          "status": "RECRUITING",
+          "city": "Warsaw",
+          "state": "Masovian Voivodeship",
+          "zip": "02-665",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 52.22977,
+            "lon": 21.01178
+          }
+        },
+        {
+          "facility": "WIM-PIB, Centralny Szpital Kliniczny MON",
+          "status": "RECRUITING",
+          "city": "Warsaw",
+          "state": "Masovian Voivodeship",
+          "zip": "04-141",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 52.22977,
+            "lon": 21.01178
+          }
+        },
+        {
+          "facility": "Centrum Medyczne K2J2 - Wołomin",
+          "status": "RECRUITING",
+          "city": "Wołomin",
+          "state": "Masovian Voivodeship",
+          "zip": "05-200",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 52.34006,
+            "lon": 21.24207
+          }
+        },
+        {
+          "facility": "Centrum Badawcze Panaceum Agnieszka Brzezicka Magdalena Lenkiewicz Sp. Z o.o.",
+          "status": "RECRUITING",
+          "city": "Malbork",
+          "state": "Pomeranian Voivodeship",
+          "zip": "82-200",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 54.03591,
+            "lon": 19.0266
+          }
+        },
+        {
+          "facility": "MICS Centrum Medyczne Bydgoszcz",
+          "status": "RECRUITING",
+          "city": "Bydgoszcz",
+          "zip": "85-065",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 53.1235,
+            "lon": 18.00762
+          }
+        },
+        {
+          "facility": "Szpital Uniwersytecki Nr 2 im. Dr Jana Biziela w Bydgoszczy",
+          "status": "RECRUITING",
+          "city": "Bydgoszcz",
+          "zip": "85-168",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 53.1235,
+            "lon": 18.00762
+          }
+        },
+        {
+          "facility": "Centrum Medyczne Pratia Katowice - PPDS",
+          "status": "RECRUITING",
+          "city": "Katowice",
+          "zip": "40-081",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 50.2597,
+            "lon": 19.02173
+          }
+        },
+        {
+          "facility": "Centrum Medyczne Plejady Magdalena Celinska - Lowenhoff, Michal Zolnowski Spolka komandytowa",
+          "status": "RECRUITING",
+          "city": "Krakow",
+          "zip": "30-363",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 50.06143,
+            "lon": 19.93658
+          }
+        },
+        {
+          "facility": "Centrum Medyczne PROMED- Olszanska 5G",
+          "status": "RECRUITING",
+          "city": "Krakow",
+          "zip": "31-513",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 50.06143,
+            "lon": 19.93658
+          }
+        },
+        {
+          "facility": "FutureMeds - Lodz - PPDS",
+          "status": "RECRUITING",
+          "city": "Lodz",
+          "zip": "91-363",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 51.77058,
+            "lon": 19.47395
+          }
+        },
+        {
+          "facility": "Twoja Przychodnia PCM",
+          "status": "RECRUITING",
+          "city": "Poznan",
+          "zip": "60-324",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 52.40692,
+            "lon": 16.92993
+          }
+        },
+        {
+          "facility": "Prywatna Praktyka Lekarska Pawel Hrycaj",
+          "status": "RECRUITING",
+          "city": "Poznan",
+          "zip": "61-397",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 52.40692,
+            "lon": 16.92993
+          }
+        },
+        {
+          "facility": "Narodowy Instytut Geriatrii, Reumatologii i Rehabilitacji im. Prof. Dr hab. Med. Eleonory Reicher",
+          "status": "RECRUITING",
+          "city": "Warsaw",
+          "zip": "02-637",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 52.22977,
+            "lon": 21.01178
+          }
+        },
+        {
+          "facility": "ETG Warszawa - PPDS",
+          "status": "RECRUITING",
+          "city": "Warsaw",
+          "zip": "02-677",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 52.22977,
+            "lon": 21.01178
+          }
+        },
+        {
+          "facility": "FutureMeds - Targowek - PPDS",
+          "status": "RECRUITING",
+          "city": "Warsaw",
+          "zip": "03-291",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 52.22977,
+            "lon": 21.01178
+          }
+        },
+        {
+          "facility": "Uniwersytecki Szpital Kliniczny im. Jana Mikulicza Radeckiego we Wroclawiu - Borowska 213",
+          "status": "RECRUITING",
+          "city": "Wroclaw",
+          "zip": "50-556",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 51.10286,
+            "lon": 17.03006
+          }
+        },
+        {
+          "facility": "Pracownia Badan Klinicznych Salus - ul. Ołtaszyńska 92c/3",
+          "status": "RECRUITING",
+          "city": "Wroclaw",
+          "zip": "53-034",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 51.10286,
+            "lon": 17.03006
+          }
+        },
+        {
+          "facility": "FutureMeds - Wroclaw - PPDS",
+          "status": "RECRUITING",
+          "city": "Wroclaw",
+          "zip": "53-673",
+          "country": "Poland",
+          "geoPoint": {
+            "lat": 51.10286,
+            "lon": 17.03006
+          }
+        },
+        {
+          "facility": "ULS de Lisboa Ocidental, EPE - Hospital Egas Moniz",
+          "status": "RECRUITING",
+          "city": "Lisbon",
+          "state": "Lisbon District",
+          "zip": "1349-019",
+          "country": "Portugal",
+          "geoPoint": {
+            "lat": 38.72509,
+            "lon": -9.1498
+          }
+        },
+        {
+          "facility": "ULS de Santa Maria,EPE - Hospital de Santa Maria - PPDS",
+          "status": "RECRUITING",
+          "city": "Lisbon",
+          "state": "Lisbon District",
+          "zip": "1649-035",
+          "country": "Portugal",
+          "geoPoint": {
+            "lat": 38.72509,
+            "lon": -9.1498
+          }
+        },
+        {
+          "facility": "Hospital Conde de Bertiandos - Unidade Local de saúde do Alto Minho, EPE - Ponte de Lima",
+          "status": "RECRUITING",
+          "city": "Ponte de Lima",
+          "zip": "4990-150",
+          "country": "Portugal",
+          "geoPoint": {
+            "lat": 41.76719,
+            "lon": -8.58393
+          }
+        },
+        {
+          "facility": "ULS de Gaia/Espinho, EPE - Unidade I",
+          "status": "RECRUITING",
+          "city": "Vila Nova de Gaia",
+          "zip": "4434-502",
+          "country": "Portugal",
+          "geoPoint": {
+            "lat": 41.12401,
+            "lon": -8.61241
+          }
+        },
+        {
+          "facility": "Military Medical Academy",
+          "status": "RECRUITING",
+          "city": "Belgrade",
+          "state": "Belgrade",
+          "zip": "11000",
+          "country": "Serbia",
+          "geoPoint": {
+            "lat": 44.80401,
+            "lon": 20.46513
+          }
+        },
+        {
+          "facility": "Institute of Rheumatology - PPDS",
+          "status": "RECRUITING",
+          "city": "Belgrade",
+          "zip": "11000",
+          "country": "Serbia",
+          "geoPoint": {
+            "lat": 44.80401,
+            "lon": 20.46513
+          }
+        },
+        {
+          "facility": "Klinika za Alergologiju i Imunologiju",
+          "status": "RECRUITING",
+          "city": "Belgrade",
+          "zip": "112108",
+          "country": "Serbia",
+          "geoPoint": {
+            "lat": 44.80401,
+            "lon": 20.46513
+          }
+        },
+        {
+          "facility": "University Clinical Center Kragujevac",
+          "status": "RECRUITING",
+          "city": "Kragujevac",
+          "zip": "34000",
+          "country": "Serbia",
+          "geoPoint": {
+            "lat": 44.01667,
+            "lon": 20.91667
+          }
+        },
+        {
+          "facility": "Clinical Centre of Vojvodina",
+          "status": "RECRUITING",
+          "city": "Novi Sad",
+          "zip": "21000",
+          "country": "Serbia",
+          "geoPoint": {
+            "lat": 45.25167,
+            "lon": 19.83694
+          }
+        },
+        {
+          "facility": "Special Hospital For Rheumatic Diseases Novi Sad",
+          "status": "RECRUITING",
+          "city": "Novi Sad",
+          "zip": "21000",
+          "country": "Serbia",
+          "geoPoint": {
+            "lat": 45.25167,
+            "lon": 19.83694
+          }
+        },
+        {
+          "facility": "University Clinical Centre Maribor",
+          "status": "RECRUITING",
+          "city": "Maribor",
+          "zip": "2000",
+          "country": "Slovenia",
+          "geoPoint": {
+            "lat": 46.55583,
+            "lon": 15.64593
+          }
+        },
+        {
+          "facility": "The Catholic University of Korea, Seoul St. Mary's Hospital",
+          "status": "RECRUITING",
+          "city": "Seoul",
+          "state": "Seoul Teugbyeolsi",
+          "zip": "6591",
+          "country": "South Korea",
+          "geoPoint": {
+            "lat": 37.566,
+            "lon": 126.9784
+          }
+        },
+        {
+          "facility": "Fundacio Hospital de l'Esperit Sant",
+          "status": "RECRUITING",
+          "city": "Santa Coloma de Gramenet",
+          "state": "Barcelona",
+          "zip": "08923",
+          "country": "Spain",
+          "geoPoint": {
+            "lat": 41.45152,
+            "lon": 2.2081
+          }
+        },
+        {
+          "facility": "C.H. Regional Reina Sofia - PPDS",
+          "status": "RECRUITING",
+          "city": "Córdoba",
+          "state": "Córdoba",
+          "zip": "14004",
+          "country": "Spain",
+          "geoPoint": {
+            "lat": 37.89155,
+            "lon": -4.77275
+          }
+        },
+        {
+          "facility": "Hospital Universitario de Basurto",
+          "status": "RECRUITING",
+          "city": "Bilbao",
+          "state": "Vizcaya",
+          "zip": "48013",
+          "country": "Spain",
+          "geoPoint": {
+            "lat": 43.26271,
+            "lon": -2.92528
+          }
+        },
+        {
+          "facility": "Hospital Universitario Infanta Leonor",
+          "status": "RECRUITING",
+          "city": "Madrid",
+          "zip": "28031",
+          "country": "Spain",
+          "geoPoint": {
+            "lat": 40.4165,
+            "lon": -3.70256
+          }
+        },
+        {
+          "facility": "Hospital Universitario 12 de Octubre",
+          "status": "RECRUITING",
+          "city": "Madrid",
+          "zip": "28041",
+          "country": "Spain",
+          "geoPoint": {
+            "lat": 40.4165,
+            "lon": -3.70256
+          }
+        },
+        {
+          "facility": "Hospital Quironsalud Infanta Luisa",
+          "status": "RECRUITING",
+          "city": "Seville",
+          "zip": "41010",
+          "country": "Spain",
+          "geoPoint": {
+            "lat": 37.38283,
+            "lon": -5.97317
+          }
+        },
+        {
+          "facility": "Hospital Universitario de Valme",
+          "status": "RECRUITING",
+          "city": "Seville",
+          "zip": "41014",
+          "country": "Spain",
+          "geoPoint": {
+            "lat": 37.38283,
+            "lon": -5.97317
+          }
+        },
+        {
+          "facility": "Kaohsiung Medical University - Chung-Ho Memorial Hospital",
+          "status": "RECRUITING",
+          "city": "Kaohsiung City",
+          "zip": "80756",
+          "country": "Taiwan",
+          "geoPoint": {
+            "lat": 22.61626,
+            "lon": 120.31333
+          }
+        },
+        {
+          "facility": "Taichung Veterans General Hospital",
+          "status": "RECRUITING",
+          "city": "Taichung",
+          "zip": "40705",
+          "country": "Taiwan",
+          "geoPoint": {
+            "lat": 24.1469,
+            "lon": 120.6839
+          }
+        },
+        {
+          "facility": "Taipei Medical University Hospital - PPDS",
+          "status": "RECRUITING",
+          "city": "Taipei",
+          "zip": "11031",
+          "country": "Taiwan",
+          "geoPoint": {
+            "lat": 25.05306,
+            "lon": 121.52639
+          }
+        },
+        {
+          "facility": "Chang Gung Memorial Hospital, Linkou",
+          "status": "RECRUITING",
+          "city": "Taoyuan",
+          "zip": "33305",
+          "country": "Taiwan",
+          "geoPoint": {
+            "lat": 24.99368,
+            "lon": 121.29696
+          }
+        },
+        {
+          "facility": "Queen Alexandra Hospital",
+          "status": "RECRUITING",
+          "city": "Portsmouth",
+          "state": "Hampshire",
+          "zip": "PO6 3LY",
+          "country": "United Kingdom",
+          "geoPoint": {
+            "lat": 50.79899,
+            "lon": -1.09125
+          }
+        },
+        {
+          "facility": "Chapel Allerton Hospital - PPDS",
+          "status": "RECRUITING",
+          "city": "Leeds",
+          "zip": "LS7 4SA",
+          "country": "United Kingdom",
+          "geoPoint": {
+            "lat": 53.79648,
+            "lon": -1.54785
+          }
+        },
+        {
+          "facility": "Mile End Hospital - PPDS",
+          "status": "RECRUITING",
+          "city": "London",
+          "zip": "E1 4DG",
+          "country": "United Kingdom",
+          "geoPoint": {
+            "lat": 51.50853,
+            "lon": -0.12574
+          }
+        }
+      ]
+    },
+    "referencesModule": {
+      "seeAlsoLinks": [
+        {
+          "label": "AmgenTrials clinical trials website",
+          "url": "http://www.amgentrials.com"
+        }
+      ]
+    },
+    "ipdSharingStatementModule": {
+      "ipdSharing": "YES",
+      "description": "De-identified individual patient data for variables necessary to address the specific research question in an approved data sharing request.",
+      "infoTypes": [
+        "STUDY_PROTOCOL",
+        "SAP",
+        "ICF",
+        "CSR"
+      ],
+      "timeFrame": "Data sharing requests relating to this study will be considered beginning 18 months after the study has ended and either 1) the product and indication have been granted marketing authorization in both the US and Europe or 2) clinical development for the product and/or indication discontinues and the data will not be submitted to regulatory authorities. There is no end date for eligibility to submit a data sharing request for this study.",
+      "accessCriteria": "Qualified researchers may submit a request containing the research objectives, the Amgen product(s) and Amgen study/studies in scope, endpoints/outcomes of interest, statistical analysis plan, data requirements, publication plan, and qualifications of the researcher(s). In general, Amgen does not grant external requests for individual patient data for the purpose of re-evaluating safety and efficacy issues already addressed in the product labelling. Requests are reviewed by a committee of internal advisors. If not approved, a Data Sharing Independent Review Panel will arbitrate and make the final decision. Upon approval, information necessary to address the research question will be provided under the terms of a data sharing agreement. This may include anonymized individual patient data and/or available supporting documents, containing fragments of analysis code were provided in analysis specifications. Further details are available at the URL below.",
+      "url": "http://www.amgen.com/datasharing"
+    }
+  },
+  "derivedSection": {
+    "miscInfoModule": {
+      "versionHolder": "2026-12-09"
+    },
+    "conditionBrowseModule": {
+      "meshes": [
+        {
+          "id": "D012859",
+          "term": "Sjogren's Syndrome"
+        }
+      ],
+      "ancestors": [
+        {
+          "id": "D001172",
+          "term": "Arthritis, Rheumatoid"
+        },
+        {
+          "id": "D001168",
+          "term": "Arthritis"
+        },
+        {
+          "id": "D007592",
+          "term": "Joint Diseases"
+        },
+        {
+          "id": "D009140",
+          "term": "Musculoskeletal Diseases"
+        },
+        {
+          "id": "D012216",
+          "term": "Rheumatic Diseases"
+        },
+        {
+          "id": "D014987",
+          "term": "Xerostomia"
+        },
+        {
+          "id": "D012466",
+          "term": "Salivary Gland Diseases"
+        },
+        {
+          "id": "D009059",
+          "term": "Mouth Diseases"
+        },
+        {
+          "id": "D009057",
+          "term": "Stomatognathic Diseases"
+        },
+        {
+          "id": "D015352",
+          "term": "Dry Eye Syndromes"
+        },
+        {
+          "id": "D007766",
+          "term": "Lacrimal Apparatus Diseases"
+        },
+        {
+          "id": "D005128",
+          "term": "Eye Diseases"
+        },
+        {
+          "id": "D003240",
+          "term": "Connective Tissue Diseases"
+        },
+        {
+          "id": "D017437",
+          "term": "Skin and Connective Tissue Diseases"
+        },
+        {
+          "id": "D001327",
+          "term": "Autoimmune Diseases"
+        },
+        {
+          "id": "D007154",
+          "term": "Immune System Diseases"
+        }
+      ]
+    }
+  },
+  "hasResults": false
+}

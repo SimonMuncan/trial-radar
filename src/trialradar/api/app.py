@@ -10,7 +10,7 @@ from fastapi import FastAPI
 from trialradar.api.access_log import AccessLogMiddleware
 from trialradar.api.deps import init_dependencies
 from trialradar.api.errors import register_error_handlers
-from trialradar.api.routers import auth, health
+from trialradar.api.routers import admin_bundles, auth, bundles, health, topics
 
 
 def create_app() -> FastAPI:
@@ -24,4 +24,7 @@ def create_app() -> FastAPI:
     app.add_middleware(AccessLogMiddleware)
     app.include_router(health.router)
     app.include_router(auth.router)
+    app.include_router(topics.router)
+    app.include_router(bundles.router)
+    app.include_router(admin_bundles.router)
     return app

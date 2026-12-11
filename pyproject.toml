@@ -25,9 +25,10 @@ dev = [
     "mypy>=1.13",
     "pytest>=8.3",
     "pytest-asyncio>=0.24",
+    "pytest-randomly>=5.1.0",
     "requests>=2.32",
     "ruff>=0.8",
-    "types-boto3[cognito-idp]>=1.40",
+    "types-boto3[cognito-idp,sqs]>=1.40",
     "uvicorn[standard]>=0.32",
 ]
 
@@ -42,7 +43,10 @@ packages = ["src/trialradar"]
 testpaths = ["tests"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
-markers = ["integration: requires the local stack (make up)"]
+markers = [
+    "integration: requires the local stack (make up)",
+    "live: calls the public ClinicalTrials.gov API (needs internet)",
+]
 addopts = "-m 'not integration'"
 
 [tool.ruff]
@@ -91,6 +95,8 @@ forbidden_modules = [
 name = "Services and auth do not depend on web or Lambda entry points"
 type = "forbidden"
 source_modules = [
+    "trialradar.bundles",
+    "trialradar.topics",
     "trialradar.auth",
     "trialradar.ingest",
     "trialradar.summary",

@@ -8,9 +8,11 @@ import logging
 import uuid
 from collections.abc import AsyncIterator
 from dataclasses import dataclass
+from datetime import timedelta
 from functools import lru_cache
 from typing import Annotated
 
+import boto3
 from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -23,10 +25,13 @@ from trialradar.auth.tokens import (
     TokenValidator,
 )
 from trialradar.clients.cognito import CognitoIdentityProvider
-from trialradar.clients.ports import IdentityProvider
+from trialradar.clients.ingest_queue import SqsIngestQueue
+from trialradar.clients.ports import FollowPolicy, IdentityProvider
 from trialradar.config import get_settings
-from trialradar.db.session import session_scope
+from trialradar.db.session import get_session_factory, session_scope
+from trialradar.db.topics import SqlTopicRepository
 from trialradar.db.users import get_or_create_user
+from trialradar.topics.service import TopicService
 
 logger = logging.getLogger(__name__)
 
@@ -53,11 +58,33 @@ def _token_validator() -> TokenValidator:
     )
 
 
+@lru_cache
+def _topic_service() -> TopicService:
+    # The ingest queue: a follow that starts a first load sends its page 0.
+    settings = get_settings()
+    repository = SqlTopicRepository(
+        get_session_factory(),
+        lock_timeout=timedelta(seconds=settings.api_lock_timeout_seconds),
+        similarity_threshold=settings.search_similarity_threshold,
+    )
+    return TopicService(
+        repository,
+        SqsIngestQueue(boto3.client("sqs"), settings.ingest_queue_url),
+        FollowPolicy(
+            topic_max_studies=settings.topic_max_studies,
+            max_followed_topics=settings.max_followed_topics,
+            reload_after=timedelta(hours=settings.refollow_reload_after_hours),
+        ),
+        search_max_results=settings.search_max_results,
+    )
+
+
 def init_dependencies() -> None:
     """Build the adapters now, so missing settings stop the app at startup (uvicorn)
     or at Lambda init, instead of failing every request."""
     _cognito()
     _token_validator()
+    _topic_service()
 
 
 def get_identity_provider() -> IdentityProvider:
@@ -66,6 +93,10 @@ def get_identity_provider() -> IdentityProvider:
 
 def get_token_validator() -> TokenValidator:
     return _token_validator()
+
+
+def get_topic_service() -> TopicService:
+    return _topic_service()
 
 
 async def get_session() -> AsyncIterator[AsyncSession]:
@@ -138,3 +169,4 @@ async def require_admin(user: Annotated[CurrentUser, Depends(current_user)]) -> 
 
 AuthenticatedUser = Annotated[CurrentUser, Depends(current_user)]
 AdminUser = Annotated[CurrentUser, Depends(require_admin)]
+Topics = Annotated[TopicService, Depends(get_topic_service)]

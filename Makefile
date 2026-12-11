@@ -24,7 +24,7 @@ HOST_UID := $(shell id -u)
 HOST_GID := $(shell id -g)
 export FLOCI_IMAGE FLOCI_UI_IMAGE OLLAMA_IMAGE POSTGRES_IMAGE TOFU_IMAGE OLLAMA_MODEL OLLAMA_EMBED_MODEL HOST_UID HOST_GID
 
-.PHONY: help install dev test test-integration lint check migrate migration migrate-lambda admin image up up-llm up-ui down nuke logs infra infra-plan infra-destroy doctor pin wait uv-check
+.PHONY: help install dev test test-integration test-live lint check migrate migration migrate-lambda plan catalog dlq dlq-redrive quarantine quarantine-release version-noise admin image up up-llm up-ui down nuke logs infra infra-plan infra-destroy doctor pin wait uv-check
 
 help: ## List available commands
 	@grep -hE '^[a-z-]+:.*## ' $(firstword $(MAKEFILE_LIST)) | awk -F':.*## ' '{printf "  make %-18s %s\n", $$1, $$2}'
@@ -46,8 +46,11 @@ lint: uv-check ## Ruff, formatting, mypy and architecture contracts
 
 check: lint test ## Everything CI runs
 
-test-integration: uv-check ## Run integration tests against the local stack (make up, make infra)
-	$(UV) pytest -m integration
+test-integration: uv-check ## Run integration tests against the local stack (make up, make infra); no internet
+	$(UV) pytest -m "integration and not live"
+
+test-live: uv-check ## Run contract tests against the public ClinicalTrials.gov API (needs internet)
+	$(UV) pytest -m live
 
 migrate: uv-check ## Apply database migrations (alembic upgrade head)
 	$(UV) python -m trialradar.db.migrate upgrade
@@ -58,6 +61,29 @@ migration: uv-check ## Generate a migration from model changes: make migration M
 
 migrate-lambda: uv-check ## Run migrations through the migrate Lambda (as the deploy flow will)
 	@$(UV) python scripts/invoke_lambda.py $$($(TOFU) output -raw migrate_function_name 2>/dev/null)
+
+plan: uv-check ## Run the daily plan now (as the 06:00 UTC schedule does); harmless to repeat
+	@$(UV) python scripts/send_ingest_message.py "$$($(TOFU) output -raw ingest_queue_url 2>/dev/null)" plan_daily
+
+catalog: uv-check ## Start a catalog run (~616 pages; off by default locally, catalog_auto_start)
+	@$(UV) python scripts/send_ingest_message.py "$$($(TOFU) output -raw ingest_queue_url 2>/dev/null)" start_catalog
+
+QUEUE_URLS = "$$($(TOFU) output -raw ingest_dlq_url 2>/dev/null)" "$$($(TOFU) output -raw ingest_queue_url 2>/dev/null)"
+
+dlq: uv-check ## Show the ingest dead-letter queue: depth, kind and sync_run_id per message
+	@$(UV) python scripts/dlq.py peek $(QUEUE_URLS)
+
+dlq-redrive: uv-check ## Move every dead letter back to the ingest queue
+	@$(UV) python scripts/dlq.py redrive $(QUEUE_URLS)
+
+quarantine: uv-check ## List quarantined trials and topics no longer planned
+	@$(UV) python scripts/quarantine.py list
+
+quarantine-release: uv-check ## Release all, or one: make quarantine-release ID=NCT01234567 (or ID=D001172)
+	@$(UV) python scripts/quarantine.py release "$(ID)"
+
+version-noise: uv-check ## Count new versions that differ only in DERIVED references (NLM)
+	@$(UV) python scripts/version_noise.py
 
 admin: uv-check ## Add a user to the Cognito admin group: make admin EMAIL=you@example.com
 	@test -n "$(EMAIL)" || { echo 'Usage: make admin EMAIL=you@example.com'; exit 1; }

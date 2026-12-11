@@ -6,16 +6,10 @@ Gateway rejections have the body {"message": ...}; FastAPI answers {"detail": ..
 A gateway-shaped 401/403 therefore proves the Lambda was not invoked.
 """
 
-import contextlib
-import uuid
-from collections.abc import Iterator
 from pathlib import Path
 
-import boto3
 import pytest
 import requests
-
-from trialradar.config import get_settings
 
 pytestmark = pytest.mark.integration
 
@@ -34,12 +28,9 @@ def api_url() -> str:
 
 
 @pytest.fixture
-def email() -> Iterator[str]:
-    address = f"gateway-{uuid.uuid4().hex[:8]}@example.com"
-    yield address
-    cognito = boto3.client("cognito-idp")
-    with contextlib.suppress(cognito.exceptions.UserNotFoundException):
-        cognito.admin_delete_user(UserPoolId=get_settings().cognito_user_pool_id, Username=address)
+def email(deployed_email: str) -> str:
+    """Deleted afterwards, with its users row in the development database."""
+    return deployed_email
 
 
 def get(url: str, token: str | None = None) -> requests.Response:
@@ -106,3 +97,21 @@ def test_gateway_rejects_id_tokens_by_scope(api_url: str, email: str) -> None:
 
     assert response.status_code == 403
     assert response.json() == GATEWAY_FORBIDDEN
+
+
+def test_topics_and_bundles_through_the_gateway(api_url: str, email: str) -> None:
+    """Reads only: the deployed api Lambda builds its topic service (ingest
+    queue URL) and reaches the seeded topics and bundles. Following is covered
+    against the test database; here it would start real loads."""
+    post(f"{api_url}/auth/signup", {"email": email, "password": PASSWORD})
+    token = post(f"{api_url}/auth/login", {"email": email, "password": PASSWORD}).json()[
+        "access_token"
+    ]
+
+    search = get(f"{api_url}/topics?q=gout", token=token)
+    bundles = get(f"{api_url}/bundles", token=token)
+
+    assert search.status_code == 200, search.text
+    assert "D006073" in [topic["mesh_id"] for topic in search.json()]
+    assert bundles.status_code == 200, bundles.text
+    assert "rheumatology" in [bundle["slug"] for bundle in bundles.json()]

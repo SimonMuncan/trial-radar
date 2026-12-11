@@ -25,6 +25,8 @@ locals {
       TRIALRADAR_COGNITO_CLIENT_ID    = aws_cognito_user_pool_client.api.id
       TRIALRADAR_COGNITO_ISSUER       = local.cognito_issuer
       TRIALRADAR_COGNITO_AUTO_CONFIRM = tostring(var.cognito_auto_confirm)
+      # A follow that gives a topic its first follower sends its first load's page 0.
+      TRIALRADAR_INGEST_QUEUE_URL = aws_sqs_queue.ingest.url
     },
     # Floci's HTTPS certificate is self-signed; inside the network the keys are
     # fetched over plain HTTP. On AWS the URL is derived from the issuer.
@@ -47,7 +49,8 @@ resource "aws_cloudwatch_log_group" "migrate" {
   retention_in_days = 14
 }
 
-# --- api role: its own logs; AdminConfirmSignUp only when auto-confirm is on.
+# --- api role: its own logs; sending to the ingest queue (first loads started
+# --- by follows); AdminConfirmSignUp only when auto-confirm is on.
 # --- SignUp, ConfirmSignUp and InitiateAuth are public Cognito operations that
 # --- IAM does not govern (verified on Floci with enforcement on, as on AWS).
 
@@ -61,6 +64,12 @@ data "aws_iam_policy_document" "api" {
     sid       = "WriteOwnLogs"
     actions   = ["logs:CreateLogStream", "logs:PutLogEvents"]
     resources = ["${aws_cloudwatch_log_group.api.arn}:*"]
+  }
+
+  statement {
+    sid       = "StartFirstLoads"
+    actions   = ["sqs:SendMessage"]
+    resources = [aws_sqs_queue.ingest.arn]
   }
 
   # Local only. On AWS var.cognito_auto_confirm is false, so the role lacks this

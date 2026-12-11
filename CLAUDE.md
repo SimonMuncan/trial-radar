@@ -2,13 +2,13 @@
 
 Python mentorship project (3 weeks). TrialRadar tracks changes in public
 clinical trials from ClinicalTrials.gov and explains what they mean. Users follow
-a preset therapeutic area (rheumatology first), see an overview of its trials,
-ask an AI assistant about them in their own language, and build watchlists, with
-the assistant's help, that show only the significant changes relevant to them,
-each with a short AI explanation. One ingest pipeline per area is shared by all
-users; watchlists are a matching step at its end. Serverless on AWS Lambda with
-an authenticated API. Simon is the mentee; decisions are agreed with him before
-a new phase starts.
+MeSH topics (conditions) or curated bundles of them (rheumatology first), see a
+topic's trials, ask an AI assistant about them in their own language, and build
+watchlists, with the assistant's help, that show only the significant changes
+relevant to them, each with a short AI explanation. One ingest pipeline for all
+followed topics is shared by all users; watchlists are a matching step at its
+end. Serverless on AWS Lambda with an authenticated API. Simon is the mentee;
+decisions are agreed with him before a new phase starts.
 
 Read first:
 - `docs/task.md`: what the system must do (requirements only)
@@ -32,7 +32,11 @@ make up          # Floci + Postgres      | make up-llm: + Ollama with models
 make infra       # build image + OpenTofu apply against Floci; writes .env.local (incl. API_URL)
 make migrate     # Alembic upgrade from the host | make migrate-lambda: via the migrate Lambda
 make test-integration  # integration tests against the local stack (Floci, Postgres, gateway)
+make test-live   # contract tests against the public ClinicalTrials.gov API (needs internet)
 make doctor      # end-to-end smoke test of the local stack
+make plan        # run the daily ingest plan now | make catalog: start a catalog run
+make dlq         # ingest DLQ depth, kind and sync_run_id per message | make dlq-redrive
+make quarantine  # trials and topics ingest gave up on | make quarantine-release [ID=...]
 ```
 
 ## Architecture rules
@@ -67,8 +71,13 @@ make doctor      # end-to-end smoke test of the local stack
   the Cognito sub, emails, tokens, passwords, query strings or request bodies;
   a user appears only as `users.id`.
 - New behavior comes with unit tests; integration tests are marked `integration`
-  and run against the local stack.
+  and run against the local stack. Repository and service tests use a throwaway
+  database per session; tests through deployed Lambdas use the dev database and
+  delete only their own rows (`deployed_email`). A session check fails the run
+  if any dev table's row count changed.
 - `.env` holds only pinned image digests and is committed.
+- Migrations: a committed migration may be edited only while it is not pushed;
+  once pushed, every change is a new migration.
 
 ## Workflow
 
@@ -91,6 +100,7 @@ make doctor      # end-to-end smoke test of the local stack
   3. Embeddings and the assistant over an area.
   4. Watchlists via the assistant, matching and the feed.
   5. Stretch: weekly email digest, minimal frontend.
-- Next: phase 1 (plan agreed with Simon first).
-- `infra/main.tf` still holds the first-draft S3 → SQS baseline; it will be
-  replaced as real resources are added.
+- Phase 1 done (2026-12-10): MeSH topics and bundles instead of areas, the
+  topics/bundles/admin API, ingest as SQS page chains (first load, daily,
+  catalog, backfill runs) with the ingest Lambda and daily schedule.
+- Next: phase 2 (design agreed with Simon first).

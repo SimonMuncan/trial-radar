@@ -24,6 +24,7 @@ provider "aws" {
       lambda         = endpoints.value
       logs           = endpoints.value
       s3             = endpoints.value
+      scheduler      = endpoints.value
       secretsmanager = endpoints.value
       ses            = endpoints.value
       sqs            = endpoints.value

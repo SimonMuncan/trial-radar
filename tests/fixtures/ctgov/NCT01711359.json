@@ -1,0 +1,2063 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT01711359",
+      "orgStudyIdInfo": {
+        "id": "14062"
+      },
+      "secondaryIdInfos": [
+        {
+          "id": "I4V-MC-JADZ",
+          "type": "OTHER",
+          "domain": "Eli Lilly and Company"
+        }
+      ],
+      "organization": {
+        "fullName": "Eli Lilly and Company",
+        "class": "INDUSTRY"
+      },
+      "briefTitle": "A Study in Participants With Moderate to Severe Rheumatoid Arthritis",
+      "officialTitle": "A Randomized, Double-Blind, Active-Controlled, Phase 3 Study to Evaluate the Efficacy and Safety of Baricitinib (LY3009104) in Patients With Moderately to Severely Active Rheumatoid Arthritis Who Have Had Limited or No Treatment With Disease-Modifying Antirheumatic Drugs",
+      "acronym": "RA-BEGIN"
+    },
+    "statusModule": {
+      "statusVerifiedDate": "2019-09",
+      "overallStatus": "COMPLETED",
+      "expandedAccessInfo": {
+        "hasExpandedAccess": false
+      },
+      "startDateStruct": {
+        "date": "2012-11"
+      },
+      "primaryCompletionDateStruct": {
+        "date": "2015-02",
+        "type": "ACTUAL"
+      },
+      "completionDateStruct": {
+        "date": "2015-08",
+        "type": "ACTUAL"
+      },
+      "studyFirstSubmitDate": "2012-10-18",
+      "studyFirstSubmitQcDate": "2012-10-18",
+      "studyFirstPostDateStruct": {
+        "date": "2012-10-22",
+        "type": "ESTIMATED"
+      },
+      "resultsFirstSubmitDate": "2017-03-10",
+      "resultsFirstSubmitQcDate": "2017-07-14",
+      "resultsFirstPostDateStruct": {
+        "date": "2017-08-15",
+        "type": "ACTUAL"
+      },
+      "dispFirstSubmitDate": "2015-05-08",
+      "dispFirstSubmitQcDate": "2015-05-08",
+      "dispFirstPostDateStruct": {
+        "date": "2015-05-25",
+        "type": "ESTIMATED"
+      },
+      "lastUpdateSubmitDate": "2019-09-09",
+      "lastUpdatePostDateStruct": {
+        "date": "2019-09-19",
+        "type": "ACTUAL"
+      }
+    },
+    "sponsorCollaboratorsModule": {
+      "responsibleParty": {
+        "type": "SPONSOR"
+      },
+      "leadSponsor": {
+        "name": "Eli Lilly and Company",
+        "class": "INDUSTRY"
+      }
+    },
+    "oversightModule": {
+      "oversightHasDmc": true
+    },
+    "descriptionModule": {
+      "briefSummary": "The purpose of this study is to determine whether baricitinib therapy alone is noninferior to methotrexate (MTX) therapy alone in the treatment of moderate to severe active rheumatoid arthritis (RA) in those who have had limited or no treatment with MTX and are naive to other conventional or biologic disease-modifying antirheumatic drugs (DMARDs)."
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Rheumatoid Arthritis"
+      ]
+    },
+    "designModule": {
+      "studyType": "INTERVENTIONAL",
+      "phases": [
+        "PHASE3"
+      ],
+      "designInfo": {
+        "allocation": "RANDOMIZED",
+        "interventionModel": "PARALLEL",
+        "primaryPurpose": "TREATMENT",
+        "maskingInfo": {
+          "masking": "QUADRUPLE",
+          "whoMasked": [
+            "PARTICIPANT",
+            "CARE_PROVIDER",
+            "INVESTIGATOR",
+            "OUTCOMES_ASSESSOR"
+          ]
+        }
+      },
+      "enrollmentInfo": {
+        "count": 588,
+        "type": "ACTUAL"
+      }
+    },
+    "armsInterventionsModule": {
+      "armGroups": [
+        {
+          "label": "Baricitinib + MTX",
+          "type": "EXPERIMENTAL",
+          "description": "Baricitinib 4 milligram (mg) administered orally once daily through Week 52. Participants received methotrexate (MTX) orally once weekly with dose ranging from 10 to 20 mg per week through Week 52. Starting at Week 24, participants who were nonresponders were rescued with baricitinib 4 mg orally once daily and MTX orally once weekly.",
+          "interventionNames": [
+            "Drug: Baricitinib",
+            "Drug: Methotrexate",
+            "Drug: Folic Acid"
+          ]
+        },
+        {
+          "label": "Baricitinib",
+          "type": "EXPERIMENTAL",
+          "description": "Baricitinib 4 mg administered orally once daily through Week 52. Participants received MTX placebo orally once weekly through Week 52. Starting at Week 24, participants who were nonresponders were rescued with baricitinib 4 mg orally once daily and MTX orally once weekly.",
+          "interventionNames": [
+            "Drug: Baricitinib",
+            "Drug: MTX Placebo",
+            "Drug: Folic Acid"
+          ]
+        },
+        {
+          "label": "MTX",
+          "type": "ACTIVE_COMPARATOR",
+          "description": "MTX administered orally once weekly with dose ranging from 10 to 20 mg per week through Week 52. Participants also received baricitinib placebo orally once daily. Starting at Week 24, participants who were nonresponders were rescued with baricitinib 4 mg orally once daily and MTX orally once weekly.",
+          "interventionNames": [
+            "Drug: Methotrexate",
+            "Drug: Baricitinib Placebo",
+            "Drug: Folic Acid"
+          ]
+        }
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "Baricitinib",
+          "description": "Administered orally",
+          "armGroupLabels": [
+            "Baricitinib",
+            "Baricitinib + MTX"
+          ],
+          "otherNames": [
+            "LY3009104"
+          ]
+        },
+        {
+          "type": "DRUG",
+          "name": "Methotrexate",
+          "description": "Administered orally",
+          "armGroupLabels": [
+            "Baricitinib + MTX",
+            "MTX"
+          ]
+        },
+        {
+          "type": "DRUG",
+          "name": "Baricitinib Placebo",
+          "description": "Baricitinib placebo administered orally once daily.",
+          "armGroupLabels": [
+            "MTX"
+          ]
+        },
+        {
+          "type": "DRUG",
+          "name": "MTX Placebo",
+          "description": "MTX placebo administered orally once weekly.",
+          "armGroupLabels": [
+            "Baricitinib"
+          ]
+        },
+        {
+          "type": "DRUG",
+          "name": "Folic Acid",
+          "description": "Administered orally every day",
+          "armGroupLabels": [
+            "Baricitinib",
+            "Baricitinib + MTX",
+            "MTX"
+          ]
+        }
+      ]
+    },
+    "outcomesModule": {
+      "primaryOutcomes": [
+        {
+          "measure": "Percentage of Participants Achieving American College of Rheumatology 20% Improvement (ACR20)",
+          "description": "ACR20 Responder Index is a composite of clinical, laboratory, and functional measures in rheumatoid arthritis (RA). \"ACR20 Responder\" is a participant who has at least 20% improvement in both tender and swollen joint counts and in at least 3 of the following 5 criteria: Physician's Global Assessment of Disease Activity, Patient's Global Assessment of Disease Activity using visual analog scale (VAS), Health Assessment Questionnaire-Disability Index (HAQ-DI), pain due to arthritis, and high-sensitivity C-reactive protein (hsCRP). Participants with missing responses and participants who discontinued study or drug or were rescued before analysis time point were deemed non-responders.",
+          "timeFrame": "Week 24"
+        }
+      ],
+      "secondaryOutcomes": [
+        {
+          "measure": "Percentage of Participants Achieving American College of Rheumatology 20% Improvement (ACR20)",
+          "description": "ACR20 Responder Index is a composite of clinical, laboratory, and functional measures in rheumatoid arthritis (RA). \"ACR20 Responder\" is a participant who has at least 20% improvement in both tender and swollen joint counts and in at least 3 of the following 5 criteria: Physician's Global Assessment of Disease Activity, Patient's Global Assessment of Disease Activity using visual analog scale (VAS), Health Assessment Questionnaire-Disability Index (HAQ-DI), pain due to arthritis, and high-sensitivity C-reactive protein (hsCRP). Participants with missing responses and participants who discontinued study or drug or were rescued before analysis time point were deemed non-responders.",
+          "timeFrame": "Week 52"
+        },
+        {
+          "measure": "Change From Baseline in Health Assessment Questionnaire-Disability Index (HAQ-DI) Score",
+          "description": "HAQ-DI assesses the participant's self-perception on the degree of difficulty \\[0 (without any difficulty), 1 (with some difficulty), 2 (with much difficulty), and 3 (unable to do)\\] when dressing and grooming, arising, eating, walking, hygiene, reaching, gripping, and performing other daily activities. Scores for each functional area are averaged to calculate the HAQ-DI score, which ranges from 0 (no disability) to 3 (worst disability). A decrease in HAQ-DI score indicates an improvement in the participant's condition.",
+          "timeFrame": "Baseline, Week 24"
+        },
+        {
+          "measure": "Change From Baseline in the Disease Activity Score Based on a 28-Joint Count and High-sensitivity C-reactive Protein (DAS28-hsCRP)",
+          "description": "Disease Activity Score (DAS) modified to include 28 joint count (DAS28) consisted of a composite score of the following variables: tender joint count (TJC28), swollen joint count (SJC28), C-reactive protein (CRP) (milligrams per liter), and Patient's Global Assessment of Disease Activity. DAS28 was calculated using the following formula: DAS28-CRP=0.56\\*square root (sqrt)(TJC28)+0.28\\*sqrt(SJC28)+0.36\\*natural log(CRP+1)+0.014\\*Patient's Global VAS+0.96. Scores ranged 1.0-9.4, where lower scores indicated less disease activity.",
+          "timeFrame": "Baseline, Week 24"
+        },
+        {
+          "measure": "Change From Baseline in the Modified Total Sharp Score (mTSS)",
+          "description": "X-rays of the hands/wrists and feet were scored for structural progression as measured using the mTSS (van der Heijde 2000). This methodology quantified the extent of bone erosions and joint space narrowing for 44 and 42 joints, with higher scores representing greater damage.\n\nThe mTSS at a time point is the sum of the erosion (range from 0 to 280) and JSN (range from 0 to 168) scores, for a maximum score of 448.",
+          "timeFrame": "Baseline, Week 24"
+        },
+        {
+          "measure": "Percentage of Participants Who Achieved a Simplified Disease Activity Index (SDAI) Score ≤3.3",
+          "description": "SDAI is a tool for measurement of disease activity in RA that integrates TJC28, SJC28, acute phase response using C-reactive protein (milligrams per liter), Patient's Global Assessment of Disease Activity using VAS centimeters (cm), and Physician's Global Assessment of Disease Activity using VAS (cm). The SDAI is calculated by summing the values of the 5 components. Lower scores indicated less disease activity. An index-based definition of remission occurs with an SDAI score ≤3.3.",
+          "timeFrame": "Week 24"
+        },
+        {
+          "measure": "Percentage of Participants Achieving American College of Rheumatology 50% (ACR50) Response",
+          "description": "ACR50 Responder Index is composite of clinical, laboratory, and functional measures in RA. \"ACR50 Responder\" is a participant who has at least 50% improvement in both tender and swollen joint counts and in at least 3 of the following 5 criteria: Physician's Global Assessment of Disease Activity, Patient's Global Assessment of Disease Activity, HAQ-DI, pain due to arthritis, and hsCRP. Participants with missing responses and participants who discontinued study or drug or were rescued before analysis time point were deemed non-responders.",
+          "timeFrame": "Week 12, Week 24, Week 52"
+        },
+        {
+          "measure": "Percentage of Participants Achieving American College of Rheumatology 70% (ACR70) Response",
+          "description": "ACR70 Responder Index is composite of clinical, laboratory, and functional measures in RA. \"ACR70 Responder\" is a participant who has at least 70% improvement in both tender and swollen joint counts and in at least 3 of the following 5 criteria: Physician's Global Assessment of Disease Activity, Patient's Global Assessment of Disease Activity, HAQ-DI, pain due to arthritis, and hsCRP. Participants with missing responses and participants who discontinued study or drug or were rescued before analysis timepoint were deemed non-responders.",
+          "timeFrame": "Week 12, Week 24, Week 52"
+        },
+        {
+          "measure": "Change From Baseline in Clinical Disease Activity Index (CDAI) Score",
+          "description": "The CDAI is a tool for measurement of disease activity in RA that does not require a laboratory component and was scored by the investigative site. It integrates TJC28 (scored 0-28 with higher scores indicating higher disease activity), SJC28 (scored 0-28 with higher scores indicating higher disease activity), Patient's Global Assessment of Disease Activity (scored on a visual analogue scale from 0-10 cm with higher scores indicating higher disease activity), and Physician's Global Assessment of Disease Activity (scored on a visual analogue scale from 0-10 cm with higher scores indicating higher disease activity). The CDAI is calculated by summing the values of the 4 components. CDAI scores range from 0 to 76; lower scores indicated lower disease activity. A negative change from baseline indicates improvement in condition.",
+          "timeFrame": "Baseline, Week 24; Baseline, Week 52"
+        },
+        {
+          "measure": "Change From Baseline in Disease Activity Score 28-Erythrocyte Sedimentation Rate (DAS28-ESR)",
+          "description": "DAS28 consisted of a composite score of the following variables: tender joint count (TJC28), swollen joint count (SJC28), erythrocyte sedimentation rate (ESR) (millimeters per hour), and Patient's Global Assessment of Disease Activity. DAS28 was calculated using the following formula: DAS28-ESR=0.56\\*square root (sqrt)(TJC28)+0.28\\*sqrt(SJC28)+0.70\\*natural log(ESR)+0.014\\*Patient's Global VAS. Scores ranged 1.0-9.4, where lower scores indicated less disease activity.",
+          "timeFrame": "Baseline, Week 24; Baseline, Week 52"
+        },
+        {
+          "measure": "Percentage of Participants Achieving American College of Rheumatology/European League Against Rheumatism (ACR/EULAR) Remission",
+          "description": "The ACR/EULAR definitions of RA remission include a \"Boolean-based definition\". The Boolean-based definition of remission occurs when all 4 of the following criteria are met at the same visit: TJC28 ≤1, SJC28 ≤1, acute phase response using C-reactive protein (milligrams per deciliter) ≤1, Patient's Global Assessment of Disease Activity using VAS (cm) ≤1.",
+          "timeFrame": "Week 12, Week 24, Week 52"
+        },
+        {
+          "measure": "Change From Baseline in Joint Space Narrowing and Bone Erosion Scores",
+          "description": "X-rays of the hands/wrists and feet were assessed for joint space narrowing (JSN) and bone erosions. Assessment of JSN for each hand (15 joints per hand) and foot (6 joints per foot), including subluxation, is scored from 0 to 4, with 0 indicating no (normal) JSN and 4 indicating complete loss of joint space, bony ankylosis or luxation. JSN scores ranged from 0-168. A score of 0 would indicate no change and higher scores represent a worsening of joint space narrowing. The bone erosion score is a summary of erosion severity in 32 joints of the hands and 12 joints of the feet. Each joint is scored according to the surface area involved from 0 to 5 for hand joints and 0 to 10 for the foot joints, with 0 indicating no erosion and the highest score (5 for the hand and 10 for the foot) indicating extensive loss of bone from more than one half of the articulating bone. Erosion scores ranged from 0 (no erosion) to 280 (high erosion).",
+          "timeFrame": "Baseline, Week 24; Baseline, Week 52"
+        },
+        {
+          "measure": "Change From Baseline in Duration of Morning Joint Stiffness",
+          "description": "Participants reported the duration of their morning joint stiffness (MJS) in hours and minutes. The participants were asked about their duration of morning joint stiffness on the day prior to the study visit to capture actual symptoms, since the participant may have had an atypical morning routine on the day of the study visit. If morning joint stiffness duration was longer than 12 hours (720 minutes), it was truncated to 720 minutes for statistical presentations and analyses. A decrease in duration of morning joint stiffness indicated an improvement in the participant's condition.",
+          "timeFrame": "Baseline, Week 52"
+        },
+        {
+          "measure": "Change From Baseline in Worst Tiredness Numeric Rating Scale (NRS)",
+          "description": "Participants rated their tiredness by selecting a number from 0 to 10 that best described their worst tiredness during the last 24 hours, where 0 represents \"no tiredness\" and 10 represents \"as bad as you can imagine\".",
+          "timeFrame": "Baseline, Week 24; Baseline Week 52"
+        },
+        {
+          "measure": "Change From Baseline in Worst Joint Pain Numeric Rating Scale (NRS)",
+          "description": "Participants rated their joint pain by selecting a number from 0 to 10 that best described their worst joint pain during the last 24 hours, where 0 represents \"no pain\" and 10 represents \"pain as bad as you can imagine\".",
+          "timeFrame": "Baseline, Week 24; Baseline Week 52"
+        },
+        {
+          "measure": "Change From Baseline in Mental Component Score (MCS) and Physical Component Score (PCS) of the Medical Outcomes Study 36-Item Short Form Health Survey Version 2 Acute (SF-36v2 Acute)",
+          "description": "The SF-36 is a health-related survey that assesses participant's quality of life and consists of 36 questions covering 8 health domains: physical functioning, bodily pain, role limitations due to physical problems and emotional problems, general health, mental health, social functioning, vitality, and 2 component scores (MCS and PCS). MCS consisted of social functioning, vitality, mental health, and role-emotional scales. PCS consisted of physical functioning, bodily pain, role-physical, and general health scales. Each domain is scored by summing the individual items and transforming the scores into a 0 to 100 scale with higher scores indicating better health status or functioning.",
+          "timeFrame": "Baseline, Week 24; Baseline Week 52"
+        },
+        {
+          "measure": "Change From Baseline in European Quality of Life-5 Dimensions-5 Level (EQ-5D-5L) Scores",
+          "description": "European Quality of Life-5 Dimensions-5 Level (EQ-5D-5L) is a standardized measure of health status of the participant. One component consists of a descriptive system of the respondent's health comprised of the following 5 participant-reported dimensions: mobility, self-care, usual activities, pain/discomfort, and anxiety/depression. Each dimension has 5 levels: no problems, slight problems, moderate problems, severe problems, and extreme problems. The responses are used to derive the health state index scores using the United Kingdom (UK) algorithm, with scores ranging from -0.594 to 1, and the United States (US) algorithm, with scores ranging from -0.109 to 1. A higher score indicates better health state.",
+          "timeFrame": "Baseline, Week 24; Baseline Week 52"
+        },
+        {
+          "measure": "Change From Baseline in European Quality of Life-5 Dimensions-5 Level (EQ-5D-5L) Scores (Self-Perceived Health)",
+          "description": "A second component of the EQ-5D-5L is a self-perceived health score which is assessed using a VAS that ranges from 0 to 100 millimeter (mm), where 0 indicates the worst health you can imagine and 100 indicates the best health you can imagine.",
+          "timeFrame": "Baseline, Week 24; Baseline Week 52"
+        },
+        {
+          "measure": "Change From Baseline in Functional Assessment of Chronic Illness Therapy-Fatigue (FACIT-F) Scores",
+          "description": "The Functional Assessment of Chronic Illness Therapy-Fatigue (FACIT-F) Scale is a13-item, symptom-specific questionnaire that specifically assesses the participant's self-reported severity of fatigue and its impact upon daily activities and functioning. The FACIT-F uses a numeric rating scale of 0 (\"Not at all\") to 4 (\"Very much\") for each item to assess fatigue and its impact in the past 7 days. Total scores range from 0 to 52, with higher scores indicating less fatigue.",
+          "timeFrame": "Baseline, Week 24; Baseline Week 52"
+        },
+        {
+          "measure": "Change From Baseline in Work Productivity and Activity Impairment-Rheumatoid Arthritis (WPAI-RA) Scores",
+          "description": "The Work Productivity and Activity Impairment-Rheumatoid Arthritis (WPAI-RA) questionnaire was developed to measure the effect of general health and symptom severity on work productivity and regular activities in the 7 days prior to the visit. It contains 6 items covering overall work productivity (health), overall work productivity (symptom), impairment of regular activities (health), and impairment of regular activities (symptom). Scores are calculated as impairment percentages. The WPAI-RA yields four types of scores: Absenteeism (work time missed), Presenteeism (impairment at work), Work productivity loss (overall work impairment), and Activity impairment.",
+          "timeFrame": "Baseline, Week 24; Baseline Week 52"
+        },
+        {
+          "measure": "Population Pharmacokinetics (PK): Peak Concentration at Steady State (Cmax,ss) of Baricitinib",
+          "timeFrame": "Week 0: 15 and 60 minutes postdose; Week 4: 2 to 4 hours post-dose; Week 8: 4 to 6 hours post-dose; Week 12; Week 24; Week 32; Pre-dose"
+        },
+        {
+          "measure": "Population PK: Area Under the Concentration Versus Time Curve at a Dosing Interval at Steady State (AUCtau,ss) of Baricitinib",
+          "timeFrame": "Week 0: 15 and 60 minutes postdose; Week 4: 2 to 4 hours post-dose; Week 8: 4 to 6 hours post-dose; Week 12; Week 24; Week 32; Pre-dose"
+        }
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n* Have a diagnosis of adult-onset rheumatoid arthritis (RA) as defined by American College of Rheumatology/ European League Against Rheumatism (ACR/EULAR) 2010 Criteria for the Classification of RA\n* Have documented history of positive rheumatoid factor and/or cyclic citrullinated peptide (CCP) antibody test\n* Have moderately to severely active RA defined as the presence of at least 6/68 tender joints and at least 6/66 swollen joints\n* Have a C-reactive protein (CRP) or high-sensitivity C-reactive protein (hsCRP) measurement ≥1.2 times the upper limit of normal (ULN)\n* Have had limited or no treatment with methotrexate (MTX)\n\nExclusion Criteria:\n\n* Have received conventional disease-modifying antirheumatic drugs (DMARDs) other than MTX (eg, gold salts, cyclosporine, leflunomide, azathioprine, hydroxychloroquine, sulfasalazine or any other immunosuppressives)\n* Are currently receiving corticosteroids at doses \\>10 mg per day of prednisone (or equivalent) or have been receiving an unstable dosing regimen of corticosteroids within 2 weeks of study entry or within 6 weeks of planned randomization\n* Have started treatment with non-steroidal anti-inflammatory drugs (NSAIDs) or have been receiving an unstable dosing regimen of NSAIDs within 2 weeks of study entry or within 6 weeks of planned randomization\n* Have started a new physiotherapy treatment for RA in the 2 weeks prior to study entry\n* Have ever received any biologic DMARD\n* Have received interferon therapy within 4 weeks prior to study entry or are anticipated to require interferon therapy during the study\n* Have received any parenteral corticosteroid administered by intramuscular or intravenous (IV) injection within 2 weeks prior to study entry or within 6 weeks prior to planned randomization or are anticipated to require a parenteral injection of corticosteroids during the study\n* Have had 3 or more joints injected with intraarticular corticosteroids or hyaluronic acid within 2 weeks prior to study entry or within 6 weeks prior to planned randomization\n* Have active fibromyalgia that, in the investigator's opinion, would make it difficult to appropriately assess RA activity for the purposes of this study\n* Have a diagnosis of any systemic inflammatory condition other than RA, such as, but not limited to, juvenile chronic arthritis, spondyloarthropathy, Crohn's disease, ulcerative colitis, psoriatic arthritis, active vasculitis, or gout (Participants with secondary Sjogren's syndrome are not excluded.)\n* Have a diagnosis of Felty's syndrome\n* Have had any major surgery within 8 weeks of study entry or will require major surgery during the study that, in the opinion of the investigator in consultation with Lilly or its designee, would pose an unacceptable risk to the participant\n* Have experienced any of the following within 12 weeks of study entry: myocardial infarction, unstable ischemic heart disease, stroke, or New York Heart Association Stage IV heart failure\n* Have a history or presence of cardiovascular, respiratory, hepatic, gastrointestinal, endocrine, hematological, neurological, or neuropsychiatric disorders or any other serious and/or unstable illness that, in the opinion of the investigator, could constitute a risk when taking investigational product or could interfere with the interpretation of data\n* Are largely or wholly incapacitated permitting little or no self care, such as, being bedridden or confined to a wheelchair\n* Have an estimated Glomerular Filtration Rate (eGFR) based on the most recent available serum creatinine using the Modification of Diet in Renal Disease (MDRD) method of \\<40 milliliter per minute per 1.73 m\\^2 (mL/min/1.73 m\\^2)\n* Have a history of chronic liver disease with the most recent available aspartate aminotransferase (AST) or alanine aminotransferase (ALT) \\>1.5 times the ULN or the most recent available total bilirubin ≥1.5 times the ULN\n* Have a history of, lymphoproliferative disease; or have signs or symptoms suggestive of possible lymphoproliferative disease, including lymphadenopathy or splenomegaly; or have active primary or recurrent malignant disease; or have been in remission from clinically significant malignancy for \\<5 years\n* Have been exposed to a live vaccine within 12 weeks prior to planned randomization or are expected to need/receive a live vaccine during the course of the study (with the exception of herpes zoster vaccination)\n* Have a current or recent clinically serious viral, bacterial, fungal, or parasitic infection\n* Have had symptomatic herpes zoster infection within 12 weeks prior to study entry\n* Have a history of disseminated/complicated herpes zoster (eg, multidermatomal involvement, ophthalmic zoster, central nervous system involvement, postherpetic neuralgia)\n* Are immunocompromised and, in the opinion of the investigator, are at an unacceptable risk for participating in the study\n* Have a history of active hepatitis B virus (HBV), hepatitis C virus (HCV), or human immunodeficiency virus (HIV)\n* Have screening laboratory test values, including thyroid-stimulating hormone (TSH), outside the reference range for the population or investigative site that, in the opinion of the investigator, pose an unacceptable risk for the participant's participation in the study\n* Have screening electrocardiogram (ECG) abnormalities that, in the opinion of the investigator or the sponsor, are clinically significant and indicate an unacceptable risk for the participant's participation in the study\n* Have symptomatic herpes simplex at the time of study enrollment\n* Have evidence of active or latent tuberculosis (TB)",
+      "healthyVolunteers": false,
+      "sex": "ALL",
+      "minimumAge": "18 Years",
+      "stdAges": [
+        "ADULT",
+        "OLDER_ADULT"
+      ]
+    },
+    "contactsLocationsModule": {
+      "overallOfficials": [
+        {
+          "name": "Call 1-877-CTLILLY (1-877-285-4559) or 1-317-615-4559 Mon - Fri 9 AM - 5 PM Eastern time (UTC/GMT - 5 hours, EST)",
+          "affiliation": "Eli Lilly and Company",
+          "role": "STUDY_DIRECTOR"
+        }
+      ],
+      "locations": [
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Glendale",
+          "state": "Arizona",
+          "zip": "85304",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 33.53865,
+            "lon": -112.18599
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Mesa",
+          "state": "Arizona",
+          "zip": "85202",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 33.42227,
+            "lon": -111.82264
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Peoria",
+          "state": "Arizona",
+          "zip": "85381",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 33.5806,
+            "lon": -112.23738
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Phoenix",
+          "state": "Arizona",
+          "zip": "85037",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 33.44838,
+            "lon": -112.07404
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "El Cajon",
+          "state": "California",
+          "zip": "92020",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 32.79477,
+            "lon": -116.96253
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Lakewood",
+          "state": "California",
+          "zip": "90712",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 33.85363,
+            "lon": -118.13396
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Palm Desert",
+          "state": "California",
+          "zip": "92260",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 33.72255,
+            "lon": -116.37697
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Tustin",
+          "state": "California",
+          "zip": "92780",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 33.74585,
+            "lon": -117.82617
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Upland",
+          "state": "California",
+          "zip": "91786",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 34.09751,
+            "lon": -117.64839
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Boulder",
+          "state": "Colorado",
+          "zip": "80304",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 40.01499,
+            "lon": -105.27055
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Trumbull",
+          "state": "Connecticut",
+          "zip": "06611",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 41.24287,
+            "lon": -73.20067
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Lewes",
+          "state": "Delaware",
+          "zip": "19958",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 38.77456,
+            "lon": -75.13935
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Boynton Beach",
+          "state": "Florida",
+          "zip": "33472",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 26.52535,
+            "lon": -80.06643
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Naples",
+          "state": "Florida",
+          "zip": "34102",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 26.14234,
+            "lon": -81.79596
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Orlando",
+          "state": "Florida",
+          "zip": "32806",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 28.53834,
+            "lon": -81.37924
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Palm Harbor",
+          "state": "Florida",
+          "zip": "34684",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 28.07807,
+            "lon": -82.76371
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Plantation",
+          "state": "Florida",
+          "zip": "33324",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 26.13421,
+            "lon": -80.23184
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Tampa",
+          "state": "Florida",
+          "zip": "33614",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 27.94752,
+            "lon": -82.45843
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Venice",
+          "state": "Florida",
+          "zip": "34292",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 27.09978,
+            "lon": -82.45426
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Vernon Hills",
+          "state": "Illinois",
+          "zip": "60061",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 42.21947,
+            "lon": -87.97952
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Indianapolis",
+          "state": "Indiana",
+          "zip": "46260",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 39.76838,
+            "lon": -86.15804
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Cumberland",
+          "state": "Maryland",
+          "zip": "21502",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 39.65287,
+            "lon": -78.76252
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Grand Rapids",
+          "state": "Michigan",
+          "zip": "49546",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 42.96336,
+            "lon": -85.66809
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Lansing",
+          "state": "Michigan",
+          "zip": "48910",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 42.73253,
+            "lon": -84.55553
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Flowood",
+          "state": "Mississippi",
+          "zip": "39232",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 32.30959,
+            "lon": -90.13898
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "St Louis",
+          "state": "Missouri",
+          "zip": "63141",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 38.62727,
+            "lon": -90.19789
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Freehold",
+          "state": "New Jersey",
+          "zip": "07728",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 40.26011,
+            "lon": -74.27376
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Toms River",
+          "state": "New Jersey",
+          "zip": "08755",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 39.95373,
+            "lon": -74.19792
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Albuquerque",
+          "state": "New Mexico",
+          "zip": "87102",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 35.08449,
+            "lon": -106.65114
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Hartsdale",
+          "state": "New York",
+          "zip": "10530",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 41.01899,
+            "lon": -73.79819
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Middleburg Heights",
+          "state": "Ohio",
+          "zip": "44130",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 41.36144,
+            "lon": -81.81291
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Oklahoma City",
+          "state": "Oklahoma",
+          "zip": "73103",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 35.46756,
+            "lon": -97.51643
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Tulsa",
+          "state": "Oklahoma",
+          "zip": "74135",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 36.15398,
+            "lon": -95.99277
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Portland",
+          "state": "Oregon",
+          "zip": "97239",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 45.52345,
+            "lon": -122.67621
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Duncansville",
+          "state": "Pennsylvania",
+          "zip": "16635",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 40.42341,
+            "lon": -78.4339
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Wyomissing",
+          "state": "Pennsylvania",
+          "zip": "19610",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 40.32954,
+            "lon": -75.96521
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Jackson",
+          "state": "Tennessee",
+          "zip": "38305",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 35.61452,
+            "lon": -88.81395
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Dallas",
+          "state": "Texas",
+          "zip": "75231",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 32.78306,
+            "lon": -96.80667
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Grapevine",
+          "state": "Texas",
+          "zip": "76051",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 32.93429,
+            "lon": -97.07807
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Houston",
+          "state": "Texas",
+          "zip": "77084",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 29.76328,
+            "lon": -95.36327
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Lubbock",
+          "state": "Texas",
+          "zip": "79424",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 33.57786,
+            "lon": -101.85517
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Nassau Bay",
+          "state": "Texas",
+          "zip": "77058",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 29.54468,
+            "lon": -95.09104
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Chesapeake",
+          "state": "Virginia",
+          "zip": "23320",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 36.81904,
+            "lon": -76.27494
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Kennewick",
+          "state": "Washington",
+          "zip": "99336",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 46.21125,
+            "lon": -119.13723
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Vancouver",
+          "state": "Washington",
+          "zip": "98664",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 45.63873,
+            "lon": -122.66149
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Clarksburg",
+          "state": "West Virginia",
+          "zip": "26301",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 39.28065,
+            "lon": -80.34453
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Franklin",
+          "state": "Wisconsin",
+          "zip": "53132",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 42.88863,
+            "lon": -88.03842
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Buenos Aires",
+          "zip": "C1128AAF",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -34.61315,
+            "lon": -58.37723
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Caba",
+          "zip": "C1440AAD",
+          "country": "Argentina"
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Córdoba",
+          "zip": "5000",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -31.40648,
+            "lon": -64.18853
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "La Plata",
+          "zip": "B1902COS",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -34.92126,
+            "lon": -57.95442
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Mar del Plata",
+          "zip": "B7600FZN",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -38.00042,
+            "lon": -57.5562
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Quilmes",
+          "zip": "1878",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -34.72065,
+            "lon": -58.25454
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Rosario",
+          "zip": "2000",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -32.94682,
+            "lon": -60.63932
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "San Fernando",
+          "zip": "1646",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -34.44104,
+            "lon": -58.56279
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "San Juan",
+          "zip": "5400",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -31.53726,
+            "lon": -68.52568
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "San Miguel de Tucumán",
+          "zip": "4000",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -26.81601,
+            "lon": -65.21051
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "San Miguel de Tucumán",
+          "zip": "T4000AXL",
+          "country": "Argentina",
+          "geoPoint": {
+            "lat": -26.81601,
+            "lon": -65.21051
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Vienna",
+          "zip": "1100",
+          "country": "Austria",
+          "geoPoint": {
+            "lat": 48.20849,
+            "lon": 16.37208
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Brussels",
+          "zip": "1200",
+          "country": "Belgium",
+          "geoPoint": {
+            "lat": 50.85045,
+            "lon": 4.34878
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Genk",
+          "zip": "3600",
+          "country": "Belgium",
+          "geoPoint": {
+            "lat": 50.965,
+            "lon": 5.50082
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Ghent",
+          "zip": "9000",
+          "country": "Belgium",
+          "geoPoint": {
+            "lat": 51.05,
+            "lon": 3.71667
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Liège",
+          "zip": "4000",
+          "country": "Belgium",
+          "geoPoint": {
+            "lat": 50.63373,
+            "lon": 5.56749
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Mons",
+          "zip": "7000",
+          "country": "Belgium",
+          "geoPoint": {
+            "lat": 50.45413,
+            "lon": 3.95229
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Curitiba",
+          "zip": "80030-110",
+          "country": "Brazil",
+          "geoPoint": {
+            "lat": -25.42778,
+            "lon": -49.27306
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Goiânia",
+          "zip": "74110-120",
+          "country": "Brazil",
+          "geoPoint": {
+            "lat": -16.67861,
+            "lon": -49.25389
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "São Paulo",
+          "zip": "04266-010",
+          "country": "Brazil",
+          "geoPoint": {
+            "lat": -23.5475,
+            "lon": -46.63611
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Edmonton",
+          "state": "Alberta",
+          "zip": "T5M 0H4",
+          "country": "Canada",
+          "geoPoint": {
+            "lat": 53.55014,
+            "lon": -113.46871
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Victoria",
+          "state": "British Columbia",
+          "zip": "V8V 3P9",
+          "country": "Canada",
+          "geoPoint": {
+            "lat": 48.4359,
+            "lon": -123.35155
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Winnipeg",
+          "state": "Manitoba",
+          "zip": "R3A 1M3",
+          "country": "Canada",
+          "geoPoint": {
+            "lat": 49.8844,
+            "lon": -97.14704
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Kitchener",
+          "state": "Ontario",
+          "zip": "N2M 5N6",
+          "country": "Canada",
+          "geoPoint": {
+            "lat": 43.42537,
+            "lon": -80.5112
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Ottawa",
+          "state": "Ontario",
+          "zip": "K1H 1A2",
+          "country": "Canada",
+          "geoPoint": {
+            "lat": 45.41117,
+            "lon": -75.69812
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Saint Catherines",
+          "state": "Ontario",
+          "zip": "L2N 7E4",
+          "country": "Canada"
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Trois-Rivières",
+          "state": "Quebec",
+          "zip": "G8Z 1Y2",
+          "country": "Canada",
+          "geoPoint": {
+            "lat": 46.34515,
+            "lon": -72.5477
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Saskatoon",
+          "state": "Saskatchewan",
+          "zip": "S7K 0H6",
+          "country": "Canada",
+          "geoPoint": {
+            "lat": 52.13238,
+            "lon": -106.66892
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Bad Nauheim",
+          "zip": "61231",
+          "country": "Germany",
+          "geoPoint": {
+            "lat": 50.36463,
+            "lon": 8.73859
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Bayreuth",
+          "zip": "95444",
+          "country": "Germany",
+          "geoPoint": {
+            "lat": 49.94782,
+            "lon": 11.57893
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Berlin",
+          "zip": "13125",
+          "country": "Germany",
+          "geoPoint": {
+            "lat": 52.52437,
+            "lon": 13.41053
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Gommern",
+          "zip": "39245",
+          "country": "Germany",
+          "geoPoint": {
+            "lat": 52.07391,
+            "lon": 11.82297
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Hamburg",
+          "zip": "22081",
+          "country": "Germany",
+          "geoPoint": {
+            "lat": 53.55073,
+            "lon": 9.99302
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Munich",
+          "zip": "80336",
+          "country": "Germany",
+          "geoPoint": {
+            "lat": 48.13743,
+            "lon": 11.57549
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Ampelokipoi",
+          "zip": "11527",
+          "country": "Greece",
+          "geoPoint": {
+            "lat": 37.75809,
+            "lon": 20.87248
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Heraklion",
+          "zip": "71110",
+          "country": "Greece",
+          "geoPoint": {
+            "lat": 35.32787,
+            "lon": 25.14341
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Kifissia",
+          "zip": "14561",
+          "country": "Greece",
+          "geoPoint": {
+            "lat": 38.07438,
+            "lon": 23.81106
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Larissa",
+          "zip": "41221",
+          "country": "Greece",
+          "geoPoint": {
+            "lat": 39.62847,
+            "lon": 22.42112
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Ahmedabad",
+          "zip": "532004",
+          "country": "India",
+          "geoPoint": {
+            "lat": 23.02579,
+            "lon": 72.58727
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Attavar, Mangalore",
+          "zip": "575001",
+          "country": "India",
+          "geoPoint": {
+            "lat": 12.91723,
+            "lon": 74.85603
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Bangalore",
+          "zip": "560 054",
+          "country": "India",
+          "geoPoint": {
+            "lat": 12.97194,
+            "lon": 77.59369
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Belagavi",
+          "zip": "590 010",
+          "country": "India",
+          "geoPoint": {
+            "lat": 15.85212,
+            "lon": 74.50447
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Hyderabaad",
+          "zip": "500072",
+          "country": "India"
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Jaipur",
+          "zip": "302006",
+          "country": "India",
+          "geoPoint": {
+            "lat": 26.91962,
+            "lon": 75.78781
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Kolkata",
+          "zip": "700 020",
+          "country": "India",
+          "geoPoint": {
+            "lat": 22.56263,
+            "lon": 88.36304
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Lucknow",
+          "zip": "226 014",
+          "country": "India",
+          "geoPoint": {
+            "lat": 26.83928,
+            "lon": 80.92313
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Mumbai",
+          "zip": "400053",
+          "country": "India",
+          "geoPoint": {
+            "lat": 19.07283,
+            "lon": 72.88261
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "New Delhi",
+          "zip": "110 076",
+          "country": "India",
+          "geoPoint": {
+            "lat": 28.62137,
+            "lon": 77.2148
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Florence",
+          "zip": "50139",
+          "country": "Italy",
+          "geoPoint": {
+            "lat": 43.77925,
+            "lon": 11.24626
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Genova",
+          "zip": "16132",
+          "country": "Italy",
+          "geoPoint": {
+            "lat": 45.21604,
+            "lon": 11.87211
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Milan",
+          "zip": "20157",
+          "country": "Italy",
+          "geoPoint": {
+            "lat": 42.78235,
+            "lon": 12.59836
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Monza",
+          "zip": "20900",
+          "country": "Italy",
+          "geoPoint": {
+            "lat": 45.58005,
+            "lon": 9.27246
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Torino",
+          "zip": "10154",
+          "country": "Italy",
+          "geoPoint": {
+            "lat": 44.88856,
+            "lon": 11.99138
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Valeggio sul Mincio",
+          "zip": "37067",
+          "country": "Italy",
+          "geoPoint": {
+            "lat": 45.35333,
+            "lon": 10.73635
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Aichi",
+          "zip": "466-8560",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 32.51879,
+            "lon": 130.62158
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Chiba",
+          "zip": "284-0003",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 35.6,
+            "lon": 140.11667
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Fukuoka",
+          "zip": "807-8556",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 33.6,
+            "lon": 130.41667
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Hiroshima",
+          "zip": "733-0032",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 34.4,
+            "lon": 132.45
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Hokkaido",
+          "zip": "063-0811",
+          "country": "Japan"
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Hyōgo",
+          "zip": "665-0827",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 43.36667,
+            "lon": 144.43333
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Ibaraki",
+          "zip": "316-0015",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 34.81641,
+            "lon": 135.56828
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Japan",
+          "zip": "275-8580",
+          "country": "Japan"
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Kagawa",
+          "zip": "761-0793",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 34.06667,
+            "lon": 131.03333
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Kagoshima",
+          "zip": "899-5117",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 31.56667,
+            "lon": 130.55
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Kanagawa",
+          "zip": "236-0004",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 37.58333,
+            "lon": 139.91667
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Kumamoto",
+          "zip": "861-1196",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 32.80589,
+            "lon": 130.69181
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Mie",
+          "zip": "510-0016",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 32.96667,
+            "lon": 131.58333
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Nagano",
+          "zip": "380-8582",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 36.65,
+            "lon": 138.18333
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Nagasaki",
+          "zip": "857-1195",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 32.75,
+            "lon": 129.88333
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Niigata",
+          "zip": "940-2085",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 37.92259,
+            "lon": 139.04125
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Numakunai",
+          "zip": "020-0015",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 39.96667,
+            "lon": 141.21667
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Okayama",
+          "zip": "700-8607",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 34.65,
+            "lon": 133.93333
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Okinawa",
+          "zip": "901-0243",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 26.33583,
+            "lon": 127.80139
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Saitama",
+          "zip": "359-1111",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 35.90807,
+            "lon": 139.65657
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Shizuoka",
+          "zip": "430-8558",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 34.98333,
+            "lon": 138.38333
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Tokyo",
+          "zip": "160-8582",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 35.6895,
+            "lon": 139.69171
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Toyama",
+          "zip": "933-0874",
+          "country": "Japan",
+          "geoPoint": {
+            "lat": 36.7,
+            "lon": 137.21667
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Guadalajara",
+          "zip": "44620",
+          "country": "Mexico",
+          "geoPoint": {
+            "lat": 20.67738,
+            "lon": -103.34749
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Monterrey",
+          "zip": "64040",
+          "country": "Mexico",
+          "geoPoint": {
+            "lat": 25.68435,
+            "lon": -100.31721
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "San Luis Potosí City",
+          "zip": "78213",
+          "country": "Mexico",
+          "geoPoint": {
+            "lat": 22.15234,
+            "lon": -100.97135
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Lisbon",
+          "zip": "1050",
+          "country": "Portugal",
+          "geoPoint": {
+            "lat": 38.72509,
+            "lon": -9.1498
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Porto",
+          "zip": "4200-319",
+          "country": "Portugal",
+          "geoPoint": {
+            "lat": 41.1485,
+            "lon": -8.61097
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Caguas",
+          "zip": "00725",
+          "country": "Puerto Rico",
+          "geoPoint": {
+            "lat": 18.23412,
+            "lon": -66.0485
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Carolina",
+          "zip": "00983",
+          "country": "Puerto Rico",
+          "geoPoint": {
+            "lat": 18.38078,
+            "lon": -65.95739
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "San German",
+          "zip": "00683",
+          "country": "Puerto Rico",
+          "geoPoint": {
+            "lat": 18.08163,
+            "lon": -67.0449
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "San Juan",
+          "zip": "00927",
+          "country": "Puerto Rico",
+          "geoPoint": {
+            "lat": 18.46633,
+            "lon": -66.10572
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Santurce",
+          "zip": "00909",
+          "country": "Puerto Rico",
+          "geoPoint": {
+            "lat": 18.19523,
+            "lon": -67.14018
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Moscow",
+          "zip": "115522",
+          "country": "Russia",
+          "geoPoint": {
+            "lat": 55.75204,
+            "lon": 37.61781
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Ryazan",
+          "zip": "390026",
+          "country": "Russia",
+          "geoPoint": {
+            "lat": 54.62696,
+            "lon": 39.70415
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Ulyanovsk",
+          "zip": "432063",
+          "country": "Russia",
+          "geoPoint": {
+            "lat": 54.32824,
+            "lon": 48.38657
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Yaroslavl",
+          "zip": "150003",
+          "country": "Russia",
+          "geoPoint": {
+            "lat": 57.62987,
+            "lon": 39.87368
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Bloemfontein",
+          "zip": "9301",
+          "country": "South Africa",
+          "geoPoint": {
+            "lat": -29.12107,
+            "lon": 26.214
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Durban",
+          "zip": "4092",
+          "country": "South Africa",
+          "geoPoint": {
+            "lat": -29.8579,
+            "lon": 31.0292
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Greenacres",
+          "zip": "6057",
+          "country": "South Africa",
+          "geoPoint": {
+            "lat": -33.95161,
+            "lon": 25.58112
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Somerset West",
+          "zip": "7135",
+          "country": "South Africa",
+          "geoPoint": {
+            "lat": -34.08401,
+            "lon": 18.82113
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Stellenbosch",
+          "zip": "7600",
+          "country": "South Africa",
+          "geoPoint": {
+            "lat": -33.93462,
+            "lon": 18.86676
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Daejeon",
+          "zip": "301-721",
+          "country": "South Korea",
+          "geoPoint": {
+            "lat": 36.35022,
+            "lon": 127.3848
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Incheon",
+          "zip": "405-760",
+          "country": "South Korea",
+          "geoPoint": {
+            "lat": 37.45646,
+            "lon": 126.70515
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Seoul",
+          "zip": "134-727",
+          "country": "South Korea",
+          "geoPoint": {
+            "lat": 37.566,
+            "lon": 126.9784
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Gothenburg",
+          "zip": "SE 413 45",
+          "country": "Sweden",
+          "geoPoint": {
+            "lat": 57.70716,
+            "lon": 11.96679
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Huddinge",
+          "zip": "141 87",
+          "country": "Sweden",
+          "geoPoint": {
+            "lat": 59.23705,
+            "lon": 17.98192
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Malmö",
+          "zip": "SE-20502",
+          "country": "Sweden",
+          "geoPoint": {
+            "lat": 55.60587,
+            "lon": 13.00073
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Cambridge",
+          "state": "Cambridgeshire",
+          "zip": "CB2 0QQ",
+          "country": "United Kingdom",
+          "geoPoint": {
+            "lat": 52.2,
+            "lon": 0.11667
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "London",
+          "state": "Greater London",
+          "zip": "SE1 9RT",
+          "country": "United Kingdom",
+          "geoPoint": {
+            "lat": 51.50853,
+            "lon": -0.12574
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Basingstoke",
+          "state": "Hampshire",
+          "zip": "RG24 9NA",
+          "country": "United Kingdom",
+          "geoPoint": {
+            "lat": 51.26249,
+            "lon": -1.08708
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "Southampton",
+          "state": "Hants",
+          "zip": "SO16 6YD",
+          "country": "United Kingdom",
+          "geoPoint": {
+            "lat": 50.90395,
+            "lon": -1.40428
+          }
+        },
+        {
+          "facility": "For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.",
+          "city": "North Shields",
+          "state": "Tyneside",
+          "zip": "NE29 8NH",
+          "country": "United Kingdom",
+          "geoPoint": {
+            "lat": 55.01646,
+            "lon": -1.44925
+          }
+        }
+      ]
+    },
+    "referencesModule": {
+      "references": [
+        {
+          "pmid": "37015757",
+          "type": "DERIVED",
+          "citation": "Landewe R, Sun L, Chen YF, Daojun M, van der Heijde D. Robust analyses for radiographic progression in rheumatoid arthritis. RMD Open. 2023 Apr;9(2):e002543. doi: 10.1136/rmdopen-2022-002543."
+        },
+        {
+          "pmid": "35264432",
+          "type": "DERIVED",
+          "citation": "Taylor PC, Alten R, Alvaro Gracia JM, Kaneko Y, Walls C, Quebe A, Jia B, Bello N, Terres JR, Fleischmann R. Achieving pain control in early rheumatoid arthritis with baricitinib monotherapy or in combination with methotrexate versus methotrexate monotherapy. RMD Open. 2022 Mar;8(1):e001994. doi: 10.1136/rmdopen-2021-001994."
+        },
+        {
+          "pmid": "34706874",
+          "type": "DERIVED",
+          "citation": "Taylor PC, Takeuchi T, Burmester GR, Durez P, Smolen JS, Deberdt W, Issa M, Terres JR, Bello N, Winthrop KL. Safety of baricitinib for the treatment of rheumatoid arthritis over a median of 4.6 and up to 9.3 years of treatment: final results from long-term extension study and integrated database. Ann Rheum Dis. 2022 Mar;81(3):335-343. doi: 10.1136/annrheumdis-2021-221276. Epub 2021 Oct 27."
+        },
+        {
+          "pmid": "34526397",
+          "type": "DERIVED",
+          "citation": "van der Heijde D, Kartman CE, Xie L, Beattie S, Schlichting D, Mo D, Durez P, Tanaka Y, Fleischmann R. Radiographic Progression of Structural Joint Damage Over 5 Years of Baricitinib Treatment in Patients With Rheumatoid Arthritis: Results From RA-BEYOND. J Rheumatol. 2022 Feb;49(2):133-141. doi: 10.3899/jrheum.210346. Epub 2021 Sep 15."
+        },
+        {
+          "pmid": "32414425",
+          "type": "DERIVED",
+          "citation": "Emery P, Tanaka Y, Cardillo T, Schlichting D, Rooney T, Beattie S, Helt C, Smolen JS. Temporary interruption of baricitinib: characterization of interruptions and effect on clinical outcomes in patients with rheumatoid arthritis. Arthritis Res Ther. 2020 May 15;22(1):115. doi: 10.1186/s13075-020-02199-8."
+        },
+        {
+          "pmid": "31233281",
+          "type": "DERIVED",
+          "citation": "Fleischmann R, Takeuchi T, Schiff M, Schlichting D, Xie L, Issa M, Stoykov I, Lisse J, Martinez-Osuna P, Rooney T, Zerbini CAF. Efficacy and Safety of Long-Term Baricitinib With and Without Methotrexate for the Treatment of Rheumatoid Arthritis: Experience With Baricitinib Monotherapy Continuation or After Switching From Methotrexate Monotherapy or Baricitinib Plus Methotrexate. Arthritis Care Res (Hoboken). 2020 Aug;72(8):1112-1121. doi: 10.1002/acr.24007."
+        },
+        {
+          "pmid": "30219772",
+          "type": "DERIVED",
+          "citation": "Smolen JS, Genovese MC, Takeuchi T, Hyslop DL, Macias WL, Rooney T, Chen L, Dickson CL, Riddle Camp J, Cardillo TE, Ishii T, Winthrop KL. Safety Profile of Baricitinib in Patients with Active Rheumatoid Arthritis with over 2 Years Median Time in Treatment. J Rheumatol. 2019 Jan;46(1):7-18. doi: 10.3899/jrheum.171361. Epub 2018 Sep 15."
+        },
+        {
+          "pmid": "29463520",
+          "type": "DERIVED",
+          "citation": "Taylor PC, Kremer JM, Emery P, Zuckerman SH, Ruotolo G, Zhong J, Chen L, Witt S, Saifan C, Kurzawa M, Otvos JD, Connelly MA, Macias WL, Schlichting DE, Rooney TP, de Bono S, McInnes IB. Lipid profile and effect of statin treatment in pooled phase II and phase III baricitinib studies. Ann Rheum Dis. 2018 Jul;77(7):988-995. doi: 10.1136/annrheumdis-2017-212461. Epub 2018 Feb 20."
+        },
+        {
+          "pmid": "28923098",
+          "type": "DERIVED",
+          "citation": "Schiff M, Takeuchi T, Fleischmann R, Gaich CL, DeLozier AM, Schlichting D, Kuo WL, Won JE, Carmack T, Rooney T, Durez P, Shaikh S, Hidalgo RP, van Vollenhoven R, Zerbini CAF. Patient-reported outcomes of baricitinib in patients with rheumatoid arthritis and no or limited prior disease-modifying antirheumatic drug treatment. Arthritis Res Ther. 2017 Sep 18;19(1):208. doi: 10.1186/s13075-017-1410-1."
+        },
+        {
+          "pmid": "27723271",
+          "type": "DERIVED",
+          "citation": "Fleischmann R, Schiff M, van der Heijde D, Ramos-Remus C, Spindler A, Stanislav M, Zerbini CA, Gurbuz S, Dickson C, de Bono S, Schlichting D, Beattie S, Kuo WL, Rooney T, Macias W, Takeuchi T. Baricitinib, Methotrexate, or Combination in Patients With Rheumatoid Arthritis and No or Limited Prior Disease-Modifying Antirheumatic Drug Treatment. Arthritis Rheumatol. 2017 Mar;69(3):506-517. doi: 10.1002/art.39953."
+        }
+      ]
+    },
+    "ipdSharingStatementModule": {
+      "ipdSharing": "YES",
+      "description": "Anonymized individual patient level data will be provided in a secure access environment upon approval of a research proposal and a signed data sharing agreement.",
+      "infoTypes": [
+        "STUDY_PROTOCOL",
+        "SAP",
+        "CSR"
+      ],
+      "timeFrame": "Data are available 6 months after the primary publication and approval of the indication studied in the US and EU, whichever is later. Data will be indefinitely available for requesting.",
+      "accessCriteria": "A research proposal must be approved by an independent review panel and researchers must sign a data sharing agreement.",
+      "url": "https://vivli.org/"
+    }
+  },
+  "derivedSection": {
+    "miscInfoModule": {
+      "versionHolder": "2026-12-09"
+    },
+    "conditionBrowseModule": {
+      "meshes": [
+        {
+          "id": "D001172",
+          "term": "Arthritis, Rheumatoid"
+        }
+      ],
+      "ancestors": [
+        {
+          "id": "D001168",
+          "term": "Arthritis"
+        },
+        {
+          "id": "D007592",
+          "term": "Joint Diseases"
+        },
+        {
+          "id": "D009140",
+          "term": "Musculoskeletal Diseases"
+        },
+        {
+          "id": "D012216",
+          "term": "Rheumatic Diseases"
+        },
+        {
+          "id": "D003240",
+          "term": "Connective Tissue Diseases"
+        },
+        {
+          "id": "D017437",
+          "term": "Skin and Connective Tissue Diseases"
+        },
+        {
+          "id": "D001327",
+          "term": "Autoimmune Diseases"
+        },
+        {
+          "id": "D007154",
+          "term": "Immune System Diseases"
+        }
+      ]
+    },
+    "interventionBrowseModule": {
+      "meshes": [
+        {
+          "id": "C000596027",
+          "term": "baricitinib"
+        },
+        {
+          "id": "D008727",
+          "term": "Methotrexate"
+        },
+        {
+          "id": "D005492",
+          "term": "Folic Acid"
+        }
+      ],
+      "ancestors": [
+        {
+          "id": "D000630",
+          "term": "Aminopterin"
+        },
+        {
+          "id": "D011622",
+          "term": "Pterins"
+        },
+        {
+          "id": "D011621",
+          "term": "Pteridines"
+        },
+        {
+          "id": "D006574",
+          "term": "Heterocyclic Compounds, 2-Ring"
+        },
+        {
+          "id": "D000072471",
+          "term": "Heterocyclic Compounds, Fused-Ring"
+        },
+        {
+          "id": "D006571",
+          "term": "Heterocyclic Compounds"
+        }
+      ]
+    }
+  },
+  "hasResults": true
+}
