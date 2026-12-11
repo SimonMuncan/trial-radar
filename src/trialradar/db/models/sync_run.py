@@ -3,6 +3,7 @@ from datetime import datetime
 from typing import Any
 
 from sqlalchemy import (
+    Boolean,
     CheckConstraint,
     DateTime,
     ForeignKey,
@@ -76,3 +77,13 @@ class SyncRun(Base):
     fetched: Mapped[int] = mapped_column(Integer, server_default=text("0"))
     new_versions: Mapped[int] = mapped_column(Integer, server_default=text("0"))
     error: Mapped[str | None] = mapped_column(Text)
+    # Times the daily plan resumed it as stale (no saved page for
+    # sync_stale_after_seconds); a stale run already resumed sync_max_attempts
+    # times is failed instead. Covers timeouts, crashes and lost messages.
+    resumes: Mapped[int] = mapped_column(Integer, server_default=text("0"))
+    # A daily run that found a gap too long for its page budget: it fetched
+    # nothing and asked for reloads of every followed topic instead.
+    fallback: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
+    # A backfill's IDs that earlier failed backfills held: {nct_id: attempts},
+    # only those above 0. A failed backfill puts its IDs back with attempts + 1.
+    backfill_attempts: Mapped[dict[str, int] | None] = mapped_column(JSONB)

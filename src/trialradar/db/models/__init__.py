@@ -16,6 +16,7 @@ from trialradar.db.models.bundle_topic import BundleTopic
 from trialradar.db.models.catalog_topic import CatalogTopic
 from trialradar.db.models.followed_topics import followed_topics
 from trialradar.db.models.pending_fetch import PendingFetch
+from trialradar.db.models.quarantined_trial import QuarantinedTrial
 from trialradar.db.models.sync_run import SyncRun
 from trialradar.db.models.sync_run_trial import SyncRunTrial
 from trialradar.db.models.topic import Topic
@@ -33,6 +34,7 @@ __all__ = [
     "BundleTopic",
     "CatalogTopic",
     "PendingFetch",
+    "QuarantinedTrial",
     "SyncRun",
     "SyncRunTrial",
     "Topic",

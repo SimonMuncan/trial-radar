@@ -44,10 +44,12 @@ TRIALS = {
 
 DISTINCT_TRIALS = {**TRIALS, "tables": TRIALS["tables"] | {"sync_run_trials"}}
 
-HEAD = {
+CATALOG = {
     **DISTINCT_TRIALS,
     "tables": DISTINCT_TRIALS["tables"] | {"catalog_topics", "pending_fetch"},
 }
+
+HEAD = {**CATALOG, "tables": CATALOG["tables"] | {"quarantined_trials"}}
 
 USERS_ONLY = {
     "tables": {"users"},

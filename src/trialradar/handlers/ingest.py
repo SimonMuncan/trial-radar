@@ -58,6 +58,7 @@ def limits(settings: Settings) -> IngestLimits:
             "catalog": settings.sync_max_pages_catalog,
             "backfill": settings.sync_max_pages_backfill,
         },
+        page_size=settings.ctgov_page_size,
     )
 
 
@@ -75,7 +76,7 @@ async def build_service(settings: Settings) -> AsyncIterator[IngestService]:
         queue = SqsIngestQueue(boto3.client("sqs"), settings.ingest_queue_url)
         yield IngestService(
             source,
-            SqlSyncRepository(get_session_factory()),
+            SqlSyncRepository(get_session_factory(), max_attempts=settings.sync_max_attempts),
             queue,
             limits(settings),
             catalog_auto_start=settings.catalog_auto_start,

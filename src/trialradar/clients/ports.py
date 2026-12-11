@@ -111,6 +111,18 @@ class SyncRun:
     total_count: int | None
     fetched: int
     new_versions: int
+    # Times the daily plan resumed it as stale.
+    resumes: int = 0
+
+
+@dataclass(frozen=True, slots=True)
+class StaleRuns:
+    """What the daily plan found stale."""
+
+    # Claimed for resuming from their checkpoint.
+    resumed: list[SyncRun]
+    # Already resumed the maximum number of times: failed instead.
+    failed: list[SyncRun]
 
 
 class KeepRule(enum.Enum):
@@ -139,6 +151,8 @@ class SavePageResult:
     new_versions: int = 0
     # Fetched but not stored (KeepRule.FOLLOWED_OR_TRACKED).
     skipped: int = 0
+    # Not stored: quarantined by this page (they failed to store) or before.
+    quarantined: int = 0
     # Set when this was the last page: the run finished in the same transaction.
     finished: FinishedRun | None = None
 
@@ -202,7 +216,20 @@ class SyncRepository(Protocol):
         running and at `page_seq`; otherwise write nothing. Without a next page
         token this is the last page and the run finishes in the same
         transaction (see finish_run), so a run never sits at a checkpoint whose
-        missing token could be mistaken for "start from the first page"."""
+        missing token could be mistaken for "start from the first page".
+
+        Quarantined trials are skipped. If storing the page raises a data or
+        integrity error, it is stored trial by trial instead, each in its own
+        savepoint: a trial that fails is quarantined (and logged), the rest is
+        stored. Any other error fails the page."""
+        ...
+
+    async def fall_back_to_reloads(self, run_id: uuid.UUID, total_count: int | None) -> int | None:
+        """A daily run at page 0 whose gap exceeds its page budget: request a
+        reload of every followed topic (reload_requested_at) and finish the run
+        as succeeded with its fallback flag and the reported total_count,
+        fetching nothing, so the watermark moves on. Returns the number of
+        topics, or None if the run was not a daily run running at page 0."""
         ...
 
     async def save_catalog_page(
@@ -246,9 +273,11 @@ class SyncRepository(Protocol):
         ...
 
     async def fail_run(self, run_id: uuid.UUID, error: str, *, at_page: int | None = None) -> bool:
-        """Mark a running run failed with its error; a backfill's IDs go back to
-        pending_fetch in the same transaction. With `at_page`, only if the run
-        is still at that page. False if nothing was failed."""
+        """Mark a running run failed with its error, in one transaction with:
+        a backfill's IDs going back to pending_fetch with attempts + 1 (those
+        reaching the maximum go to quarantined_trials instead); a first load's
+        topic counting one more consecutive load failure. With `at_page`, only
+        if the run is still at that page. False if nothing was failed."""
         ...
 
     async def daily_watermark(self) -> datetime | None:
@@ -259,14 +288,17 @@ class SyncRepository(Protocol):
     async def followed_topic_ids(self) -> frozenset[str]: ...
 
     async def topics_to_load(self) -> list[str]:
-        """Followed topics never loaded (loaded_at IS NULL) with no running run."""
+        """Followed topics with no running run that were never loaded or had a
+        reload requested since their last load, unless their consecutive load
+        failures reached the maximum."""
         ...
 
-    async def claim_stale_runs(self, stale_before: datetime) -> list[SyncRun]:
-        """Running runs whose heartbeat is older than `stale_before`, claimed for
-        resuming: their heartbeat is set to now in the same statement, so two
-        planners never resume the same run and a new start does not take it
-        over."""
+    async def claim_stale_runs(self, stale_before: datetime) -> StaleRuns:
+        """Running runs whose heartbeat is older than `stale_before`. Those
+        already resumed the maximum number of times are failed (as fail_run);
+        the others are claimed for resuming: their heartbeat is set to now and
+        their resumes counted in the same statement, so two planners never
+        resume the same run and a new start does not take it over."""
         ...
 
 

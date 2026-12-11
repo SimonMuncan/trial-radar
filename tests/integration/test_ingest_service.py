@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from sqlalchemy import insert, select, text
+from sqlalchemy import insert, select, text, update
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from trialradar.clients.ports import PageTask, TrialPage, TrialQuery
@@ -228,3 +228,47 @@ async def running_runs(factory: Factory) -> list[str]:
             select(SyncRun.kind, SyncRun.topic_id).where(SyncRun.status == "running")
         )
         return sorted(f"{kind}:{topic}" if topic else kind for kind, topic in rows)
+
+
+async def test_a_long_daily_gap_falls_back_to_reloads_that_run(factory: Factory) -> None:
+    """Weeks without a successful daily run: page 0 reports more studies than
+    the daily budget, so the run fetches nothing, the followed topic reloads
+    page by page, and the watermark moves on."""
+    await add_succeeded(factory, "catalog", None, datetime.now(UTC))  # not due
+    await add_succeeded(factory, "daily", None, datetime(2026, 9, 1, 6, tzinfo=UTC))
+    async with factory() as session:
+        user_id = await session.scalar(insert(User).values(cognito_sub="sub-1").returning(User.id))
+        await session.execute(insert(UserTopic).values(user_id=user_id, mesh_id=RA))
+        await session.execute(update(Topic).values(loaded_at=datetime(2026, 8, 1, tzinfo=UTC)))
+        await session.commit()
+    budget = LIMITS.max_pages["daily"] * LIMITS.page_size
+    source = ScriptedSource(
+        TrialPage([study("NCT01711359")], next_page_token="t1", total_count=budget + 1),
+        TrialPage([study("NCT01711359")], next_page_token="r1", total_count=2),
+        TrialPage([study("NCT00650767")], next_page_token=None, total_count=None),
+    )
+    queue = ListQueue()
+    repo = SqlSyncRepository(factory)
+    service = IngestService(source, repo, queue, LIMITS)
+
+    plan = await service.plan_daily()
+    assert (plan.first_loads, plan.daily_started) == (0, True)
+    outcomes = []
+    while queue.sent:
+        outcomes.append(await service.handle_page(queue.sent.pop(0)))
+
+    assert outcomes == [PageOutcome.FINISHED, PageOutcome.STORED, PageOutcome.FINISHED]
+    async with factory() as session:
+        daily = await session.scalar(
+            select(SyncRun)
+            .where(SyncRun.kind == "daily", SyncRun.status == "succeeded")
+            .order_by(SyncRun.started_at.desc())
+        )
+        topic = await session.get(Topic, RA)
+        stored = list(await session.scalars(select(Trial.nct_id).order_by(Trial.nct_id)))
+    assert daily is not None and daily.fallback and daily.fetched == 0
+    assert topic is not None and topic.loaded_at is not None
+    assert topic.reload_requested_at is not None and topic.loaded_at > topic.reload_requested_at
+    assert stored == ["NCT00650767", "NCT01711359"]
+    assert await repo.daily_watermark() == daily.started_at
+    assert await repo.topics_to_load() == []

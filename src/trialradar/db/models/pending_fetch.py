@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Literal
 
-from sqlalchemy import CheckConstraint, DateTime, String, func
+from sqlalchemy import CheckConstraint, DateTime, Integer, String, func, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from trialradar.db.models.base import Base
@@ -25,3 +25,6 @@ class PendingFetch(Base):
     nct_id: Mapped[str] = mapped_column(String(11), primary_key=True)
     reason: Mapped[Literal["missing", "drift"]] = mapped_column(String(8))
     found_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    # Failed backfills that held this ID; at sync_max_attempts it moves to
+    # quarantined_trials instead of coming back here.
+    attempts: Mapped[int] = mapped_column(Integer, server_default=text("0"))

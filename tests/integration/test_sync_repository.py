@@ -4,6 +4,7 @@ topics and the concurrency rules (see db/sync.py)."""
 import asyncio
 import copy
 import json
+import logging
 import uuid
 from collections.abc import AsyncIterator
 from datetime import UTC, date, datetime, timedelta
@@ -583,12 +584,14 @@ async def test_stale_runs_are_claimed_once_by_moving_their_heartbeat(
 
     cutoff = datetime.now(UTC) - timedelta(hours=1)
 
-    stale = await repo.claim_stale_runs(cutoff)
+    stale = (await repo.claim_stale_runs(cutoff)).resumed
 
     assert [run.id for run in stale] == [old]
     assert fresh not in {run.id for run in stale}
     assert stale[0].heartbeat_at > cutoff, "claimed: heartbeat moved to now"
-    assert await repo.claim_stale_runs(cutoff) == [], "a second planner finds nothing"
+    assert stale[0].resumes == 1
+    again = await repo.claim_stale_runs(cutoff)
+    assert (again.resumed, again.failed) == ([], []), "a second planner finds nothing"
     with pytest.raises(SyncAlreadyRunning):
         await repo.start_run("first_load", GOUT, TrialQuery(mesh_id=GOUT), cutoff)
     async with session_factory() as session:
@@ -678,3 +681,127 @@ async def test_a_failed_or_taken_over_run_forgets_its_trials(
 
     assert await seen_rows(session_factory, failed) == 0
     assert await seen_rows(session_factory, stale) == 0
+
+
+# Giving up
+
+
+async def age(factory: Factory, run_id: uuid.UUID) -> None:
+    """The run's page timed out again: no heartbeat since long ago."""
+    async with factory() as session:
+        await session.execute(
+            update(SyncRun).where(SyncRun.id == run_id).values(heartbeat_at=FAR_PAST)
+        )
+        await session.commit()
+
+
+async def load_failures(factory: Factory, mesh_id: str) -> int:
+    async with factory() as session:
+        return (
+            await session.scalar(select(Topic.load_failures).where(Topic.mesh_id == mesh_id)) or 0
+        )
+
+
+async def test_a_stale_run_resumed_three_times_is_failed_the_fourth_time(
+    repo: SqlSyncRepository, session_factory: Factory
+) -> None:
+    run_id = await first_load(repo, RA)
+    cutoff = datetime.now(UTC) - timedelta(hours=1)
+
+    claims = []
+    for _ in range(4):
+        await age(session_factory, run_id)
+        claims.append(await repo.claim_stale_runs(cutoff))
+
+    assert [len(c.resumed) for c in claims] == [1, 1, 1, 0]
+    assert [r.resumes for c in claims[:3] for r in c.resumed] == [1, 2, 3]
+    assert [r.id for r in claims[3].failed] == [run_id]
+    run = await repo.get_run(run_id)
+    assert run is not None and run.status == "failed"
+    async with session_factory() as session:
+        error = await session.scalar(select(SyncRun.error).where(SyncRun.id == run_id))
+    assert error is not None and error.startswith("stale again after 3 resumes")
+    assert await load_failures(session_factory, RA) == 1, "a failed first load counts"
+
+
+async def test_a_topic_whose_first_load_failed_three_times_is_no_longer_planned(
+    repo: SqlSyncRepository, session_factory: Factory, caplog: pytest.LogCaptureFixture
+) -> None:
+    await follow(session_factory, RA)
+
+    with caplog.at_level(logging.ERROR, "trialradar.db.sync"):
+        for attempt in range(1, 4):
+            assert await repo.topics_to_load() == [RA], f"planned before failure {attempt}"
+            assert await repo.fail_run(await first_load(repo, RA), "HTTP 400: broken")
+
+    assert await load_failures(session_factory, RA) == 3
+    assert await repo.topics_to_load() == []
+    (record,) = caplog.records
+    assert record.getMessage() == (
+        "Topic no longer planned: its first load failed too often in a row"
+    )
+    assert record.mesh_id == RA  # type: ignore[attr-defined]
+
+
+async def test_a_successful_first_load_resets_the_failures(
+    repo: SqlSyncRepository, session_factory: Factory
+) -> None:
+    assert await repo.fail_run(await first_load(repo, RA), "boom")
+    assert await repo.fail_run(await first_load(repo, RA), "boom")
+
+    await repo.finish_run(await first_load(repo, RA))
+
+    assert await load_failures(session_factory, RA) == 0
+
+
+# Daily fallback and reloads
+
+
+async def test_a_reload_request_plans_a_loaded_topic_again(
+    repo: SqlSyncRepository, session_factory: Factory
+) -> None:
+    await follow(session_factory, RA)
+    await repo.finish_run(await first_load(repo, RA))
+    assert await repo.topics_to_load() == []
+
+    async with session_factory() as session:
+        await session.execute(update(Topic).values(reload_requested_at=func.now()))
+        await session.commit()
+    assert await repo.topics_to_load() == [RA]
+
+    await repo.finish_run(await first_load(repo, RA))
+    assert await repo.topics_to_load() == [], "a load after the request satisfies it"
+
+
+async def test_the_daily_fallback_requests_reloads_and_moves_the_watermark(
+    repo: SqlSyncRepository, session_factory: Factory
+) -> None:
+    await follow(session_factory, RA)
+    await repo.finish_run(await first_load(repo, RA))
+    daily = await repo.start_run("daily", None, TrialQuery(since=date(2026, 9, 1)), FAR_PAST)
+
+    topics = await repo.fall_back_to_reloads(daily.id, 90_000)
+
+    assert topics == 1
+    async with session_factory() as session:
+        row = await session.get(SyncRun, daily.id)
+        ra = await session.get(Topic, RA)
+    assert row is not None and (row.status, row.fallback, row.total_count) == (
+        "succeeded",
+        True,
+        90_000,
+    )
+    assert ra is not None and ra.loaded_at is not None, "the overview keeps working"
+    assert ra.reload_requested_at is not None and ra.reload_requested_at > ra.loaded_at
+    assert await repo.daily_watermark() == row.started_at
+    assert await repo.topics_to_load() == [RA]
+    assert await repo.fall_back_to_reloads(daily.id, 90_000) is None, "only once"
+
+
+async def test_only_a_daily_run_at_page_zero_falls_back(repo: SqlSyncRepository) -> None:
+    load = await first_load(repo, RA)
+    daily = await repo.start_run("daily", None, TrialQuery(since=date(2026, 9, 1)), FAR_PAST)
+    await save(repo, daily.id, 0, [A], token="t1", total=2)
+
+    assert await repo.fall_back_to_reloads(load, 90_000) is None
+    assert await repo.fall_back_to_reloads(daily.id, 90_000) is None

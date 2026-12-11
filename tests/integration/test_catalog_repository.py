@@ -3,6 +3,7 @@ runs against Postgres."""
 
 import asyncio
 import json
+import logging
 import uuid
 from collections.abc import AsyncIterator
 from datetime import UTC, datetime, timedelta
@@ -18,6 +19,7 @@ from trialradar.clients.ports import KeepRule, SyncAlreadyRunning, TrialQuery
 from trialradar.db.models import (
     CatalogTopic,
     PendingFetch,
+    QuarantinedTrial,
     SyncRun,
     SyncRunTrial,
     Topic,
@@ -497,3 +499,82 @@ async def test_the_swap_locks_every_topic_in_mesh_id_order_first(
         "D000001": ("Term D000001", 1),
         "D000002": ("Old D000002", 0),
     }
+
+
+# Backfill attempts and quarantine
+
+
+async def attempts(factory: Factory) -> dict[str, int]:
+    async with factory() as session:
+        return dict(
+            (await session.execute(select(PendingFetch.nct_id, PendingFetch.attempts))).all()
+        )
+
+
+async def quarantined(factory: Factory) -> list[str]:
+    async with factory() as session:
+        return list(
+            await session.scalars(select(QuarantinedTrial.nct_id).order_by(QuarantinedTrial.nct_id))
+        )
+
+
+async def test_a_failed_backfill_returns_its_ids_with_one_more_attempt(
+    repo: SqlSyncRepository, session_factory: Factory
+) -> None:
+    await queue(session_factory, "NCT00000001", "NCT00000002")
+
+    first = await repo.start_backfill(FAR_PAST, max_ids=10)
+    assert first is not None
+    await repo.fail_run(first.id, "TrialSourceUnavailable: HTTP 503")
+    assert await attempts(session_factory) == {"NCT00000001": 1, "NCT00000002": 1}
+
+    second = await repo.start_backfill(FAR_PAST, max_ids=10)
+    assert second is not None
+    await repo.fail_run(second.id, "TrialSourceUnavailable: HTTP 503")
+    assert await attempts(session_factory) == {"NCT00000001": 2, "NCT00000002": 2}
+
+
+async def test_ids_of_three_failed_backfills_are_quarantined(
+    repo: SqlSyncRepository, session_factory: Factory, caplog: pytest.LogCaptureFixture
+) -> None:
+    await queue(session_factory, "NCT00000001")
+    with caplog.at_level(logging.ERROR, "trialradar.db.sync"):
+        for _ in range(3):
+            run = await repo.start_backfill(FAR_PAST, max_ids=10)
+            assert run is not None
+            await repo.fail_run(run.id, "stale again after 3 resumes")
+
+    assert await pending(session_factory) == []
+    assert await quarantined(session_factory) == ["NCT00000001"]
+    assert await repo.start_backfill(FAR_PAST, max_ids=10) is None
+    (record,) = caplog.records
+    assert record.getMessage() == "Trials quarantined: their backfills kept failing"
+
+
+async def test_a_backfill_skips_quarantined_ids(
+    repo: SqlSyncRepository, session_factory: Factory
+) -> None:
+    async with session_factory() as session:
+        await session.execute(insert(QuarantinedTrial).values(nct_id="NCT00000001", error="x"))
+        await session.commit()
+    await queue(session_factory, "NCT00000001", "NCT00000002")
+
+    run = await repo.start_backfill(FAR_PAST, max_ids=10)
+
+    assert run is not None and run.query.nct_ids == ("NCT00000002",)
+    assert await pending(session_factory) == []
+
+
+async def test_an_id_queued_again_meanwhile_keeps_the_higher_attempt_count(
+    repo: SqlSyncRepository, session_factory: Factory
+) -> None:
+    """The catalog may queue an ID again while a backfill holds it."""
+    await queue(session_factory, "NCT00000001")
+    run = await repo.start_backfill(FAR_PAST, max_ids=10)
+    assert run is not None
+    await queue(session_factory, "NCT00000001")  # the catalog, attempts 0
+
+    await repo.fail_run(run.id, "boom")
+
+    assert await attempts(session_factory) == {"NCT00000001": 1}
+    assert await reasons(session_factory) == {"NCT00000001": "drift"}

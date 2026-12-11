@@ -32,6 +32,17 @@ Its last page swaps the counts into topics. A backfill run drains
 pending_fetch into its frozen query; if it fails or is taken over, all its IDs
 go back.
 
+Poison trials: a page is stored with one statement per table. If that raises
+a data or integrity error (one malformed trial fails the whole statement), the
+page's savepoint is rolled back and it is stored again trial by trial, each in
+its own savepoint; a trial that still fails goes to quarantined_trials and the
+rest of the page is stored. Quarantined trials are skipped by later pages and
+backfills until released. Other errors (connection, timeouts) fail the page.
+
+Giving up (sync_max_attempts, default 3): a stale run already resumed that many
+times is failed; a topic whose first load failed that many times in a row is no
+longer planned; an NCT ID held by that many failed backfills is quarantined.
+
 Every statement has a fixed number of bind parameters, however large the page:
 lists go in as one array (`= ANY(:ids)`, `unnest(:a, :b)`) and rows with
 array or JSON columns as one JSON document (`jsonb_to_recordset`). asyncpg
@@ -41,6 +52,7 @@ trial-topic links on average (one trial maps to up to ~400 topics).
 `updated_at` columns are maintained by a database trigger; never set here.
 """
 
+import logging
 import uuid
 from collections.abc import Iterable, Sequence
 from datetime import datetime
@@ -53,12 +65,14 @@ from sqlalchemy import (
     Text,
     and_,
     any_,
+    case,
     column,
     delete,
     exists,
     func,
     insert,
     literal,
+    or_,
     select,
     text,
     update,
@@ -66,7 +80,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.dialects.postgresql import insert as pg_insert
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import DataError, IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from trialradar.clients.ports import (
@@ -76,6 +90,7 @@ from trialradar.clients.ports import (
     KeepRule,
     RunKind,
     SavePageResult,
+    StaleRuns,
     SyncAlreadyRunning,
     SyncRun,
     TrialQuery,
@@ -83,6 +98,7 @@ from trialradar.clients.ports import (
 from trialradar.db.models import (
     CatalogTopic,
     PendingFetch,
+    QuarantinedTrial,
     SyncRunTrial,
     Topic,
     Trial,
@@ -99,6 +115,12 @@ from trialradar.domain.versioning import (
     decide_version,
     normalize,
 )
+
+logger = logging.getLogger(__name__)
+
+# Errors that one trial's data can cause; anything else fails the page.
+POISON_ERRORS = (DataError, IntegrityError)
+MAX_ERROR_CHARS = 2_000
 
 # Locks every topic row in MeSH ID order without sending them back (~6,000).
 LOCK_ALL_TOPICS = text(
@@ -121,7 +143,14 @@ def _to_run(row: SyncRunRow) -> SyncRun:
         total_count=row.total_count,
         fetched=row.fetched,
         new_versions=row.new_versions,
+        resumes=row.resumes,
     )
+
+
+def _error_text(exc: Exception) -> str:
+    """The database's message (no SQL, no parameters), truncated."""
+    cause = getattr(exc, "orig", None) or exc
+    return f"{type(cause).__name__}: {cause}"[:MAX_ERROR_CHARS]
 
 
 def _same_slot(kind: RunKind, topic_id: str | None) -> Any:
@@ -210,8 +239,13 @@ def _json_rows(columns: dict[str, Any], rows: list[dict[str, Any]]) -> Any:
 
 
 class SqlSyncRepository:
-    def __init__(self, session_factory: async_sessionmaker[AsyncSession]) -> None:
+    def __init__(
+        self, session_factory: async_sessionmaker[AsyncSession], *, max_attempts: int = 3
+    ) -> None:
+        if max_attempts < 1:
+            raise ValueError("max_attempts must be at least 1")
         self._sessions = session_factory
+        self._max_attempts = max_attempts
 
     # Runs
 
@@ -237,7 +271,7 @@ class SqlSyncRepository:
             while True:
                 taken = (
                     await session.execute(
-                        select(PendingFetch.nct_id, PendingFetch.reason)
+                        select(PendingFetch.nct_id, PendingFetch.reason, PendingFetch.attempts)
                         .order_by(PendingFetch.found_at, PendingFetch.nct_id)
                         .limit(max_ids)
                         .with_for_update()
@@ -245,19 +279,31 @@ class SqlSyncRepository:
                 ).all()
                 if not taken:
                     return None
-                ids = [nct_id for nct_id, _ in taken]
+                ids = [row.nct_id for row in taken]
                 await session.execute(delete(PendingFetch).where(_in(PendingFetch.nct_id, ids)))
                 # A 'missing' trial tracked by now was stored by another run
                 # meanwhile (a first load racing the catalog): nothing to fetch.
-                missing = [nct_id for nct_id, reason in taken if reason == "missing"]
+                missing = [row.nct_id for row in taken if row.reason == "missing"]
                 tracked = set(
                     await session.scalars(select(Trial.nct_id).where(_in(Trial.nct_id, missing)))
                 )
-                fetch = sorted(set(ids) - tracked)
+                # Quarantined until released (release queues them again).
+                held = await self._quarantined(session, ids)
+                fetch = sorted(set(ids) - tracked - held)
                 if fetch:
                     query = TrialQuery(nct_ids=tuple(fetch))
+                    attempts = {
+                        row.nct_id: row.attempts
+                        for row in taken
+                        if row.attempts and row.nct_id in fetch
+                    }
                     return await self._insert_run(
-                        session, "backfill", None, query, total_count=len(fetch)
+                        session,
+                        "backfill",
+                        None,
+                        query,
+                        total_count=len(fetch),
+                        backfill_attempts=attempts or None,
                     )
 
     async def last_catalog_started(self) -> datetime | None:
@@ -271,22 +317,19 @@ class SqlSyncRepository:
     async def _take_over_stale(
         self, session: AsyncSession, kind: RunKind, topic_id: str | None, stale_before: datetime
     ) -> None:
-        taken_over = await session.execute(
+        error = "stale: no heartbeat, taken over by a new run"
+        taken_over = await session.scalars(
             update(SyncRunRow)
             .where(
                 _same_slot(kind, topic_id),
                 SyncRunRow.status == "running",
                 SyncRunRow.heartbeat_at < stale_before,
             )
-            .values(
-                status="failed",
-                finished_at=func.now(),
-                error="stale: no heartbeat, taken over by a new run",
-            )
-            .returning(SyncRunRow.id, SyncRunRow.kind, SyncRunRow.query)
+            .values(status="failed", finished_at=func.now(), error=error)
+            .returning(SyncRunRow)
         )
-        for run_id, run_kind, query in list(taken_over):
-            await self._release(session, run_id, run_kind, query)
+        for row in list(taken_over):
+            await self._release(session, row, error)
 
     async def _insert_run(
         self,
@@ -295,6 +338,7 @@ class SqlSyncRepository:
         topic_id: str | None,
         query: TrialQuery,
         total_count: int | None = None,
+        backfill_attempts: dict[str, int] | None = None,
     ) -> SyncRun:
         try:
             async with session.begin_nested():
@@ -305,6 +349,7 @@ class SqlSyncRepository:
                         topic_id=topic_id,
                         query=query.to_json(),
                         total_count=total_count,
+                        backfill_attempts=backfill_attempts,
                     )
                     .returning(SyncRunRow)
                 )
@@ -345,18 +390,17 @@ class SqlSyncRepository:
         running = and_(SyncRunRow.id == run_id, SyncRunRow.status == "running")
         if at_page is not None:
             running = and_(running, SyncRunRow.next_page_seq == at_page)
+        error = error[:MAX_ERROR_CHARS]
         async with self._sessions() as session, session.begin():
-            failed = (
-                await session.execute(
-                    update(SyncRunRow)
-                    .where(running)
-                    .values(status="failed", finished_at=func.now(), error=error[:2000])
-                    .returning(SyncRunRow.kind, SyncRunRow.query)
-                )
-            ).first()
+            failed = await session.scalar(
+                update(SyncRunRow)
+                .where(running)
+                .values(status="failed", finished_at=func.now(), error=error)
+                .returning(SyncRunRow)
+            )
             if failed is None:
                 return False
-            await self._release(session, run_id, failed.kind, failed.query)
+            await self._release(session, failed, error)
             return True
 
     async def daily_watermark(self) -> datetime | None:
@@ -386,7 +430,8 @@ class SqlSyncRepository:
             rows = await session.scalars(
                 select(Topic.mesh_id)
                 .where(
-                    Topic.loaded_at.is_(None),
+                    or_(Topic.loaded_at.is_(None), Topic.reload_requested_at > Topic.loaded_at),
+                    Topic.load_failures < self._max_attempts,
                     Topic.mesh_id.in_(select(followed_topics.c.mesh_id)),
                     Topic.mesh_id.not_in(running),
                 )
@@ -394,15 +439,33 @@ class SqlSyncRepository:
             )
             return list(rows)
 
-    async def claim_stale_runs(self, stale_before: datetime) -> list[SyncRun]:
+    async def claim_stale_runs(self, stale_before: datetime) -> StaleRuns:
+        stale = and_(SyncRunRow.status == "running", SyncRunRow.heartbeat_at < stale_before)
+        error = (
+            f"stale again after {self._max_attempts} resumes: given up "
+            "(the page times out, crashes or its message is lost)"
+        )
         async with self._sessions() as session, session.begin():
-            rows = await session.scalars(
+            given_up = list(
+                await session.scalars(
+                    update(SyncRunRow)
+                    .where(stale, SyncRunRow.resumes >= self._max_attempts)
+                    .values(status="failed", finished_at=func.now(), error=error)
+                    .returning(SyncRunRow)
+                )
+            )
+            for row in given_up:
+                await self._release(session, row, error)
+            resumed = await session.scalars(
                 update(SyncRunRow)
-                .where(SyncRunRow.status == "running", SyncRunRow.heartbeat_at < stale_before)
-                .values(heartbeat_at=func.now())
+                .where(stale)
+                .values(heartbeat_at=func.now(), resumes=SyncRunRow.resumes + 1)
                 .returning(SyncRunRow)
             )
-            return sorted((_to_run(row) for row in rows), key=lambda run: run.started_at)
+            return StaleRuns(
+                resumed=sorted((_to_run(row) for row in resumed), key=lambda r: r.started_at),
+                failed=sorted((_to_run(row) for row in given_up), key=lambda r: r.started_at),
+            )
 
     # Pages
 
@@ -422,7 +485,21 @@ class SqlSyncRepository:
 
             unique = _unique_by_nct_id(snapshots)
             await self._mark_seen(session, run_id, [s.nct_id for s in unique])
-            stored, new_versions, skipped = await self._store_trials(session, run_id, unique, keep)
+            held = await self._quarantined(session, [s.nct_id for s in unique])
+            storable = [s for s in unique if s.nct_id not in held]
+            followed: frozenset[str] = frozenset()
+            if keep is KeepRule.FOLLOWED_OR_TRACKED:
+                followed = await self._followed(session)
+            try:
+                async with session.begin_nested():
+                    stored, new_versions, skipped = await self._store_trials(
+                        session, run_id, storable, keep, followed
+                    )
+                poisoned = 0
+            except POISON_ERRORS:
+                stored, new_versions, skipped, poisoned = await self._store_one_by_one(
+                    session, run_id, storable, keep, followed
+                )
 
             values: dict[str, Any] = {
                 "next_page_seq": SyncRunRow.next_page_seq + 1,
@@ -444,8 +521,69 @@ class SqlSyncRepository:
                 stored=stored,
                 new_versions=new_versions,
                 skipped=skipped,
+                quarantined=len(held) + poisoned,
                 finished=finished,
             )
+
+    async def _store_one_by_one(
+        self,
+        session: AsyncSession,
+        run_id: uuid.UUID,
+        snapshots: list[TrialSnapshot],
+        keep: KeepRule,
+        followed: frozenset[str],
+    ) -> tuple[int, int, int, int]:
+        """The page again, trial by trial, each in its own savepoint: a trial
+        that fails is quarantined, the others are stored. Returns (stored,
+        new_versions, skipped, quarantined)."""
+        stored = new_versions = skipped = poisoned = 0
+        for snap in snapshots:
+            try:
+                async with session.begin_nested():
+                    one = await self._store_trials(session, run_id, [snap], keep, followed)
+            except POISON_ERRORS as exc:
+                poisoned += 1
+                error = _error_text(exc)
+                await self._quarantine(session, [snap.nct_id], error, run_id)
+                logger.error(
+                    "Trial quarantined: it could not be stored",
+                    extra={"sync_run_id": str(run_id), "nct_id": snap.nct_id, "error": error},
+                )
+                continue
+            stored, new_versions, skipped = (
+                stored + one[0],
+                new_versions + one[1],
+                skipped + one[2],
+            )
+        return stored, new_versions, skipped, poisoned
+
+    async def fall_back_to_reloads(self, run_id: uuid.UUID, total_count: int | None) -> int | None:
+        async with self._sessions() as session, session.begin():
+            run = await self._lock_run_at(session, run_id, 0)
+            if run is None or run.kind != "daily":
+                return None
+            # Topic locks in MeSH ID order, like follows and the catalog swap.
+            topics = list(
+                await session.scalars(
+                    select(Topic.mesh_id)
+                    .where(Topic.mesh_id.in_(select(followed_topics.c.mesh_id)))
+                    .order_by(Topic.mesh_id)
+                    .with_for_update(key_share=True)
+                )
+            )
+            if topics:
+                await session.execute(
+                    update(Topic)
+                    .where(_in(Topic.mesh_id, topics))
+                    .values(reload_requested_at=func.now())
+                )
+            await session.execute(
+                update(SyncRunRow)
+                .where(SyncRunRow.id == run_id)
+                .values(fallback=True, total_count=total_count, heartbeat_at=func.now())
+            )
+            await self._finish(session, run_id)
+            return len(topics)
 
     # Catalog pages
 
@@ -622,7 +760,9 @@ class SqlSyncRepository:
             return None
         if row.kind == "first_load":
             await session.execute(
-                update(Topic).where(Topic.mesh_id == row.topic_id).values(loaded_at=row.started_at)
+                update(Topic)
+                .where(Topic.mesh_id == row.topic_id)
+                .values(loaded_at=row.started_at, load_failures=0)
             )
         seen = await session.scalar(select(func.count()).where(SyncRunTrial.sync_run_id == run_id))
         await self._forget_seen(session, run_id)
@@ -666,35 +806,117 @@ class SqlSyncRepository:
         await session.execute(delete(SyncRunTrial).where(SyncRunTrial.sync_run_id == run_id))
         await session.execute(delete(CatalogTopic).where(CatalogTopic.sync_run_id == run_id))
 
-    async def _release(
-        self, session: AsyncSession, run_id: uuid.UUID, kind: str, query: dict[str, Any]
-    ) -> None:
+    async def _release(self, session: AsyncSession, run: SyncRunRow, error: str) -> None:
         """A run ended without success (failed or taken over): drop its per-run
-        rows; a backfill puts all its frozen IDs back into pending_fetch, since
-        it is unknown which batches were stored (re-fetching is harmless)."""
-        await self._forget_seen(session, run_id)
-        if kind == "backfill":
+        rows. A backfill puts all its frozen IDs back into pending_fetch with
+        one more attempt, since it is unknown which batches were stored
+        (re-fetching is harmless); IDs at the maximum are quarantined instead.
+        A first load counts one more consecutive failure of its topic."""
+        await self._forget_seen(session, run.id)
+        if run.kind == "backfill":
+            earlier = run.backfill_attempts or {}
+            again: list[str] = []
+            attempts: list[int] = []
+            given_up: list[str] = []
+            for nct_id in TrialQuery.from_json(run.query).nct_ids:
+                count = earlier.get(nct_id, 0) + 1
+                if count >= self._max_attempts:
+                    given_up.append(nct_id)
+                else:
+                    again.append(nct_id)
+                    attempts.append(count)
             # As 'drift': fetched even if tracked by then, since it is unknown
             # which of them were drifted trials whose topics are stale.
-            await self._queue_fetches(session, TrialQuery.from_json(query).nct_ids, "drift")
+            await self._queue_fetches(session, again, "drift", attempts)
+            if given_up:
+                await self._quarantine(
+                    session,
+                    given_up,
+                    f"in {self._max_attempts} failed backfills; last: {error}",
+                    run.id,
+                )
+                logger.error(
+                    "Trials quarantined: their backfills kept failing",
+                    extra={"sync_run_id": str(run.id), "count": len(given_up), "error": error},
+                )
+        elif run.kind == "first_load":
+            failures = await session.scalar(
+                update(Topic)
+                .where(Topic.mesh_id == run.topic_id)
+                .values(load_failures=Topic.load_failures + 1)
+                .returning(Topic.load_failures)
+            )
+            if failures == self._max_attempts:
+                logger.error(
+                    "Topic no longer planned: its first load failed too often in a row",
+                    extra={
+                        "sync_run_id": str(run.id),
+                        "mesh_id": run.topic_id,
+                        "load_failures": failures,
+                        "error": error,
+                    },
+                )
 
     async def _queue_fetches(
-        self, session: AsyncSession, nct_ids: Sequence[str], reason: str
+        self,
+        session: AsyncSession,
+        nct_ids: Sequence[str],
+        reason: str,
+        attempts: Sequence[int] | None = None,
     ) -> None:
         """Queue NCT IDs; an ID queued for both reasons keeps 'drift', the one
-        a backfill never skips."""
+        a backfill never skips, and the higher attempt count."""
         if not nct_ids:
             return
-        ids = _unnest(nct_id=_texts(nct_ids))
-        # DISTINCT: ON CONFLICT DO UPDATE may touch a row only once per statement.
-        stmt = pg_insert(PendingFetch).from_select(
-            ["nct_id", "reason"], select(ids.c.nct_id, literal(reason, Text)).distinct()
+        counts = list(attempts) if attempts is not None else [0] * len(nct_ids)
+        ids = _unnest(nct_id=_texts(nct_ids), attempts=literal(counts, ARRAY(Integer)))
+        # One row per ID: ON CONFLICT DO UPDATE may touch a row only once per statement.
+        rows = select(ids.c.nct_id, literal(reason, Text), func.max(ids.c.attempts)).group_by(
+            ids.c.nct_id
         )
+        stmt = pg_insert(PendingFetch).from_select(["nct_id", "reason", "attempts"], rows)
         await session.execute(
             stmt.on_conflict_do_update(
                 index_elements=[PendingFetch.nct_id],
-                set_={"reason": stmt.excluded.reason},
-                where=stmt.excluded.reason == "drift",
+                set_={
+                    "reason": case(
+                        (stmt.excluded.reason == "drift", "drift"), else_=PendingFetch.reason
+                    ),
+                    "attempts": func.greatest(PendingFetch.attempts, stmt.excluded.attempts),
+                },
+            )
+        )
+
+    async def _quarantined(self, session: AsyncSession, nct_ids: Sequence[str]) -> set[str]:
+        if not nct_ids:
+            return set()
+        return set(
+            await session.scalars(
+                select(QuarantinedTrial.nct_id).where(_in(QuarantinedTrial.nct_id, nct_ids))
+            )
+        )
+
+    async def _quarantine(
+        self, session: AsyncSession, nct_ids: Sequence[str], error: str, run_id: uuid.UUID
+    ) -> None:
+        """Record trials as quarantined (again: last_seen_at and error move on)."""
+        ids = _unnest(nct_id=_texts(sorted(set(nct_ids))))
+        stmt = pg_insert(QuarantinedTrial).from_select(
+            ["nct_id", "error", "sync_run_id"],
+            select(
+                ids.c.nct_id,
+                literal(error[:MAX_ERROR_CHARS], Text),
+                literal(run_id, PG_UUID(as_uuid=True)),
+            ),
+        )
+        await session.execute(
+            stmt.on_conflict_do_update(
+                index_elements=[QuarantinedTrial.nct_id],
+                set_={
+                    "error": stmt.excluded.error,
+                    "sync_run_id": stmt.excluded.sync_run_id,
+                    "last_seen_at": func.now(),
+                },
             )
         )
 
@@ -719,13 +941,11 @@ class SqlSyncRepository:
         run_id: uuid.UUID,
         snapshots: list[TrialSnapshot],
         keep: KeepRule,
+        followed: frozenset[str],
     ) -> tuple[int, int, int]:
-        """Returns (stored, new_versions, skipped)."""
+        """Returns (stored, new_versions, skipped). `followed`: the followed
+        topics, for KeepRule.FOLLOWED_OR_TRACKED."""
         existing = await self._lock_trials(session, [s.nct_id for s in snapshots])
-
-        followed: frozenset[str] = frozenset()
-        if keep is KeepRule.FOLLOWED_OR_TRACKED:
-            followed = await self._followed(session)
 
         kept: list[TrialSnapshot] = []
         for snap in snapshots:

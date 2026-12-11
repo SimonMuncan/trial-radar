@@ -113,3 +113,9 @@ def test_follow_and_search_defaults() -> None:
 def test_follow_and_search_settings_are_bounded(setting: dict[str, float]) -> None:
     with pytest.raises(ValidationError):
         Settings(**setting)  # type: ignore[arg-type]
+
+
+def test_ingest_gives_up_after_three_attempts_by_default() -> None:
+    assert Settings().sync_max_attempts == 3
+    with pytest.raises(ValidationError):
+        Settings(sync_max_attempts=0)

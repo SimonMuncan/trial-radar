@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import DateTime, Index, Integer, String, Text, func
+from sqlalchemy import DateTime, Index, Integer, String, Text, func, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from trialradar.db.models.base import Base
@@ -30,8 +30,16 @@ class Topic(Base):
     # Studies in all statuses tagged with this term or a narrower one; None until
     # the first catalog run. Above topic_max_studies a topic cannot be followed.
     study_count: Mapped[int | None] = mapped_column(Integer)
-    # Last successful first load; None means the next plan loads it if followed.
+    # Start of the last successful first load; None means the next plan loads
+    # it if followed.
     loaded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Set for every followed topic when a daily run falls back to reloads (a gap
+    # too long for one daily run): the next plan loads the topic again while
+    # loaded_at stays set, so its overview keeps working.
+    reload_requested_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Consecutive failed first loads; at sync_max_attempts the plan skips the
+    # topic until it is released (make quarantine-release). Reset on success.
+    load_failures: Mapped[int] = mapped_column(Integer, server_default=text("0"))
     # Last catalog run that reported the topic.
     refreshed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

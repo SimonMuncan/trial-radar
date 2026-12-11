@@ -9,9 +9,16 @@ advances the checkpoint (SyncRepository.save_page, the authority on duplicates),
 and only after that commit the next page is enqueued.
 
 `plan_daily` (EventBridge Scheduler, once a day) resumes stale runs from their
-checkpoint, starts the first load of every followed topic never loaded, starts
+checkpoint (or fails those resumed too often), starts the first load of every
+followed topic never loaded or due for a reload, starts
 the global daily run of everything updated since the watermark, the weekly
 catalog run when it is due, and a backfill when NCT IDs are pending.
+
+A daily run whose gap is longer than its page budget (page 0's total_count
+above max_pages x page_size, e.g. after weeks without a successful daily run)
+fetches nothing: it requests a reload of every followed topic and finishes as
+succeeded, so the watermark moves on, and the reloads start at once. Tracked
+trials outside followed topics miss that gap until the weekly catalog run.
 
 The catalog run scans every study's MeSH terms: it refreshes topics (term,
 study_count) and queues into pending_fetch the trials to fetch by NCT ID
@@ -80,6 +87,8 @@ class IngestLimits:
     ids_per_request: int
     # Pages per run kind, restarts included.
     max_pages: Mapping[RunKind, int]
+    # Studies per page: with max_pages, the daily run's budget.
+    page_size: int = 1_000
 
 
 class PageOutcome(enum.Enum):
@@ -100,6 +109,8 @@ class PlanResult:
     daily_started: bool
     catalog_started: bool = False
     backfill_started: bool = False
+    # Stale runs failed instead of resumed: resumed too often.
+    given_up: int = 0
 
 
 def daily_query(watermark: datetime) -> TrialQuery:
@@ -154,18 +165,21 @@ class IngestService:
 
     async def plan_daily(self) -> PlanResult:
         now = self._now()
-        resumed = await self._repo.claim_stale_runs(now - self._limits.stale_after)
+        stale = await self._repo.claim_stale_runs(now - self._limits.stale_after)
+        for run in stale.failed:
+            logger.error(
+                "Stale sync run failed: resumed too often without finishing",
+                extra={**_run_fields(run), "resumes": run.resumes, "page_seq": run.next_page_seq},
+            )
+        resumed = stale.resumed
         for run in resumed:
             await self._queue.send_page(PageTask(run.id, run.next_page_seq))
             logger.warning(
                 "Stale sync run resumed from its checkpoint",
-                extra={**_run_fields(run), "page_seq": run.next_page_seq},
+                extra={**_run_fields(run), "page_seq": run.next_page_seq, "resumes": run.resumes},
             )
 
-        first_loads = 0
-        for mesh_id in await self._repo.topics_to_load():
-            if await self.start_first_load(mesh_id) is not None:
-                first_loads += 1
+        first_loads = await self._start_due_loads()
 
         daily = None
         watermark = await self._repo.daily_watermark()
@@ -190,6 +204,7 @@ class IngestService:
             daily_started=daily is not None,
             catalog_started=catalog is not None,
             backfill_started=backfill is not None,
+            given_up=len(stale.failed),
         )
         logger.info(
             "Daily sync planned",
@@ -199,9 +214,18 @@ class IngestService:
                 "daily_started": result.daily_started,
                 "catalog_started": result.catalog_started,
                 "backfill_started": result.backfill_started,
+                "given_up": result.given_up,
             },
         )
         return result
+
+    async def _start_due_loads(self) -> int:
+        """First loads of followed topics never loaded or due for a reload."""
+        started = 0
+        for mesh_id in await self._repo.topics_to_load():
+            if await self.start_first_load(mesh_id) is not None:
+                started += 1
+        return started
 
     async def start_catalog(self) -> SyncRun | None:
         """Start a catalog run (the daily plan does when it is due and
@@ -322,6 +346,15 @@ class IngestService:
         if run.kind != "backfill":
             next_token = page.next_page_token
 
+        budget = self._limits.max_pages["daily"] * self._limits.page_size
+        if (
+            run.kind == "daily"
+            and task.page_seq == 0
+            and page.total_count is not None
+            and page.total_count > budget
+        ):
+            return await self._fall_back(run, page.total_count, budget, fields)
+
         if (
             run.kind == "first_load"
             and page.total_count is not None
@@ -355,6 +388,7 @@ class IngestService:
                 "studies": len(page.studies),
                 "stored": result.stored,
                 "skipped": result.skipped,
+                "quarantined": result.quarantined,
                 "new_versions": result.new_versions,
             },
         )
@@ -362,6 +396,22 @@ class IngestService:
             await self._queue.send_page(PageTask(run.id, task.page_seq + 1))
             return PageOutcome.STORED
         self._log_finished(result.finished, {"new_versions": result.finished.run.new_versions})
+        return PageOutcome.FINISHED
+
+    async def _fall_back(
+        self, run: SyncRun, total_count: int, budget: int, fields: dict[str, Any]
+    ) -> PageOutcome:
+        """The gap is too long for one daily run: reload the followed topics."""
+        topics = await self._repo.fall_back_to_reloads(run.id, total_count)
+        if topics is None:
+            logger.info("Page already handled by a concurrent delivery", extra=fields)
+            return PageOutcome.DUPLICATE
+        logger.warning(
+            "Daily gap exceeds the page budget: followed topics reload instead",
+            extra={**fields, "total_count": total_count, "budget": budget, "topics": topics},
+        )
+        started = await self._start_due_loads()
+        logger.info("Reloads started", extra={**fields, "first_loads": started})
         return PageOutcome.FINISHED
 
     async def _catalog_page(

@@ -22,6 +22,7 @@ from trialradar.clients.ports import (
     PageTask,
     RunKind,
     SavePageResult,
+    StaleRuns,
     SyncAlreadyRunning,
     SyncRun,
     TrialPage,
@@ -50,6 +51,7 @@ LIMITS = IngestLimits(
     max_pages={"first_load": 60, "daily": 60, "catalog": 1_400, "backfill": 50},
 )
 RA = "D001172"
+MAX_ATTEMPTS = 3
 
 
 def study(nct_id: str) -> dict[str, Any]:
@@ -107,6 +109,9 @@ class FakeRepository:
         self.catalog_pages: list[tuple[int, list[CatalogEntry]]] = []
         self.followed_now_empty: tuple[str, ...] = ()
         self.pending: list[str] = []
+        # Followed topics, for the daily fallback's reload requests.
+        self.followed: list[str] = []
+        self.fallbacks: list[tuple[uuid.UUID, int | None]] = []
 
     def add(self, kind: RunKind = "first_load", **changes: Any) -> SyncRun:
         topic = RA if kind == "first_load" else None
@@ -240,11 +245,26 @@ class FakeRepository:
     async def topics_to_load(self) -> list[str]:
         return list(self.to_load)
 
-    async def claim_stale_runs(self, stale_before: datetime) -> list[SyncRun]:
+    async def claim_stale_runs(self, stale_before: datetime) -> StaleRuns:
         stale = [
             r for r in self.runs.values() if r.status == "running" and r.heartbeat_at < stale_before
         ]
-        return [self._set(r.id, heartbeat_at=NOW) for r in stale]
+        failed = [self._set(r.id, status="failed") for r in stale if r.resumes >= MAX_ATTEMPTS]
+        resumed = [
+            self._set(r.id, heartbeat_at=NOW, resumes=r.resumes + 1)
+            for r in stale
+            if r.resumes < MAX_ATTEMPTS
+        ]
+        return StaleRuns(resumed=resumed, failed=failed)
+
+    async def fall_back_to_reloads(self, run_id: uuid.UUID, total_count: int | None) -> int | None:
+        run = self.runs[run_id]
+        if run.kind != "daily" or run.status != "running" or run.next_page_seq != 0:
+            return None
+        self.fallbacks.append((run_id, total_count))
+        self.to_load = sorted(set(self.to_load) | set(self.followed))
+        self._set(run_id, status="succeeded", total_count=total_count)
+        return len(self.followed)
 
 
 def page(
@@ -739,3 +759,89 @@ async def test_a_catalog_can_be_started_by_hand_once_at_a_time() -> None:
     assert run is not None and run.kind == "catalog" and run.query == TrialQuery()
     assert queue.sent == [PageTask(run.id, 0)]
     assert await service.start_catalog() is None
+
+
+# Giving up on stale runs (the page times out, crashes or its message is lost)
+
+
+async def test_a_page_that_never_finishes_is_given_up_after_three_resumes(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """Each plan finds the run stale (its page timed out again) and resumes it,
+    until the fourth plan fails it instead of resuming it forever."""
+    repo = FakeRepository()
+    run = repo.add(next_page_seq=4, heartbeat_at=NOW - timedelta(hours=3))
+    service, _, repo, queue = build(repo=repo)
+
+    resumed = []
+    for _ in range(4):
+        result = await service.plan_daily()
+        resumed.append(result.resumed)
+        # The resumed page times out again: no page saved, heartbeat ages.
+        repo._set(run.id, heartbeat_at=NOW - timedelta(hours=3))
+
+    assert resumed == [1, 1, 1, 0]
+    assert result.given_up == 1
+    assert repo.runs[run.id].status == "failed"
+    assert queue.sent == [PageTask(run.id, 4)] * 3
+    (error,) = [r for r in caplog.records if r.levelno == logging.ERROR]
+    assert error.getMessage() == "Stale sync run failed: resumed too often without finishing"
+    assert error.resumes == 3  # type: ignore[attr-defined]
+
+
+# Daily run after a long gap
+
+
+async def test_a_daily_gap_beyond_the_page_budget_reloads_the_followed_topics(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    repo = FakeRepository()
+    run = repo.add("daily", query=TrialQuery(since=date(2026, 9, 1)))
+    repo.followed = ["D006073", RA]
+    budget = LIMITS.max_pages["daily"] * LIMITS.page_size
+    service, source, repo, queue = build(
+        page(study("NCT00650767"), token="t1", total=budget + 1), repo=repo
+    )
+
+    with caplog.at_level(logging.WARNING, "trialradar.ingest"):
+        outcome = await service.handle_page(PageTask(run.id, 0))
+
+    assert outcome is PageOutcome.FINISHED
+    assert repo.fallbacks == [(run.id, budget + 1)]
+    assert repo.saved == [], "nothing of the gap is stored"
+    assert len(source.calls) == 1
+    started = [repo.runs[task.sync_run_id] for task in queue.sent]
+    assert [(r.kind, r.topic_id) for r in started] == [
+        ("first_load", RA),
+        ("first_load", "D006073"),
+    ]
+    assert caplog.records[0].getMessage() == (
+        "Daily gap exceeds the page budget: followed topics reload instead"
+    )
+
+
+async def test_a_daily_gap_within_the_budget_is_fetched() -> None:
+    repo = FakeRepository()
+    run = repo.add("daily", query=TrialQuery(since=date(2026, 12, 8)))
+    repo.followed = [RA]
+    budget = LIMITS.max_pages["daily"] * LIMITS.page_size
+    service, _, repo, _ = build(page(study("NCT00650767"), total=budget), repo=repo)
+
+    outcome = await service.handle_page(PageTask(run.id, 0))
+
+    assert outcome is PageOutcome.FINISHED
+    assert repo.fallbacks == []
+    assert len(repo.saved) == 1
+
+
+async def test_only_the_daily_run_falls_back() -> None:
+    """A first load above the budget is not a gap (topic_max_studies decides)."""
+    repo = FakeRepository()
+    run = repo.add()
+    repo.followed = [RA]
+    service, _, repo, _ = build(page(study("NCT00650767"), total=70_000), repo=repo)
+
+    outcome = await service.handle_page(PageTask(run.id, 0))
+
+    assert outcome is PageOutcome.FAILED
+    assert repo.fallbacks == []
