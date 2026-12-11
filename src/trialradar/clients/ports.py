@@ -11,6 +11,7 @@ All I/O is async. boto3 is synchronous, so AWS adapters wrap its calls in
 import enum
 import uuid
 from collections.abc import Mapping, Sequence
+from contextlib import AbstractAsyncContextManager
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from typing import Any, Literal, Protocol
@@ -317,10 +318,80 @@ class PageTask:
     page_seq: int
 
 
-class IngestQueue(Protocol):
-    """The ingest queue (SQS); its consumer is IngestService.handle_page."""
+class DetectionQueue(Protocol):
+    """Asks for a change detection sweep (a detect_changes message on the
+    ingest queue). Sending one too many is harmless: a sweep with nothing to
+    do stores nothing."""
+
+    async def request_detection(self) -> None: ...
+
+
+class IngestQueue(DetectionQueue, Protocol):
+    """The ingest queue (SQS); its consumer is the ingest Lambda."""
 
     async def send_page(self, task: PageTask) -> None: ...
+
+
+# Change detection and explanations
+
+
+@dataclass(frozen=True, slots=True)
+class VersionTransition:
+    """Version `to_version` of a trial and the one before it, without a
+    trial_changes row yet. `source_updated_on` is the trial's
+    last_update_posted when `to_version` is still its current version."""
+
+    nct_id: str
+    to_version: int
+    prev_data: dict[str, Any]
+    curr_data: dict[str, Any]
+    source_updated_on: date | None
+
+
+@dataclass(frozen=True, slots=True)
+class DetectedChange:
+    """One trial_changes row to store: the classified transition."""
+
+    nct_id: str
+    to_version: int
+    source_updated_on: date | None
+    rules_version: int
+    significant: bool
+    change_types: list[str]
+    changes: list[dict[str, Any]]
+    classify_error: str | None
+    template_text: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class StoredChange:
+    id: int
+    significant: bool
+
+
+class DetectionBatch(Protocol):
+    """Transitions read in one transaction, stored in the same one."""
+
+    @property
+    def transitions(self) -> Sequence[VersionTransition]: ...
+
+    async def store(self, changes: Sequence[DetectedChange]) -> list[StoredChange]:
+        """Insert the rows; a transition another sweep stored meanwhile is
+        skipped (unique on nct_id, to_version). Returns the inserted rows."""
+        ...
+
+
+class ChangeRepository(Protocol):
+    def detection_batch(self, limit: int) -> AbstractAsyncContextManager[DetectionBatch]:
+        """Up to `limit` versions > 1 without a trial_changes row, oldest NCT ID
+        and version first; commits on a clean exit."""
+        ...
+
+
+class ExplainQueue(Protocol):
+    """The explain queue (SQS): one {change_id} message per significant change."""
+
+    async def send_explanations(self, change_ids: Sequence[int]) -> None: ...
 
 
 # Topics, bundles and follows

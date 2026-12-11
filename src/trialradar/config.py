@@ -134,7 +134,13 @@ class Settings(BaseSettings):
     # The queue's maxReceiveCount (set by OpenTofu from the same value): on a
     # message's last delivery a failing page fails its run before the DLQ.
     ingest_max_receive_count: int = Field(default=5, ge=1)
-    summary_queue_url: str = ""
+    # The explain queue: one message per significant trial change. Set by
+    # OpenTofu on the ingest Lambda (which sends) and the explain Lambda.
+    explain_queue_url: str = ""
+    # Change detection: the most version transitions one sweep classifies in
+    # one transaction. 500 x <= 8 ms of diff (the longest real eligibility
+    # texts) keeps a sweep within a few seconds.
+    detect_batch_size: int = Field(default=500, ge=1, le=5000)
     vector_bucket: str = ""
     vector_index: str = "trial-summaries"
 

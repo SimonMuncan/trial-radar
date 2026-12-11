@@ -7,6 +7,9 @@ Messages (JSON bodies):
 - {"kind": "plan_daily"}: the daily plan, sent by EventBridge Scheduler and by
   `make plan`.
 - {"kind": "start_catalog"}: a catalog run started by hand (`make catalog`).
+- {"kind": "detect_changes"}: a change detection sweep (ChangeDetector.detect),
+  sent when a run finishes with new versions, by the daily plan and by a
+  sweep whose batch was full.
 
 decode is strict: anything else raises ValueError, and the handler reports
 the message as failed, so a malformed message ends up in the DLQ for
@@ -29,11 +32,11 @@ if TYPE_CHECKING:
 class Command:
     """A message that is not a page: what to start."""
 
-    kind: Literal["plan_daily", "start_catalog"]
+    kind: Literal["plan_daily", "start_catalog", "detect_changes"]
 
 
 IngestMessage = PageTask | Command
-COMMANDS = ("plan_daily", "start_catalog")
+COMMANDS = ("plan_daily", "start_catalog", "detect_changes")
 
 
 def encode(message: IngestMessage) -> str:
@@ -82,6 +85,9 @@ class SqsIngestQueue:
 
     async def send_page(self, task: PageTask) -> None:
         await self.send(task)
+
+    async def request_detection(self) -> None:
+        await self.send(Command("detect_changes"))
 
     async def send(self, message: IngestMessage) -> None:
         await asyncio.to_thread(

@@ -11,7 +11,7 @@ import pytest
 from trialradar.clients.ingest_queue import Command, encode
 from trialradar.clients.ports import PageTask, TrialSourceUnavailable
 from trialradar.config import Settings
-from trialradar.handlers.ingest import handle_batch, limits
+from trialradar.handlers.ingest import Services, handle_batch, limits
 
 RUN = uuid.UUID("6f1c2b1e-8a0e-4f43-9d55-1c7f5a3c2b10")
 MAX_RECEIVES = 5
@@ -37,6 +37,9 @@ class FakeService:
     async def start_catalog(self) -> None:
         await self._call("start_catalog")
 
+    async def detect(self) -> None:
+        await self._call("detect_changes")
+
     async def abandon_page(self, task: PageTask, error: str) -> bool:
         self.abandoned.append((task, error))
         if self.abandon_error:
@@ -61,7 +64,7 @@ def record(
 async def batch(service: FakeService, *records: dict[str, Any]) -> dict[str, Any]:
     return await handle_batch(
         {"Records": list(records)},
-        service,  # type: ignore[arg-type]
+        Services(service, service),  # type: ignore[arg-type]
         max_receive_count=MAX_RECEIVES,
     )
 
@@ -72,6 +75,7 @@ async def batch(service: FakeService, *records: dict[str, Any]) -> dict[str, Any
         (PageTask(RUN, 4), PageTask(RUN, 4)),
         (Command("plan_daily"), "plan_daily"),
         (Command("start_catalog"), "start_catalog"),
+        (Command("detect_changes"), "detect_changes"),
     ],
 )
 async def test_each_message_kind_reaches_its_service_call_and_is_acked(

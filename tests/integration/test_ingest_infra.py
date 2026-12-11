@@ -114,13 +114,23 @@ def test_the_function_is_configured_for_the_page_chain(queue: dict[str, str]) ->
 # Least privilege
 
 
-def test_the_ingest_role_touches_only_its_queue_and_its_logs(queue: dict[str, str]) -> None:
+def test_the_ingest_role_touches_only_its_queue_its_logs_and_sends_explanations(
+    queue: dict[str, str],
+) -> None:
     logs = f"{log_group_arn(f'/aws/lambda/{FUNCTION}')}:*"
+    sqs = boto3.client("sqs")
+    explain_url = sqs.get_queue_url(QueueName=f"{PREFIX}-explain")["QueueUrl"]
+    explain = sqs.get_queue_attributes(QueueUrl=explain_url, AttributeNames=["QueueArn"])
 
     assert sorted(statements(f"{PREFIX}-ingest"), key=str) == sorted(
         [
             (frozenset({"logs:CreateLogStream", "logs:PutLogEvents"}), frozenset({logs}), "Allow"),
             (frozenset(INGEST_ACTIONS), frozenset({queue["QueueArn"]}), "Allow"),
+            (
+                frozenset({"sqs:SendMessage"}),
+                frozenset({explain["Attributes"]["QueueArn"]}),
+                "Allow",
+            ),
         ],
         key=str,
     )

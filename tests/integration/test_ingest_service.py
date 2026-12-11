@@ -68,6 +68,9 @@ class ListQueue:
     async def send_page(self, task: PageTask) -> None:
         self.sent.append(task)
 
+    async def request_detection(self) -> None:
+        pass
+
 
 @pytest.fixture
 async def factory(session_factory: Factory) -> AsyncIterator[Factory]:

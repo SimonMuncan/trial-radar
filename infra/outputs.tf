@@ -30,6 +30,7 @@ output "env_local" {
     TRIALRADAR_COGNITO_JWKS_URL=${var.host_aws_endpoint}/${aws_cognito_user_pool.users.id}/.well-known/jwks.json
     TRIALRADAR_COGNITO_AUTO_CONFIRM=${var.cognito_auto_confirm}
     TRIALRADAR_INGEST_QUEUE_URL=${aws_sqs_queue.ingest.url}
+    TRIALRADAR_EXPLAIN_QUEUE_URL=${aws_sqs_queue.explain.url}
     # Not an app setting: the gateway URL, for integration tests and curl.
     API_URL=${local.api_url}
   EOT
@@ -50,4 +51,12 @@ output "ingest_function_name" {
 output "api_url" {
   description = "Base URL of the HTTP API."
   value       = local.api_url
+}
+
+output "explain_queue_url" {
+  value = aws_sqs_queue.explain.id
+}
+
+output "explain_dlq_url" {
+  value = aws_sqs_queue.explain_dlq.id
 }

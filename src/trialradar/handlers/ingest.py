@@ -1,4 +1,6 @@
-"""Lambda entry point for ingestion, triggered by the ingest queue (SQS).
+"""Lambda entry point for ingestion and change detection, triggered by the
+ingest queue (SQS): pages, the daily plan, catalog starts and detect_changes
+sweeps.
 
 The event source mapping delivers one message per invocation (batch size 1)
 and must set `function_response_types = ["ReportBatchItemFailures"]`: without
@@ -25,16 +27,20 @@ import asyncio
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from dataclasses import dataclass
 from datetime import timedelta
 from typing import Any
 
 import boto3
 import httpx
 
+from trialradar.changes.service import ChangeDetector
 from trialradar.clients.clinicaltrials import ClinicalTrialsGovSource
+from trialradar.clients.explain_queue import SqsExplainQueue
 from trialradar.clients.ingest_queue import Command, SqsIngestQueue, decode
 from trialradar.clients.ports import PageTask, TrialSourceUnavailable
 from trialradar.config import Settings, get_settings
+from trialradar.db.changes import SqlChangeRepository
 from trialradar.db.session import get_session_factory
 from trialradar.db.sync import SqlSyncRepository
 from trialradar.ingest.service import IngestLimits, IngestService
@@ -62,9 +68,15 @@ def limits(settings: Settings) -> IngestLimits:
     )
 
 
+@dataclass(frozen=True, slots=True)
+class Services:
+    ingest: IngestService
+    detector: ChangeDetector
+
+
 @asynccontextmanager
-async def build_service(settings: Settings) -> AsyncIterator[IngestService]:
-    """The service with its adapters, for one invocation (its own event loop)."""
+async def build_services(settings: Settings) -> AsyncIterator[Services]:
+    """The services with their adapters, for one invocation (its own event loop)."""
     async with httpx.AsyncClient(timeout=settings.ctgov_timeout_seconds) as client:
         source = ClinicalTrialsGovSource(
             client,
@@ -73,8 +85,9 @@ async def build_service(settings: Settings) -> AsyncIterator[IngestService]:
             max_attempts=settings.ctgov_max_attempts,
             retry_budget_seconds=settings.ctgov_retry_budget_seconds,
         )
-        queue = SqsIngestQueue(boto3.client("sqs"), settings.ingest_queue_url)
-        yield IngestService(
+        sqs = boto3.client("sqs")
+        queue = SqsIngestQueue(sqs, settings.ingest_queue_url)
+        ingest = IngestService(
             source,
             SqlSyncRepository(
                 get_session_factory(),
@@ -85,10 +98,17 @@ async def build_service(settings: Settings) -> AsyncIterator[IngestService]:
             limits(settings),
             catalog_auto_start=settings.catalog_auto_start,
         )
+        detector = ChangeDetector(
+            SqlChangeRepository(get_session_factory()),
+            queue,
+            SqsExplainQueue(sqs, settings.explain_queue_url),
+            batch_size=settings.detect_batch_size,
+        )
+        yield Services(ingest, detector)
 
 
 async def handle_record(
-    record: dict[str, Any], service: IngestService, *, max_receive_count: int
+    record: dict[str, Any], services: Services, *, max_receive_count: int
 ) -> bool:
     """True when the message is done with, False to have it delivered again."""
     fields: dict[str, Any] = {"message_id": record.get("messageId")}
@@ -100,12 +120,15 @@ async def handle_record(
     except (KeyError, ValueError):
         logger.error("Malformed ingest message: left for the DLQ", exc_info=True, extra=fields)
         return False
+    service = services.ingest
     try:
         if isinstance(message, PageTask):
             fields |= {"sync_run_id": str(message.sync_run_id), "page_seq": message.page_seq}
             await service.handle_page(message)
         elif message.kind == "plan_daily":
             await service.plan_daily()
+        elif message.kind == "detect_changes":
+            await services.detector.detect()
         else:
             await service.start_catalog()
     except TrialSourceUnavailable as exc:
@@ -150,20 +173,20 @@ def _kind(message: PageTask | Command) -> str:
 
 
 async def handle_batch(
-    event: dict[str, Any], service: IngestService, *, max_receive_count: int
+    event: dict[str, Any], services: Services, *, max_receive_count: int
 ) -> BatchResponse:
     failures = []
     for record in event.get("Records", []):
-        if not await handle_record(record, service, max_receive_count=max_receive_count):
+        if not await handle_record(record, services, max_receive_count=max_receive_count):
             failures.append({"itemIdentifier": record["messageId"]})
     return {"batchItemFailures": failures}
 
 
 async def run(event: dict[str, Any]) -> BatchResponse:
     settings = get_settings()
-    async with build_service(settings) as service:
+    async with build_services(settings) as services:
         return await handle_batch(
-            event, service, max_receive_count=settings.ingest_max_receive_count
+            event, services, max_receive_count=settings.ingest_max_receive_count
         )
 
 

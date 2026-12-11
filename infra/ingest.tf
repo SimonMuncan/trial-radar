@@ -64,6 +64,13 @@ data "aws_iam_policy_document" "ingest" {
     ]
     resources = [aws_sqs_queue.ingest.arn]
   }
+
+  # The change detection sweep sends one message per significant change.
+  statement {
+    sid       = "SendToExplainQueue"
+    actions   = ["sqs:SendMessage"]
+    resources = [aws_sqs_queue.explain.arn]
+  }
 }
 
 resource "aws_iam_role_policy" "ingest" {
@@ -97,6 +104,7 @@ resource "aws_lambda_function" "ingest" {
       TRIALRADAR_DATABASE_URL             = var.database_url
       TRIALRADAR_INGEST_MAX_RECEIVE_COUNT = tostring(local.ingest_max_receive_count)
       TRIALRADAR_INGEST_QUEUE_URL         = aws_sqs_queue.ingest.url
+      TRIALRADAR_EXPLAIN_QUEUE_URL        = aws_sqs_queue.explain.url
       TRIALRADAR_CATALOG_AUTO_START       = tostring(var.catalog_auto_start)
     }
   }

@@ -91,6 +91,11 @@ class FakeQueue:
     async def send_page(self, task: PageTask) -> None:
         self.sent.append(task)
 
+    detections = 0
+
+    async def request_detection(self) -> None:
+        self.detections += 1
+
 
 class FakeRepository:
     """Keeps the repository's contract in memory: one running run per slot,
@@ -864,3 +869,27 @@ async def test_plan_daily_queues_exhausted_trials_again_before_the_backfill() ->
     assert (result.requeued, result.backfill_started) == (1, True)
     (task,) = queue.sent
     assert repo.runs[task.sync_run_id].query.nct_ids == ("NCT00000001",)
+
+
+# Change detection triggers
+
+
+@pytest.mark.parametrize(("new_versions", "detections"), [(3, 1), (0, 0)])
+async def test_a_finished_run_asks_for_detection_only_with_new_versions(
+    new_versions: int, detections: int
+) -> None:
+    service, _, repo, queue = build(page(A, total=1))
+    run = repo.add(new_versions=new_versions)
+
+    assert await service.handle_page(PageTask(run.id, 0)) is PageOutcome.FINISHED
+
+    assert queue.detections == detections
+
+
+async def test_plan_daily_always_asks_for_detection() -> None:
+    """Reconciliation: a lost detect message is recovered by the next plan."""
+    service, _, _, queue = build()
+
+    await service.plan_daily()
+
+    assert queue.detections == 1

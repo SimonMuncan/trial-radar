@@ -204,6 +204,8 @@ class IngestService:
                 "Quarantined trials queued again after their backoff", extra={"count": requeued}
             )
         backfill = await self.start_backfill()
+        # Reconciliation: a sweep finds whatever a lost detect message left.
+        await self._queue.request_detection()
 
         result = PlanResult(
             resumed=len(resumed),
@@ -404,7 +406,11 @@ class IngestService:
         if result.finished is None:
             await self._queue.send_page(PageTask(run.id, task.page_seq + 1))
             return PageOutcome.STORED
-        self._log_finished(result.finished, {"new_versions": result.finished.run.new_versions})
+        new_versions = result.finished.run.new_versions
+        self._log_finished(result.finished, {"new_versions": new_versions})
+        if new_versions:
+            # After the commit: the sweep must see the new versions.
+            await self._queue.request_detection()
         return PageOutcome.FINISHED
 
     async def _fall_back(

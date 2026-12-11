@@ -72,9 +72,9 @@ root_package = "trialradar"
 include_external_packages = true
 
 [[tool.importlinter.contracts]]
-name = "Ingestion and AI processing communicate only through the queue and the database"
+name = "Ingestion, change detection and AI processing communicate only through queues and the database"
 type = "independence"
-modules = ["trialradar.ingest", "trialradar.summary"]
+modules = ["trialradar.ingest", "trialradar.changes", "trialradar.summary"]
 
 [[tool.importlinter.contracts]]
 name = "Domain logic has no dependencies on the rest of the package"
@@ -84,6 +84,7 @@ forbidden_modules = [
     "trialradar.api",
     "trialradar.auth",
     "trialradar.agent",
+    "trialradar.changes",
     "trialradar.clients",
     "trialradar.db",
     "trialradar.handlers",
@@ -99,6 +100,7 @@ source_modules = [
     "trialradar.topics",
     "trialradar.auth",
     "trialradar.ingest",
+    "trialradar.changes",
     "trialradar.summary",
     "trialradar.agent",
     "trialradar.domain",
