@@ -29,10 +29,14 @@ def running_on_lambda() -> bool:
 
 @lru_cache
 def get_engine() -> AsyncEngine:
+    """hide_parameters: a database error carries its SQL but not its values,
+    which can be thousands of NCT IDs (or anything a user typed)."""
     url = get_settings().database_url
     if running_on_lambda():
-        return create_async_engine(url, poolclass=NullPool)
-    return create_async_engine(url, pool_size=5, max_overflow=5, pool_pre_ping=True)
+        return create_async_engine(url, poolclass=NullPool, hide_parameters=True)
+    return create_async_engine(
+        url, pool_size=5, max_overflow=5, pool_pre_ping=True, hide_parameters=True
+    )
 
 
 @lru_cache
