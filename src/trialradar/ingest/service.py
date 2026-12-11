@@ -45,6 +45,7 @@ from trialradar.clients.ports import (
     TrialQuery,
     TrialSource,
     TrialSourceError,
+    first_load_query,
 )
 from trialradar.domain.versioning import CatalogEntry, TrialSnapshot, catalog_entry, snapshot
 
@@ -149,7 +150,7 @@ class IngestService:
     async def start_first_load(self, mesh_id: str) -> SyncRun | None:
         """Start loading every trial of a topic (all statuses). None when its
         first load is already running."""
-        return await self._start("first_load", mesh_id, TrialQuery(mesh_id=mesh_id))
+        return await self._start("first_load", mesh_id, first_load_query(mesh_id))
 
     async def plan_daily(self) -> PlanResult:
         now = self._now()
@@ -240,6 +241,22 @@ class IngestService:
         await self._queue.send_page(PageTask(run.id, 0))
         logger.info("Sync run started", extra=_run_fields(run))
         return run
+
+    async def abandon_page(self, task: PageTask, error: str) -> bool:
+        """The page's message failed on its last delivery and goes to the DLQ:
+        fail the run, if it is still at this page, so the daily plan does not
+        resume it from that page again and again. True if it was failed."""
+        failed = await self._repo.fail_run(task.sync_run_id, error, at_page=task.page_seq)
+        if failed:
+            logger.error(
+                "Sync run failed: its page failed on the last delivery",
+                extra={
+                    "sync_run_id": str(task.sync_run_id),
+                    "page_seq": task.page_seq,
+                    "error": error,
+                },
+            )
+        return failed
 
     # Pages
 

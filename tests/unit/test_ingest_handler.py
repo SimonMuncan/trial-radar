@@ -14,12 +14,14 @@ from trialradar.config import Settings
 from trialradar.handlers.ingest import handle_batch, limits
 
 RUN = uuid.UUID("6f1c2b1e-8a0e-4f43-9d55-1c7f5a3c2b10")
+MAX_RECEIVES = 5
 
 
 class FakeService:
     def __init__(self, error: Exception | None = None) -> None:
         self.error = error
         self.calls: list[Any] = []
+        self.abandoned = []
 
     async def _call(self, what: Any) -> None:
         self.calls.append(what)
@@ -35,16 +37,33 @@ class FakeService:
     async def start_catalog(self) -> None:
         await self._call("start_catalog")
 
+    async def abandon_page(self, task: PageTask, error: str) -> bool:
+        self.abandoned.append((task, error))
+        if self.abandon_error:
+            raise self.abandon_error
+        return True
 
-def record(body: str, message_id: str = "m-1", run_id: str | None = None) -> dict[str, Any]:
+    abandoned: list[tuple[PageTask, str]]
+    abandon_error: Exception | None = None
+
+
+def record(
+    body: str, message_id: str = "m-1", run_id: str | None = None, receive_count: int | None = 1
+) -> dict[str, Any]:
     rec: dict[str, Any] = {"messageId": message_id, "body": body, "messageAttributes": {}}
+    if receive_count is not None:
+        rec["attributes"] = {"ApproximateReceiveCount": str(receive_count)}
     if run_id:
         rec["messageAttributes"]["sync_run_id"] = {"dataType": "String", "stringValue": run_id}
     return rec
 
 
 async def batch(service: FakeService, *records: dict[str, Any]) -> dict[str, Any]:
-    return await handle_batch({"Records": list(records)}, service)  # type: ignore[arg-type]
+    return await handle_batch(
+        {"Records": list(records)},
+        service,  # type: ignore[arg-type]
+        max_receive_count=MAX_RECEIVES,
+    )
 
 
 @pytest.mark.parametrize(
@@ -134,3 +153,68 @@ def test_limits_come_from_the_settings() -> None:
         "catalog": 1_400,
         "backfill": 50,
     }
+
+
+# Poison pages
+
+
+class Permanent(Exception):
+    pass
+
+
+@pytest.mark.parametrize(
+    "error", [Permanent("number of query arguments"), TrialSourceUnavailable("HTTP 503")]
+)
+async def test_a_page_failing_on_its_last_delivery_fails_its_run(error: Exception) -> None:
+    service = FakeService(error)
+
+    response = await batch(service, record(encode(PageTask(RUN, 3)), receive_count=MAX_RECEIVES))
+
+    # Still reported: the message goes on to the DLQ.
+    assert response == {"batchItemFailures": [{"itemIdentifier": "m-1"}]}
+    assert service.abandoned == [(PageTask(RUN, 3), f"{type(error).__name__}: {error}")]
+
+
+@pytest.mark.parametrize("receive_count", [1, MAX_RECEIVES - 1])
+async def test_a_page_failing_on_an_earlier_delivery_keeps_its_run(receive_count: int) -> None:
+    service = FakeService(Permanent("boom"))
+
+    response = await batch(service, record(encode(PageTask(RUN, 3)), receive_count=receive_count))
+
+    assert response == {"batchItemFailures": [{"itemIdentifier": "m-1"}]}
+    assert service.abandoned == []
+
+
+async def test_a_command_failing_on_its_last_delivery_has_no_run_to_fail() -> None:
+    service = FakeService(Permanent("boom"))
+
+    await batch(service, record(encode(Command("plan_daily")), receive_count=MAX_RECEIVES))
+
+    assert service.abandoned == []
+
+
+async def test_a_message_without_a_receive_count_is_never_taken_for_the_last(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    service = FakeService(Permanent("boom"))
+
+    with caplog.at_level(logging.WARNING, "trialradar.handlers"):
+        await batch(service, record(encode(PageTask(RUN, 3)), receive_count=None))
+
+    assert service.abandoned == []
+    assert "No ApproximateReceiveCount" in caplog.text
+
+
+async def test_failing_to_fail_the_run_is_logged_and_the_message_still_reported(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    service = FakeService(Permanent("boom"))
+    service.abandon_error = RuntimeError("database down")
+
+    with caplog.at_level(logging.ERROR, "trialradar.handlers"):
+        response = await batch(
+            service, record(encode(PageTask(RUN, 3)), receive_count=MAX_RECEIVES)
+        )
+
+    assert response == {"batchItemFailures": [{"itemIdentifier": "m-1"}]}
+    assert "Could not fail the run" in caplog.text

@@ -12,6 +12,11 @@ Every message ends in one of two ways:
   source is unavailable (WARNING), the message is malformed or anything
   unexpected happened (ERROR with the stack trace).
 
+A page that fails on its last delivery (ApproximateReceiveCount reaches
+maxReceiveCount) fails its run first, in its own transaction: the message
+still goes to the DLQ, but the run ends failed instead of being resumed from
+that page by every daily plan.
+
 The handler never raises, so one bad message never fails the others. Message
 bodies are not logged; a run appears as its sync_run_id.
 """
@@ -77,7 +82,9 @@ async def build_service(settings: Settings) -> AsyncIterator[IngestService]:
         )
 
 
-async def handle_record(record: dict[str, Any], service: IngestService) -> bool:
+async def handle_record(
+    record: dict[str, Any], service: IngestService, *, max_receive_count: int
+) -> bool:
     """True when the message is done with, False to have it delivered again."""
     fields: dict[str, Any] = {"message_id": record.get("messageId")}
     run_id = (record.get("messageAttributes") or {}).get("sync_run_id", {}).get("stringValue")
@@ -101,32 +108,58 @@ async def handle_record(record: dict[str, Any], service: IngestService) -> bool:
             "Source unavailable: message will be delivered again",
             extra={**fields, "kind": _kind(message), "error": str(exc)},
         )
-        return False
-    except Exception:
+        error: Exception = exc
+    except Exception as exc:
         logger.error(
             "Ingest message failed: it will be delivered again",
             exc_info=True,
             extra={**fields, "kind": _kind(message)},
         )
+        error = exc
+    else:
+        return True
+    if isinstance(message, PageTask) and _last_delivery(record, max_receive_count, fields):
+        try:
+            await service.abandon_page(message, f"{type(error).__name__}: {error}")
+        except Exception:
+            logger.error(
+                "Could not fail the run of a page on its last delivery",
+                exc_info=True,
+                extra=fields,
+            )
+    return False
+
+
+def _last_delivery(record: dict[str, Any], max_receive_count: int, fields: dict[str, Any]) -> bool:
+    count = (record.get("attributes") or {}).get("ApproximateReceiveCount")
+    if count is None:
+        logger.warning(
+            "No ApproximateReceiveCount on the message: last delivery unknown", extra=fields
+        )
         return False
-    return True
+    return int(count) >= max_receive_count
 
 
 def _kind(message: PageTask | Command) -> str:
     return "page" if isinstance(message, PageTask) else message.kind
 
 
-async def handle_batch(event: dict[str, Any], service: IngestService) -> BatchResponse:
+async def handle_batch(
+    event: dict[str, Any], service: IngestService, *, max_receive_count: int
+) -> BatchResponse:
     failures = []
     for record in event.get("Records", []):
-        if not await handle_record(record, service):
+        if not await handle_record(record, service, max_receive_count=max_receive_count):
             failures.append({"itemIdentifier": record["messageId"]})
     return {"batchItemFailures": failures}
 
 
 async def run(event: dict[str, Any]) -> BatchResponse:
-    async with build_service(get_settings()) as service:
-        return await handle_batch(event, service)
+    settings = get_settings()
+    async with build_service(settings) as service:
+        return await handle_batch(
+            event, service, max_receive_count=settings.ingest_max_receive_count
+        )
 
 
 def handler(event: dict[str, Any], context: Any) -> BatchResponse:

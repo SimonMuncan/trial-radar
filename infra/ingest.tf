@@ -93,10 +93,11 @@ resource "aws_lambda_function" "ingest" {
 
   environment {
     variables = {
-      TRIALRADAR_ENVIRONMENT        = var.environment
-      TRIALRADAR_DATABASE_URL       = var.database_url
-      TRIALRADAR_INGEST_QUEUE_URL   = aws_sqs_queue.ingest.url
-      TRIALRADAR_CATALOG_AUTO_START = tostring(var.catalog_auto_start)
+      TRIALRADAR_ENVIRONMENT              = var.environment
+      TRIALRADAR_DATABASE_URL             = var.database_url
+      TRIALRADAR_INGEST_MAX_RECEIVE_COUNT = tostring(local.ingest_max_receive_count)
+      TRIALRADAR_INGEST_QUEUE_URL         = aws_sqs_queue.ingest.url
+      TRIALRADAR_CATALOG_AUTO_START       = tostring(var.catalog_auto_start)
     }
   }
 

@@ -221,8 +221,11 @@ class FakeRepository:
         run = self._set(run_id, status="succeeded")
         return FinishedRun(run=run, distinct_trials=len(self.seen.pop(run_id, set())))
 
-    async def fail_run(self, run_id: uuid.UUID, error: str) -> bool:
-        if self.runs[run_id].status != "running":
+    async def fail_run(self, run_id: uuid.UUID, error: str, *, at_page: int | None = None) -> bool:
+        run = self.runs.get(run_id)
+        if run is None or run.status != "running":
+            return False
+        if at_page is not None and run.next_page_seq != at_page:
             return False
         self._set(run_id, status="failed")
         self.errors[run_id] = error
@@ -433,6 +436,30 @@ async def test_a_permanent_source_error_fails_the_run(caplog: pytest.LogCaptureF
     assert repo.errors[run.id] == "source rejected the request: HTTP 400: bad filter"
     assert queue.sent == []
     assert caplog.records[0].sync_run_id == str(run.id)  # type: ignore[attr-defined]
+
+
+async def test_a_page_abandoned_on_its_last_delivery_fails_its_run(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    service, _, repo, _ = build()
+    run = repo.add(next_page_seq=2)
+
+    with caplog.at_level(logging.ERROR, "trialradar.ingest"):
+        assert await service.abandon_page(PageTask(run.id, 2), "InterfaceError: too many")
+
+    assert repo.runs[run.id].status == "failed"
+    assert repo.errors[run.id] == "InterfaceError: too many"
+    assert caplog.records[0].page_seq == 2  # type: ignore[attr-defined]
+
+
+async def test_an_abandoned_page_the_run_has_moved_past_leaves_the_run() -> None:
+    """A late duplicate of an older page must not fail a run that went on."""
+    service, _, repo, _ = build()
+    run = repo.add(next_page_seq=3)
+
+    assert not await service.abandon_page(PageTask(run.id, 2), "boom")
+
+    assert repo.runs[run.id].status == "running"
 
 
 async def test_an_unavailable_source_raises_so_the_queue_retries() -> None:
