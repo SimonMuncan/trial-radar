@@ -49,7 +49,8 @@ CATALOG = {
     "tables": DISTINCT_TRIALS["tables"] | {"catalog_topics", "pending_fetch"},
 }
 
-HEAD = {**CATALOG, "tables": CATALOG["tables"] | {"quarantined_trials"}}
+QUARANTINE = {**CATALOG, "tables": CATALOG["tables"] | {"quarantined_trials"}}
+HEAD = {**QUARANTINE, "tables": QUARANTINE["tables"] | {"trial_changes"}}
 
 USERS_ONLY = {
     "tables": {"users"},

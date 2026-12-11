@@ -21,6 +21,7 @@ from trialradar.db.models.sync_run import SyncRun
 from trialradar.db.models.sync_run_trial import SyncRunTrial
 from trialradar.db.models.topic import Topic
 from trialradar.db.models.trial import Trial
+from trialradar.db.models.trial_change import TrialChange
 from trialradar.db.models.trial_topic import TrialTopic
 from trialradar.db.models.trial_version import TrialVersion
 from trialradar.db.models.user import User
@@ -39,6 +40,7 @@ __all__ = [
     "SyncRunTrial",
     "Topic",
     "Trial",
+    "TrialChange",
     "TrialTopic",
     "TrialVersion",
     "User",
