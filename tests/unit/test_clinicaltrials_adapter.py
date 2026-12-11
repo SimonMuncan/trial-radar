@@ -205,13 +205,12 @@ async def test_a_missing_or_empty_token_means_the_last_page(token: Any) -> None:
 @pytest.mark.parametrize(
     "response",
     [
-        httpx.Response(200, text="<html>maintenance</html>"),
         httpx.Response(200, json={"items": []}),
         httpx.Response(200, json=[]),
     ],
-    ids=["not json", "no studies", "not an object"],
+    ids=["no studies", "not an object"],
 )
-async def test_an_unexpected_body_is_a_source_error(response: httpx.Response) -> None:
+async def test_an_unexpected_json_body_is_a_source_error(response: httpx.Response) -> None:
     with pytest.raises(TrialSourceError):
         await source(Recorder(response)).fetch_page(TrialQuery(), None)
 
@@ -247,7 +246,7 @@ async def test_other_client_errors_fail_at_once(status: int) -> None:
     assert len(recorder.requests) == 1
 
 
-@pytest.mark.parametrize("status", [429, 500, 502, 503, 504])
+@pytest.mark.parametrize("status", [403, 429, 500, 502, 503, 504])
 async def test_transient_status_is_retried_with_backoff(status: int) -> None:
     recorder = Recorder(httpx.Response(status), httpx.Response(status), ok(page_body([])))
 
@@ -255,6 +254,38 @@ async def test_transient_status_is_retried_with_backoff(status: int) -> None:
 
     assert page.studies == []
     assert recorder.sleeps == [1.0, 2.0]
+
+
+BLOCKED = "<!doctype html><title>403</title>403 Forbidden"
+
+
+async def test_a_403_html_page_is_retried_then_gives_up() -> None:
+    """An edge block (HTML 403) is transient: retried within the attempts and
+    the wait budget, then the source is unavailable (SQS retries the page)."""
+    recorder = Recorder(*(httpx.Response(403, text=BLOCKED) for _ in range(3)))
+
+    with pytest.raises(TrialSourceUnavailable) as raised:
+        await source(recorder, max_attempts=3).fetch_page(TrialQuery(), None)
+
+    assert "HTTP 403" in str(raised.value)
+    assert len(recorder.requests) == 3
+    assert recorder.sleeps == [1.0, 2.0]
+
+
+async def test_a_200_that_is_not_json_is_retried() -> None:
+    recorder = Recorder(httpx.Response(200, text="<html>maintenance</html>"), ok(page_body([])))
+
+    page = await source(recorder).fetch_page(TrialQuery(), None)
+
+    assert page.studies == []
+    assert recorder.sleeps == [1.0]
+
+
+async def test_a_200_that_is_never_json_makes_the_source_unavailable() -> None:
+    recorder = Recorder(*(httpx.Response(200, text="<html>maintenance</html>") for _ in range(3)))
+
+    with pytest.raises(TrialSourceUnavailable, match="not JSON"):
+        await source(recorder, max_attempts=3).fetch_page(TrialQuery(), None)
 
 
 async def test_timeouts_and_connection_errors_are_retried() -> None:

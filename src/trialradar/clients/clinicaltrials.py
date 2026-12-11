@@ -14,9 +14,9 @@ Behaviour verified against the live API (version 2.0.5, 2026-12-10):
   updated studies move to the end instead of reshuffling earlier pages.
 - Error bodies are plain text, not JSON; there are no rate-limit headers.
 
-Retries: timeouts, connection errors, 429 and 5xx are retried with
-exponential backoff (Retry-After respected) within `max_attempts` and a total
-waiting budget, then raise TrialSourceUnavailable. Other 4xx raise
+Retries: timeouts, connection errors, 403, 429, 5xx and a 200 whose body is
+not JSON are retried with exponential backoff (Retry-After respected) within
+`max_attempts` and a total waiting budget, then raise TrialSourceUnavailable. Other 4xx raise
 TrialSourceError at once. Logs carry the status and attempt, never the URL or
 its query string.
 """
@@ -58,7 +58,10 @@ MESH_ID = re.compile(r"D\d{6,9}")
 NCT_ID = re.compile(r"NCT\d{8}")
 STATUS = re.compile(r"[A-Z_]+")
 
-RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
+# 403 too: the API's edge answers a firewall or rate-limit block with an HTML
+# 403, which passes; a real refusal still ends in TrialSourceUnavailable once
+# the attempts or the wait budget are spent.
+RETRY_STATUSES = frozenset({403, 429, 500, 502, 503, 504})
 BACKOFF_BASE_SECONDS = 1.0
 
 Sleep = Callable[[float], Awaitable[None]]
@@ -157,14 +160,11 @@ class ClinicalTrialsGovSource:
             params["countTotal"] = "true"
         else:
             params["pageToken"] = page_token
-        response = await self._get_with_retries(params)
-        try:
-            body = response.json()
-        except ValueError as exc:
-            raise TrialSourceError("response is not JSON") from exc
-        return _parse_page(body)
+        return _parse_page(await self._get_with_retries(params))
 
-    async def _get_with_retries(self, params: dict[str, str]) -> httpx.Response:
+    async def _get_with_retries(self, params: dict[str, str]) -> Any:
+        """The JSON body of a 200 response. A 200 whose body is not JSON (an
+        error page from a proxy) is retried like a 5xx."""
         waited = 0.0
         for attempt in range(1, self._max_attempts + 1):
             retry_after: float | None = None
@@ -174,11 +174,15 @@ class ClinicalTrialsGovSource:
                 reason = type(exc).__name__
             else:
                 if response.status_code == 200:
-                    return response
-                if response.status_code not in RETRY_STATUSES:
+                    try:
+                        return response.json()
+                    except ValueError:
+                        reason = "HTTP 200 with a body that is not JSON"
+                elif response.status_code not in RETRY_STATUSES:
                     raise self._client_error(response)
-                reason = f"HTTP {response.status_code}"
-                retry_after = _retry_after_seconds(response)
+                else:
+                    reason = f"HTTP {response.status_code}"
+                    retry_after = _retry_after_seconds(response)
 
             if attempt == self._max_attempts:
                 break
