@@ -205,15 +205,35 @@ Run kinds:
   (`= ANY(:ids)`, `unnest(...)`, `jsonb_to_recordset(...)`), so a statement's
   parameter count never grows with the page (asyncpg allows 32,767; one
   Vasculitis page alone has about 32,000 trial-topic links).
-- **Failures:** the source client retries (3 attempts, 30 s each, 20 s wait
-  budget), so a page takes about 110 s at worst. A failed message is retried
-  by SQS (visibility 1,080 s, 6 × the 180 s timeout). On the last of 5
-  deliveries the handler fails the run with the error, in its own
-  transaction, before the message goes to the DLQ, so a poison page is not
-  resumed by every plan. Runs interrupted otherwise (a lost message, an
-  outage longer than the retries) are resumed from their checkpoint by the
-  next `plan_daily`. `make dlq` shows the DLQ (depth, kind and `sync_run_id`
-  per message, never bodies); `make dlq-redrive` moves its messages back.
+- **Failures:** the source client retries timeouts, connection errors, 403,
+  429, 5xx and a 200 whose body is not JSON (3 attempts, 30 s each, 20 s wait
+  budget), so a page takes about 110 s at worst; other 4xx fail the run at
+  once. A failed message is retried by SQS (visibility 1,080 s, 6 × the 180 s
+  timeout). On the last of 5 deliveries the handler fails the run with the
+  error, in its own transaction, before the message goes to the DLQ. Runs
+  interrupted otherwise (a timeout, a crash, a lost message) are resumed from
+  their checkpoint by the next `plan_daily`. `make dlq` shows the DLQ (depth,
+  kind and `sync_run_id` per message, never bodies); `make dlq-redrive` moves
+  its messages back.
+- **Poison trials:** a page is stored with one statement per table. When that
+  raises a data or integrity error, the page is stored again trial by trial,
+  each in its own savepoint (about 13 s for a full page of a broad topic); a
+  trial that still fails goes to `quarantined_trials` with its error (one
+  ERROR log) and the rest of the page is stored. Later pages and backfills skip
+  it. Connection errors and timeouts still fail the page.
+- **Giving up** (`sync_max_attempts`, 3): a stale run already resumed 3 times
+  is failed instead of resumed; a topic whose first load failed 3 times in a
+  row is no longer planned (one ERROR; reset by a successful load); an NCT ID
+  held by 3 failed backfills is quarantined. `make quarantine` lists what was
+  given up on; `make quarantine-release` releases all of it, one trial (queued
+  for the next backfill) or one topic (planned again). A source outage of
+  about three days therefore stops the topics and IDs it hit until released.
+- **Daily gap fallback:** when page 0 of a daily run reports more studies than
+  its budget (60 pages of 1,000; about 2 to 3 months of updates at the measured
+  ~1,000 per weekday), the run fetches nothing: it sets `reload_requested_at`
+  on every followed topic, finishes as succeeded with `fallback` set (so the
+  watermark moves on), and their first loads start at once. `loaded_at` stays
+  set meanwhile, so overviews keep working.
 - Ingest does no LLM work. Phase 2 adds the diff and the changes queue; the
   explain worker calls the LLM only for trials of followed topics.
 
@@ -499,7 +519,7 @@ The schema is managed by Alembic; see Database Migrations. Built in phase 1:
 
 - `users`: `id`, `cognito_sub` (unique), `created_at` (no email; Cognito owns it)
 - `topics`: `mesh_id` (PK), `term` (trigram index), `study_count`,
-  `loaded_at`, `refreshed_at`
+  `loaded_at`, `reload_requested_at`, `load_failures`, `refreshed_at`
 - `bundles`: `id`, `slug`, `name`, `description`, `published`, `archived_at`,
   `created_by`; `bundle_topics`: `bundle_id`, `mesh_id`
 - `user_topics`, `user_bundles`: what a user follows, with `followed_at`;
@@ -514,10 +534,13 @@ The schema is managed by Alembic; see Database Migrations. Built in phase 1:
 - `sync_runs`: `id` (correlation id), `topic_id` (first loads), `kind`,
   `status` (running, succeeded, failed), `query` (frozen), `heartbeat_at`,
   `next_page_seq`, `page_token`, `total_count`, `fetched`, `new_versions`,
-  `error`, `started_at`, `finished_at`
+  `error`, `resumes`, `fallback`, `backfill_attempts` (earlier failed attempts
+  of its IDs), `started_at`, `finished_at`
 - `sync_run_trials`: distinct trials seen by a run (`total_count` check)
 - `catalog_topics`: a catalog run's staged topics, swapped in on its last page
-- `pending_fetch`: NCT IDs queued for a backfill, with `reason`
+- `pending_fetch`: NCT IDs queued for a backfill, with `reason` and `attempts`
+- `quarantined_trials`: `nct_id` (PK), `error`, `first_seen_at`,
+  `last_seen_at`, `sync_run_id`
 
 Planned:
 
@@ -754,7 +777,12 @@ Rheumatology (10 topics) holds 8,100 trials with 103,214 trial-topic links.
   re-normalized, no new baseline).
 - **Outages.** A page survives about 110 s of source errors per delivery and 5
   deliveries (about 90 min); then its run fails and the next `plan_daily`
-  starts what is still due.
+  starts what is still due. After 3 such failures in a row a topic or NCT ID
+  waits for `make quarantine-release`.
+- **Daily fallback gap.** When a daily run falls back to reloads, tracked
+  trials outside the followed topics (kept because a topic was once followed)
+  miss the changes of that gap until the weekly catalog run queues the ones
+  whose topics drifted; changes that keep their topics are not caught up.
 - **Freshness.** The data is only as current as sponsors keep their records.
 - **Demo data.** The demo needs a fixture with a synthetic significant change
   (for example, a trial moving to "terminated"), so it does not depend on real

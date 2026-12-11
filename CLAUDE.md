@@ -36,6 +36,7 @@ make test-live   # contract tests against the public ClinicalTrials.gov API (nee
 make doctor      # end-to-end smoke test of the local stack
 make plan        # run the daily ingest plan now | make catalog: start a catalog run
 make dlq         # ingest DLQ depth, kind and sync_run_id per message | make dlq-redrive
+make quarantine  # trials and topics ingest gave up on | make quarantine-release [ID=...]
 ```
 
 ## Architecture rules
