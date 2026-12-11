@@ -1,6 +1,7 @@
 """SqlSyncRepository's catalog pages, topic swap, pending_fetch and backfill
 runs against Postgres."""
 
+import asyncio
 import json
 import uuid
 from collections.abc import AsyncIterator
@@ -433,3 +434,66 @@ async def test_a_missing_id_found_drifted_later_becomes_drift(
     )
 
     assert await reasons(session_factory) == {"NCT01711359": "drift"}
+
+
+# Lock order
+
+
+async def wait_until_blocked(factory: Factory) -> None:
+    """Until a backend of this database waits for a row lock."""
+    for _ in range(100):
+        async with factory() as session:
+            waiting = await session.scalar(
+                text(
+                    "SELECT count(*) FROM pg_stat_activity"
+                    " WHERE datname = current_database() AND wait_event_type = 'Lock'"
+                )
+            )
+        if waiting:
+            return
+        await asyncio.sleep(0.05)
+    raise AssertionError("nothing waits for a lock")
+
+
+async def test_the_swap_locks_every_topic_in_mesh_id_order_first(
+    repo: SqlSyncRepository, session_factory: Factory
+) -> None:
+    """A follow holds its topics, taken in MeSH ID order. If the swap held a
+    later topic while waiting for an earlier one, a bundle follow waiting for
+    that later topic would deadlock with it.
+
+    D000002 is inserted first and left out of the catalog, so the swap's
+    statements would otherwise lock it (study_count 0) before reaching
+    D000001."""
+    await add_topics(session_factory, D000002=5)
+    await add_topics(session_factory, D000001=5)
+    run_id = await catalog(repo)
+    async with session_factory() as follower:
+        await follower.execute(
+            text("SELECT 1 FROM topics WHERE mesh_id = 'D000001' FOR NO KEY UPDATE")
+        )
+        swap = asyncio.create_task(
+            repo.save_catalog_page(
+                run_id,
+                0,
+                [entry("NCT00000001", "D000001")],
+                next_page_token=None,
+                total_count=1,
+            )
+        )
+        await wait_until_blocked(session_factory)
+
+        # The swap waits for D000001 and holds nothing after it.
+        async with session_factory() as other:
+            await other.execute(
+                text("SELECT 1 FROM topics WHERE mesh_id = 'D000002' FOR NO KEY UPDATE NOWAIT")
+            )
+            await other.rollback()
+        await follower.rollback()
+
+    result = await swap
+    assert result.swap is not None
+    assert await topics(session_factory) == {
+        "D000001": ("Term D000001", 1),
+        "D000002": ("Old D000002", 0),
+    }

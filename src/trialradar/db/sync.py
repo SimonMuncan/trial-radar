@@ -32,6 +32,12 @@ Its last page swaps the counts into topics. A backfill run drains
 pending_fetch into its frozen query; if it fails or is taken over, all its IDs
 go back.
 
+Every statement has a fixed number of bind parameters, however large the page:
+lists go in as one array (`= ANY(:ids)`, `unnest(:a, :b)`) and rows with
+array or JSON columns as one JSON document (`jsonb_to_recordset`). asyncpg
+refuses more than 32,767 parameters, and a page of 1,000 trials has ~12,000
+trial-topic links on average (one trial maps to up to ~400 topics).
+
 `updated_at` columns are maintained by a database trigger; never set here.
 """
 
@@ -40,7 +46,25 @@ from collections.abc import Iterable, Sequence
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import DateTime, and_, delete, exists, func, insert, literal, select, update
+from sqlalchemy import (
+    Date,
+    DateTime,
+    Integer,
+    Text,
+    and_,
+    any_,
+    column,
+    delete,
+    exists,
+    func,
+    insert,
+    literal,
+    select,
+    text,
+    update,
+)
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB
+from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
@@ -76,9 +100,11 @@ from trialradar.domain.versioning import (
     normalize,
 )
 
+# Locks every topic row in MeSH ID order without sending them back (~6,000).
+LOCK_ALL_TOPICS = text(
+    "SELECT count(*) FROM (SELECT 1 FROM topics ORDER BY mesh_id FOR NO KEY UPDATE) AS locked"
+)
 ONE_RUNNING_INDEXES = ("uq_sync_runs_topic_id_running", "uq_sync_runs_kind_running_global")
-# Rows per multi-row INSERT of NCT IDs, well below asyncpg's 32,767 parameters.
-ID_CHUNK = 5_000
 
 
 def _to_run(row: SyncRunRow) -> SyncRun:
@@ -105,6 +131,21 @@ def _same_slot(kind: RunKind, topic_id: str | None) -> Any:
     return and_(SyncRunRow.kind == kind, SyncRunRow.topic_id.is_(None))
 
 
+def _texts(values: Iterable[str]) -> Any:
+    """A list of strings as one bind parameter (text[])."""
+    return literal(list(values), ARRAY(Text))
+
+
+def _in(column_: Any, values: Iterable[str]) -> Any:
+    """`column = ANY(:values)`: one parameter however many values."""
+    return column_ == any_(_texts(values))
+
+
+def _unnest(**arrays: Any) -> Any:
+    """unnest(:a, :b, ...) AS anon(a, b, ...): parallel arrays as rows."""
+    return func.unnest(*arrays.values()).table_valued(*arrays).render_derived()
+
+
 def _unique_by_nct_id(snapshots: Iterable[TrialSnapshot]) -> list[TrialSnapshot]:
     """One snapshot per trial (the last wins), sorted by NCT ID: the lock order."""
     by_id = {snap.nct_id: snap for snap in snapshots}
@@ -122,6 +163,50 @@ def _trial_values(snap: TrialSnapshot) -> dict[str, Any]:
         "phases": list(snap.facts.phases),
         "countries": list(snap.facts.countries),
     }
+
+
+# Columns of a new trial row and of a version row, with their SQL types: the
+# rows are sent as one JSON document and typed by jsonb_to_recordset.
+NEW_TRIAL_COLUMNS: dict[str, Any] = {
+    "nct_id": Text(),
+    "current_version": Integer(),
+    "content_hash": Text(),
+    "hash_version": Integer(),
+    "derived": JSONB(),
+    "last_update_posted": Date(),
+    "overall_status": Text(),
+    "phases": ARRAY(Text),
+    "countries": ARRAY(Text),
+}
+VERSION_COLUMNS: dict[str, Any] = {
+    "nct_id": Text(),
+    "version": Integer(),
+    "content_hash": Text(),
+    "data": JSONB(),
+}
+
+
+def new_rows(snapshots: Sequence[TrialSnapshot]) -> list[dict[str, Any]]:
+    """New trials (version 1) as JSON-ready rows."""
+    rows = []
+    for snap in snapshots:
+        values = _trial_values(snap)
+        posted = values["last_update_posted"]
+        values["last_update_posted"] = posted.isoformat() if posted else None
+        rows.append({"nct_id": snap.nct_id, "current_version": 1, **values})
+    return rows
+
+
+def _json_rows(columns: dict[str, Any], rows: list[dict[str, Any]]) -> Any:
+    """SELECT * FROM jsonb_to_recordset(:rows) AS anon(col type, ...): one
+    parameter for any number of rows, also with array or JSON columns (which
+    unnest cannot carry: it flattens arrays of arrays)."""
+    records = (
+        func.jsonb_to_recordset(literal(rows, JSONB))
+        .table_valued(*(column(name, type_) for name, type_ in columns.items()))
+        .render_derived(with_types=True)
+    )
+    return select(*(records.c[name] for name in columns))
 
 
 class SqlSyncRepository:
@@ -161,12 +246,12 @@ class SqlSyncRepository:
                 if not taken:
                     return None
                 ids = [nct_id for nct_id, _ in taken]
-                await session.execute(delete(PendingFetch).where(PendingFetch.nct_id.in_(ids)))
+                await session.execute(delete(PendingFetch).where(_in(PendingFetch.nct_id, ids)))
                 # A 'missing' trial tracked by now was stored by another run
                 # meanwhile (a first load racing the catalog): nothing to fetch.
                 missing = [nct_id for nct_id, reason in taken if reason == "missing"]
                 tracked = set(
-                    await session.scalars(select(Trial.nct_id).where(Trial.nct_id.in_(missing)))
+                    await session.scalars(select(Trial.nct_id).where(_in(Trial.nct_id, missing)))
                 )
                 fetch = sorted(set(ids) - tracked)
                 if fetch:
@@ -256,12 +341,15 @@ class SqlSyncRepository:
         async with self._sessions() as session, session.begin():
             return await self._finish(session, run_id)
 
-    async def fail_run(self, run_id: uuid.UUID, error: str) -> bool:
+    async def fail_run(self, run_id: uuid.UUID, error: str, *, at_page: int | None = None) -> bool:
+        running = and_(SyncRunRow.id == run_id, SyncRunRow.status == "running")
+        if at_page is not None:
+            running = and_(running, SyncRunRow.next_page_seq == at_page)
         async with self._sessions() as session, session.begin():
             failed = (
                 await session.execute(
                     update(SyncRunRow)
-                    .where(SyncRunRow.id == run_id, SyncRunRow.status == "running")
+                    .where(running)
                     .values(status="failed", finished_at=func.now(), error=error[:2000])
                     .returning(SyncRunRow.kind, SyncRunRow.query)
                 )
@@ -419,11 +507,20 @@ class SqlSyncRepository:
                 terms[mesh_id] = term
         if not counts:
             return
-        stmt = pg_insert(CatalogTopic).values(
-            [
-                {"sync_run_id": run_id, "mesh_id": m, "term": terms[m], "study_count": counts[m]}
-                for m in sorted(counts)
-            ]
+        mesh_ids = sorted(counts)
+        rows = _unnest(
+            mesh_id=_texts(mesh_ids),
+            term=_texts(terms[m] for m in mesh_ids),
+            study_count=literal([counts[m] for m in mesh_ids], ARRAY(Integer)),
+        )
+        stmt = pg_insert(CatalogTopic).from_select(
+            ["sync_run_id", "mesh_id", "term", "study_count"],
+            select(
+                literal(run_id, PG_UUID(as_uuid=True)),
+                rows.c.mesh_id,
+                rows.c.term,
+                rows.c.study_count,
+            ),
         )
         await session.execute(
             stmt.on_conflict_do_update(
@@ -446,15 +543,11 @@ class SqlSyncRepository:
         """
         if not by_id:
             return [], []
-        tracked = set(
-            await session.scalars(select(Trial.nct_id).where(Trial.nct_id.in_(list(by_id))))
-        )
+        tracked = set(await session.scalars(select(Trial.nct_id).where(_in(Trial.nct_id, by_id))))
         stored: dict[str, set[str]] = {nct_id: set() for nct_id in tracked}
         if tracked:
             rows = await session.execute(
-                select(TrialTopic.nct_id, TrialTopic.mesh_id).where(
-                    TrialTopic.nct_id.in_(list(tracked))
-                )
+                select(TrialTopic.nct_id, TrialTopic.mesh_id).where(_in(TrialTopic.nct_id, tracked))
             )
             for nct_id, mesh_id in rows:
                 stored[nct_id].add(mesh_id)
@@ -470,7 +563,14 @@ class SqlSyncRepository:
     ) -> CatalogSwap:
         """The run's counts replace those in topics. Topics the catalog no
         longer reports get study_count 0 and are never deleted: users and
-        bundles may still refer to them."""
+        bundles may still refer to them.
+
+        Every topic row is locked first, in MeSH ID order: the order changes to
+        follows take them in (db.topics), so the swap never holds one topic
+        while waiting for another and cannot deadlock with a bundle follow.
+        Follows wait meanwhile, at most their lock timeout (then HTTP 503).
+        """
+        await session.execute(LOCK_ALL_TOPICS)
         as_of = literal(started_at, DateTime(timezone=True))
         absent = ~exists().where(
             CatalogTopic.sync_run_id == run_id, CatalogTopic.mesh_id == Topic.mesh_id
@@ -549,9 +649,13 @@ class SqlSyncRepository:
         first time by this run."""
         if not nct_ids:
             return set()
+        ids = _unnest(nct_id=_texts(nct_ids))
         rows = await session.scalars(
             pg_insert(SyncRunTrial)
-            .values([{"sync_run_id": run_id, "nct_id": nct_id} for nct_id in nct_ids])
+            .from_select(
+                ["sync_run_id", "nct_id"],
+                select(literal(run_id, PG_UUID(as_uuid=True)), ids.c.nct_id),
+            )
             .on_conflict_do_nothing()
             .returning(SyncRunTrial.nct_id)
         )
@@ -579,18 +683,20 @@ class SqlSyncRepository:
     ) -> None:
         """Queue NCT IDs; an ID queued for both reasons keeps 'drift', the one
         a backfill never skips."""
-        for start in range(0, len(nct_ids), ID_CHUNK):
-            chunk = nct_ids[start : start + ID_CHUNK]
-            stmt = pg_insert(PendingFetch).values(
-                [{"nct_id": nct_id, "reason": reason} for nct_id in chunk]
+        if not nct_ids:
+            return
+        ids = _unnest(nct_id=_texts(nct_ids))
+        # DISTINCT: ON CONFLICT DO UPDATE may touch a row only once per statement.
+        stmt = pg_insert(PendingFetch).from_select(
+            ["nct_id", "reason"], select(ids.c.nct_id, literal(reason, Text)).distinct()
+        )
+        await session.execute(
+            stmt.on_conflict_do_update(
+                index_elements=[PendingFetch.nct_id],
+                set_={"reason": stmt.excluded.reason},
+                where=stmt.excluded.reason == "drift",
             )
-            await session.execute(
-                stmt.on_conflict_do_update(
-                    index_elements=[PendingFetch.nct_id],
-                    set_={"reason": stmt.excluded.reason},
-                    where=stmt.excluded.reason == "drift",
-                )
-            )
+        )
 
     async def _followed(self, session: AsyncSession) -> frozenset[str]:
         return frozenset(await session.scalars(select(followed_topics.c.mesh_id).distinct()))
@@ -600,7 +706,7 @@ class SqlSyncRepository:
             return {}
         rows = await session.scalars(
             select(Trial)
-            .where(Trial.nct_id.in_(nct_ids))
+            .where(_in(Trial.nct_id, nct_ids))
             .order_by(Trial.nct_id)
             .with_for_update()
             .execution_options(populate_existing=True)
@@ -634,9 +740,7 @@ class SqlSyncRepository:
         if new:
             rows = await session.scalars(
                 pg_insert(Trial)
-                .values(
-                    [{"nct_id": s.nct_id, "current_version": 1, **_trial_values(s)} for s in new]
-                )
+                .from_select(list(NEW_TRIAL_COLUMNS), _json_rows(NEW_TRIAL_COLUMNS, new_rows(new)))
                 .on_conflict_do_nothing(index_elements=[Trial.nct_id])
                 .returning(Trial.nct_id)
             )
@@ -688,18 +792,22 @@ class SqlSyncRepository:
     ) -> None:
         if not versions:
             return
+        rows = _json_rows(
+            VERSION_COLUMNS,
+            [
+                {
+                    "nct_id": snap.nct_id,
+                    "version": version,
+                    "content_hash": snap.content_hash,
+                    "data": snap.normalized,
+                }
+                for snap, version in versions
+            ],
+        ).subquery()
         await session.execute(
-            insert(TrialVersion).values(
-                [
-                    {
-                        "nct_id": snap.nct_id,
-                        "version": version,
-                        "content_hash": snap.content_hash,
-                        "data": snap.normalized,
-                        "sync_run_id": run_id,
-                    }
-                    for snap, version in versions
-                ]
+            insert(TrialVersion).from_select(
+                [*VERSION_COLUMNS, "sync_run_id"],
+                select(*rows.c, literal(run_id, PG_UUID(as_uuid=True))),
             )
         )
 
@@ -710,12 +818,16 @@ class SqlSyncRepository:
         if not snapshots:
             return
         await session.execute(
-            delete(TrialTopic).where(TrialTopic.nct_id.in_([s.nct_id for s in snapshots]))
+            delete(TrialTopic).where(_in(TrialTopic.nct_id, [s.nct_id for s in snapshots]))
         )
-        pairs = [
-            {"nct_id": snap.nct_id, "mesh_id": mesh_id}
-            for snap in snapshots
-            for mesh_id in sorted(snap.topic_ids)
-        ]
+        pairs = [(snap.nct_id, mesh_id) for snap in snapshots for mesh_id in sorted(snap.topic_ids)]
         if pairs:
-            await session.execute(insert(TrialTopic).values(pairs))
+            links = _unnest(
+                nct_id=_texts(nct_id for nct_id, _ in pairs),
+                mesh_id=_texts(mesh_id for _, mesh_id in pairs),
+            )
+            await session.execute(
+                insert(TrialTopic).from_select(
+                    ["nct_id", "mesh_id"], select(links.c.nct_id, links.c.mesh_id)
+                )
+            )

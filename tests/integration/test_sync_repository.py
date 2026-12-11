@@ -497,6 +497,18 @@ async def test_finishing_a_first_load_marks_its_topic_loaded(
     assert not (await save(repo, run_id, 1, [A])).applied, "a finished run takes no pages"
 
 
+async def test_failing_a_run_at_a_page_needs_the_run_at_that_page(
+    repo: SqlSyncRepository,
+) -> None:
+    run_id = await first_load(repo)
+
+    assert not await repo.fail_run(run_id, "poison", at_page=1)
+    assert await repo.fail_run(run_id, "poison", at_page=0)
+
+    run = await repo.get_run(run_id)
+    assert run is not None and run.status == "failed"
+
+
 async def test_a_failed_run_keeps_its_error_and_frees_the_slot(
     repo: SqlSyncRepository, session_factory: Factory
 ) -> None:
