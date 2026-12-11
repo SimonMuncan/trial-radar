@@ -1,19 +1,27 @@
 # TrialRadar: Architecture
 
-Status: agreed baseline 2026-12-08; areas, change tracking and watchlists agreed
-2026-12-09. Items marked *open* are still to be confirmed.
+Status: agreed baseline 2026-12-08; change tracking and watchlists agreed
+2026-12-09; MeSH topics and bundles instead of areas agreed 2026-12-10 and
+built in phase 1. Items marked *open* are still to be confirmed.
+
+Phase 1 sections (Topics and Bundles, Ingestion, Serving, Data Model,
+Deployment, Logging, Sizing Constraints) describe what is built. Sections for
+later phases (change detection, explain, embeddings, assistant, watchlists)
+still say "area" where a topic or bundle will be meant; each is revised when
+its phase is designed.
 
 ## Summary
 
 TrialRadar tracks changes in public clinical trials from ClinicalTrials.gov and
-explains what they mean. Users follow a therapeutic area (a preset set of
-conditions), see an overview of its trials, ask an AI
+explains what they mean. Users follow MeSH topics (conditions, from the
+ClinicalTrials.gov catalog) or admin-curated bundles of them (rheumatology
+first), see an overview of a topic's trials, ask an AI
 assistant about them in their own language, and build watchlists that show only
 the significant changes relevant to them, each with a short explanation.
 
 It is an event-driven serverless system on AWS. Lambda functions built from one
-container image: **ingest** loads and versions the trials of each followed area
-and detects what changed, **explain** writes a short AI explanation for each
+container image: **ingest** loads and versions the trials of every followed
+topic and detects what changed, **explain** writes a short AI explanation for each
 significant change and matches it to watchlists, and **api** serves an
 authenticated FastAPI application with an AI assistant. The functions never call
 each other directly; they communicate through SQS queues and share one
@@ -28,18 +36,20 @@ implementation.
 ## User Flow
 
 1. Sign up and log in (Cognito).
-2. Follow an area from a preset list.
-3. The area's first load starts. As soon as it finishes the user sees the area
-   overview: counts by phase, status, sponsor and country.
-4. The user asks the assistant questions about the area in their own language.
+2. Follow topics found by search, or a bundle (a curated set of topics).
+3. A topic nobody followed before starts its first load. As soon as it
+   finishes the user sees the topic's trials, filtered by status, phase and
+   country.
+4. The user asks the assistant questions about their topics in their own
+   language.
 5. The user describes a problem; the assistant proposes a watchlist (filters,
    intent statement, match count, examples); the user confirms or edits it.
 6. From the next sync on, the watchlist feed shows significant changes to its
    trials, each with a short explanation.
 
-**Core principle:** one pipeline per area, shared by all users. Never a pipeline
-per user or per watchlist. Watchlists are a matching step at the end of the
-pipeline.
+**Core principle:** one ingest pipeline for every followed topic, shared by
+all users. Never a pipeline per user or per watchlist. Watchlists are a
+matching step at the end of the pipeline.
 
 ## System Overview
 
@@ -58,7 +68,8 @@ flowchart LR
 
         subgraph compute [Lambda functions, one image]
             direction TB
-            ingest[ingest<br/>per area]
+            iq[[SQS ingest queue<br/>+ DLQ]]
+            ingest[ingest<br/>one page per message]
             sqs[[SQS changes queue<br/>+ DLQ]]
             explain[explain<br/>+ match]
             api[api<br/>FastAPI + assistant]
@@ -73,9 +84,11 @@ flowchart LR
         end
     end
 
-    ctgov -->|trials of an area| ingest
-    sched -->|daily| ingest
-    api -->|async invoke on follow| ingest
+    ctgov -->|pages of trials| ingest
+    sched -->|plan_daily| iq
+    api -->|first load on follow| iq
+    iq --> ingest
+    ingest -->|next page| iq
     ingest -->|nct_id + version| sqs
     sqs --> explain
     user -->|HTTPS + Bearer token| apigw
@@ -96,7 +109,8 @@ Trial card embeddings are written to S3 Vectors for new and changed trials
 ## Architecture Style
 
 **System level: event-driven serverless.** Each function is triggered by an
-event: a schedule or a follow (ingest), a queue message (explain), or an HTTP
+event: a queue message (ingest, from the schedule, a follow or its own
+previous page; explain), or an HTTP
 request (api). Long-running work never happens in the request path.
 
 **Code level: hexagonal, kept lightweight.**
@@ -121,56 +135,87 @@ for a three-week project they add ceremony without benefit.
 
 ### Areas
 
-- An area is a preset: a slug, a name, a list of condition terms (mapped to MeSH
-  where possible) and default filters (active statuses: recruiting, not yet
-  recruiting, active not recruiting).
-- Presets are data, not documentation: they are defined in code
-  (`src/trialradar/areas/presets.py`) and written to `areas` by an idempotent
-  seed (upsert by slug), so a new area is added without touching the docs. Each
-  preset must stay within the sizing constraints.
-- An area is `active` while at least one user follows it; only active areas are
-  synced.
-- Following an area that is not active triggers its first load right away
-  instead of waiting for the daily run: the api Lambda invokes the ingest
-  Lambda asynchronously (`InvocationType=Event`) with
-  `{"area_id": ..., "kind": "first_load"}` and answers without waiting. Lambda's
-  built-in retries for asynchronous invokes cover transient failures; an
-  on-failure destination (an SQS queue) keeps events that still fail, so a lost
-  first load is visible and can be replayed. The api role gets
-  `lambda:InvokeFunction` on the ingest function only.
-- A duplicate first load (two users follow at once, or a retry) is harmless:
-  ingest skips an area that already has a running sync, and content hashes make
-  a repeated load create nothing new.
-- Unfollowing the last follower deactivates the area; its data is kept. On a
-  later re-follow, sync resumes from `last_synced_at`: everything that changed
-  in the gap arrives as one new version per trial, so the gap shows up as one
-  aggregated diff (the source has no intermediate versions).
+- A **topic** is a MeSH condition term from ClinicalTrials.gov (`mesh_id`,
+  `term`, `study_count`). The catalog run refreshes all topics weekly (6,055 on
+  2026-12-10); topics are never deleted, and a followed topic that drops out
+  of the catalog keeps its row with `study_count` 0 and a WARNING.
+- A **bundle** is an admin-curated set of topics (`slug`, name, description,
+  `published`, `archived_at`). Presets are data (`bundles/presets.py`); the seed
+  inserts a preset only when its slug is missing and never touches an existing
+  bundle. Rheumatology has 10 topics.
+- A user follows topics (`user_topics`) and published bundles (`user_bundles`).
+  The view `followed_topics` unions both; only followed topics are ingested.
+  At most `max_followed_topics` (50) direct follows per user: a noise limit,
+  not a cost guard.
+- **First load on the 0 → 1 transition.** A topic follow, a bundle follow, or
+  a topic added to a published bundle that gives a topic its first follower
+  starts its first load in the same transaction that locks the topic rows
+  (lock order: user, bundle, topics by `mesh_id`; `FOR NO KEY UPDATE`).
+  The page message is sent after the commit; a failed send still answers 202
+  and logs an ERROR, and the next `plan_daily` starts the load (topics
+  followed and never loaded). A re-follow loads again unless the topic was
+  loaded within `refollow_reload_after_hours` (24 h).
+- Topics above `topic_max_studies` (25,000; 37 topics on 2026-12-10) cannot be
+  followed or added to a bundle: 422 "search for a narrower term". Search still
+  lists them with `followable: false` and the reason.
+- Unfollowing the last follower (or archiving a bundle) stops the topic's
+  ingestion; its data is kept.
+- Every follow transition sets `lock_timeout` to `api_lock_timeout_seconds`
+  (5 s); a timeout answers 503 with `Retry-After`. The catalog swap locks all
+  topics in `mesh_id` order first, so it never deadlocks with a follow.
+- **Search:** `pg_trgm` word similarity (`<%`, threshold 0.45, measured on the
+  real catalog) or an escaped `ILIKE` substring, ordered by similarity, then
+  `study_count`. Topics with `study_count` 0 are hidden unless followed.
 
 ### Ingestion (`ingest`)
 
-Runs per active area: daily from EventBridge Scheduler, and once on the first
-follow. The first load fetches all trials that match the area's conditions and
-default filters (active statuses). Later syncs fetch the area's trials updated
-since its last successful sync **in any status**, and keep those that are
-active or already tracked: a trial that is terminated or completed leaves the
-active statuses, and a status-filtered query would never see that change. It
-normalizes them, and stores a new version of a trial only when
-the `content_hash` of its normalized content changes. Running it twice on the
-same source data creates nothing new.
+A **sync run** is a chain of page messages on the ingest SQS queue: one
+message `{kind: "page", sync_run_id, page_seq}` per page of up to 1,000
+studies. The handler fetches the page with the run's frozen query and
+checkpoint token, stores it in one transaction that also advances the
+checkpoint (`save_page`, the authority on duplicates), and only after that
+commit sends the next page. A duplicate or late message is acked without
+calling the API. The run id travels as the `sync_run_id` message attribute and
+in every log line: it is the correlation id.
 
-- A trial is stored once even if it belongs to several areas (`trial_areas`).
-- Each new version is diffed against the previous one (domain, pure). The
-  changes are stored in `trial_changes`; for every new version with at least
-  one significant change, ingest sends `{nct_id, version}` to the changes queue.
-- The first load does no LLM work: there is no previous version, so there are
-  no changes to explain.
-- Each run is a `sync_run`. Its id is the **correlation id**: it travels as an
-  SQS message attribute and is logged by both ingest and explain, so one change
-  can be traced end to end.
-- On each run ingest also re-enqueues versions whose significant changes still
-  have no explanation. This reconciliation step makes the database write and
-  the queue send safe without a transactional outbox: a lost message is
-  recovered on the next run.
+Run kinds:
+
+| Kind | Started by | Query | Keeps |
+|---|---|---|---|
+| `first_load` | a 0 → 1 follow, or `plan_daily` for a followed topic never loaded | `AREA[ConditionMeshId]X OR AREA[ConditionAncestorId]X`, all statuses | all |
+| `daily` | `plan_daily`, one global run once any topic is loaded | updated since the watermark minus one day (posting dates are US Eastern) | trials of followed topics, or already tracked |
+| `catalog` | `plan_daily` weekly (`catalog_auto_start`, off locally), or `make catalog` | all studies, MeSH fields only | no trials: refreshes topics, queues NCT IDs |
+| `backfill` | `plan_daily` when NCT IDs are pending | `filter.ids`, batches of 400 IDs (URLs above about 8 KB fail with 414) | all |
+
+- `plan_daily` (EventBridge Scheduler at 06:00 UTC, or `make plan`) resumes
+  stale runs from their checkpoint (no heartbeat for 2 h), then starts what is
+  due: first loads, the daily run, the catalog run, a backfill. Repeating it
+  starts nothing twice.
+- A trial is stored once (`trials`) and linked to every topic it maps to
+  (`trial_topics`: its condition MeSH terms and their ancestors). A new
+  `trial_versions` row is written only when the `content_hash` of the
+  normalized document changes, so a repeated run creates nothing new. Contacts
+  are dropped in normalization and never stored.
+- **Single writer:** only `save_page` writes trials, versions and
+  `trial_topics`. The catalog run stages topics in `catalog_topics`, swaps them
+  in on its last page, and queues into `pending_fetch` untracked trials of
+  followed topics and tracked trials whose topics drifted; a backfill fetches
+  them.
+- **Bounded statements:** every list goes into SQL as one array parameter
+  (`= ANY(:ids)`, `unnest(...)`, `jsonb_to_recordset(...)`), so a statement's
+  parameter count never grows with the page (asyncpg allows 32,767; one
+  Vasculitis page alone has about 32,000 trial-topic links).
+- **Failures:** the source client retries (3 attempts, 30 s each, 20 s wait
+  budget), so a page takes about 110 s at worst. A failed message is retried
+  by SQS (visibility 1,080 s, 6 × the 180 s timeout). On the last of 5
+  deliveries the handler fails the run with the error, in its own
+  transaction, before the message goes to the DLQ, so a poison page is not
+  resumed by every plan. Runs interrupted otherwise (a lost message, an
+  outage longer than the retries) are resumed from their checkpoint by the
+  next `plan_daily`. `make dlq` shows the DLQ (depth, kind and `sync_run_id`
+  per message, never bodies); `make dlq-redrive` moves its messages back.
+- Ingest does no LLM work. Phase 2 adds the diff and the changes queue; the
+  explain worker calls the LLM only for trials of followed topics.
 
 ### Change detection (domain)
 
@@ -217,14 +262,26 @@ take tens of hours on a local CPU model, which is why they are not made.
 ### Serving (`api`)
 
 FastAPI application wrapped by Mangum for Lambda, behind an API Gateway HTTP
-API. Each future frontend screen maps to one endpoint:
+API.
+
+Built in phase 1:
 
 | Endpoint | Purpose |
 |---|---|
-| `GET /areas` | preset areas and whether the caller follows them |
-| `POST /areas/{slug}/follow`, `DELETE /areas/{slug}/follow` | follow (first load if the area is not active) or unfollow |
-| `GET /areas/{slug}/overview` | trials by phase, status, sponsor and country |
-| `POST /ask` | the assistant, optionally scoped to an `area` or a `watchlist` |
+| `GET /topics?q=` | search topics (similarity, then study count); `followable` and the reason when not |
+| `GET /topics/{mesh_id}` | one topic: study count, load state, `loaded_at`, how the caller follows it (directly, via bundles), whether it is followable |
+| `GET /topics/{mesh_id}/trials` | the topic's trials, keyset on `nct_id`; filters status, phase, country; active statuses by default; always `loaded_at` and whether the topic has followers; 409 if never loaded, `load: "loading"` during a load |
+| `GET /me/topics`, `PUT`/`DELETE /me/topics/{mesh_id}` | followed topics; follow (202 when it starts a first load) and unfollow |
+| `GET /bundles`, `GET /bundles/{slug}` | published bundles and their topics |
+| `PUT`/`DELETE /me/bundles/{slug}` | follow and unfollow a bundle |
+| `GET`, `POST /admin/bundles`; `PATCH /admin/bundles/{slug}` | admin: list, create, edit, publish, archive |
+| `PUT`/`DELETE /admin/bundles/{slug}/topics/{mesh_id}` | admin: add (422 above `topic_max_studies`) or remove a topic |
+
+Planned for later phases:
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /ask` | the assistant, optionally scoped to a topic or a `watchlist` |
 | `POST /watchlists/preview` | filters → match count and examples; nothing saved |
 | `POST /watchlists`, `GET /watchlists` | create and list |
 | `GET`, `PATCH`, `DELETE /watchlists/{id}` | one watchlist |
@@ -232,7 +289,7 @@ API. Each future frontend screen maps to one endpoint:
 
 Plus `/auth/*` (below) and `GET /health`. Every endpoint except sign-up,
 confirmation, login, refresh, health and the API docs requires a valid Cognito
-access token.
+access token; `/admin/*` also requires the `admin` group.
 
 ### Assistant (`agent`)
 
@@ -361,16 +418,17 @@ prove a rejected request never reached the Lambda.
 
 ## Data Flows
 
-### Pipeline per area
+### Pipeline
 
 ```mermaid
 flowchart LR
-    sched[Scheduler daily] --> ingest
-    follow[User follows a new area] --> ingest
-    ingest[Ingest per area<br/>fetch, normalize, version] --> diff[Diff + classify<br/>domain, pure]
-    diff -->|significant changes| q[[SQS]]
+    sched[Scheduler daily] --> plan[plan_daily]
+    follow[First follower of a topic] --> ingest
+    plan --> ingest[Ingest runs<br/>page by page, version]
+    ingest --> diff[Diff + classify<br/>domain, pure; phase 2]
+    diff -->|significant changes| q[[SQS changes]]
     q --> explain[Explain change<br/>LLM]
-    ingest -->|new or changed trials| embed[Embed trial card<br/>no LLM]
+    ingest -->|new or changed trials| embed[Embed trial card<br/>no LLM; phase 3]
     explain --> match[Match changes<br/>to watchlists]
     match --> feed[(Watchlist feeds)]
 ```
@@ -379,7 +437,7 @@ flowchart LR
 
 ```mermaid
 sequenceDiagram
-    participant S as Scheduler or follow (async invoke)
+    participant S as plan_daily or follow
     participant I as ingest Lambda
     participant C as ClinicalTrials.gov
     participant P as PostgreSQL
@@ -387,13 +445,14 @@ sequenceDiagram
     participant E as explain Lambda
     participant B as Bedrock
 
-    S->>I: sync area
-    I->>P: start sync_run (correlation id), read last_synced_at
-    I->>C: fetch area trials updated since then (pages of up to 1,000)
+    S->>P: start sync_run (correlation id, frozen query)
+    S->>Q: page 0
+    Q->>I: page n
+    I->>C: fetch the page (up to 1,000 trials)
     loop each trial
         I->>I: normalize, compute content_hash
         alt new trial or hash changed
-            I->>P: insert trial_version (version + 1), link trial_areas
+            I->>P: insert trial_version (version + 1), link trial_topics
             I->>I: diff with previous version, classify
             I->>P: insert trial_changes
             opt significant changes
@@ -401,8 +460,8 @@ sequenceDiagram
             end
         end
     end
-    I->>Q: re-enqueue versions with unexplained significant changes
-    I->>P: finish sync_run, set last_synced_at
+    I->>P: advance the checkpoint (same transaction)
+    I->>Q: page n + 1, or finish the sync_run on the last page
     Q->>E: batch of messages
     E->>P: read significant changes of the version
     E->>B: explain (1-2 sentences, cites NCT ID)
@@ -436,29 +495,41 @@ sequenceDiagram
 
 PostgreSQL is the source of truth; vectors are derived and can be rebuilt.
 
-The schema is managed by Alembic; see Database Migrations.
+The schema is managed by Alembic; see Database Migrations. Built in phase 1:
 
 - `users`: `id`, `cognito_sub` (unique), `created_at` (no email; Cognito owns it)
-- `areas`: `id`, `slug`, `name`, `conditions` (condition terms, MeSH where
-  possible), `default_filters` (active statuses), `active`, `last_synced_at`
-- `user_areas`: `user_id`, `area_id`, `followed_at`
-- `trials`: `nct_id` (PK), `current_version`, `first_seen_at`
-- `trial_areas`: `nct_id`, `area_id` (a trial is stored once, linked to every
-  area it matches)
+- `topics`: `mesh_id` (PK), `term` (trigram index), `study_count`,
+  `loaded_at`, `refreshed_at`
+- `bundles`: `id`, `slug`, `name`, `description`, `published`, `archived_at`,
+  `created_by`; `bundle_topics`: `bundle_id`, `mesh_id`
+- `user_topics`, `user_bundles`: what a user follows, with `followed_at`;
+  view `followed_topics` (direct follows plus topics of published, unarchived
+  followed bundles)
+- `trials`: `nct_id` (PK), `current_version`, `content_hash`, `hash_version`,
+  `derived` (facts for filters), `last_update_posted`, `overall_status`,
+  `phases`, `countries` (GIN indexes), `first_seen_at`
+- `trial_topics`: `nct_id`, `mesh_id`
 - `trial_versions`: `nct_id`, `version`, `content_hash`, `data` (normalized
   JSON), `fetched_at`, `sync_run_id`
-- `sync_runs`: `id` (correlation id), `area_id`, `kind` (first load or daily),
-  `since_date`, `started_at`, `finished_at`, `status`, `fetched`,
-  `new_versions`
+- `sync_runs`: `id` (correlation id), `topic_id` (first loads), `kind`,
+  `status` (running, succeeded, failed), `query` (frozen), `heartbeat_at`,
+  `next_page_seq`, `page_token`, `total_count`, `fetched`, `new_versions`,
+  `error`, `started_at`, `finished_at`
+- `sync_run_trials`: distinct trials seen by a run (`total_count` check)
+- `catalog_topics`: a catalog run's staged topics, swapped in on its last page
+- `pending_fetch`: NCT IDs queued for a backfill, with `reason`
+
+Planned:
+
 - `trial_changes`: `id`, `nct_id`, `from_version`, `to_version`, `type`,
   `field`, `before`, `after`, `significant`, `explanation`, `detected_at`
-- `watchlists`: `id`, `user_id`, `area_id`, `name`, `filters` (jsonb),
-  `intent_text`, `intent_embedding`, `created_at`
+- `watchlists`: `id`, `user_id`, `name`, `filters` (jsonb), `intent_text`,
+  `intent_embedding`, `created_at` (its scope is decided in phase 4)
 - `watchlist_feed`: `watchlist_id`, `change_id`, `relevance`, `seen_at`
 
-S3 Vectors index: one vector per trial, key `{nct_id}`, embedding of the current
-trial card; filterable metadata `areas`, `phase`, `status`, `countries`;
-non-filterable metadata `version` (the embedded version).
+S3 Vectors index (phase 3): one vector per trial, key `{nct_id}`, embedding of
+the current trial card; filterable metadata `topics`, `phase`, `status`,
+`countries`; non-filterable metadata `version` (the embedded version).
 
 ## Database Migrations
 
@@ -490,16 +561,23 @@ non-filterable metadata `version` (the embedded version).
    `infra/image.auto.tfvars`. The Dockerfile's base images are pinned by digest
    and the build has no provenance attestation, so the ID changes only when the
    code or dependencies change, and OpenTofu updates the Lambdas only then.
-2. OpenTofu applies Cognito, the Lambdas (`infra/lambda.tf`) and the HTTP API
-   (`infra/apigw.tf`), and writes `.env.local` including `API_URL`.
+2. OpenTofu applies Cognito, the Lambdas (`infra/lambda.tf`), the HTTP API
+   (`infra/apigw.tf`) and the ingest queue, DLQ, Lambda and schedule
+   (`infra/ingest.tf`), and writes `.env.local` including `API_URL`.
 3. `make migrate-lambda` runs the migrations through the migrate Lambda.
 
 Functions (same image, different `image_config.command`):
 
 | Function | Handler | Timeout | Concurrency | Role permissions |
 |---|---|---|---|---|
-| `api` | `handlers.api.handler` | 29 s (gateway limit 30 s) | unreserved | own log group; `cognito-idp:AdminConfirmSignUp` on the pool only when `cognito_auto_confirm` (local) |
+| `api` | `handlers.api.handler` | 29 s (gateway limit 30 s) | unreserved | own log group; `sqs:SendMessage` on the ingest queue (first loads); `cognito-idp:AdminConfirmSignUp` on the pool only when `cognito_auto_confirm` (local) |
+| `ingest` | `handlers.ingest.handler` | 180 s, 1,024 MB (a full page is about 18 MB of JSON) | SQS mapping: batch 1, maximum concurrency 2, partial batch failures | own log group; receive, delete, attributes and visibility on the ingest queue; `sqs:SendMessage` on it (next page) |
 | `migrate` | `handlers.migrate.handler` | 300 s | reserved 1 | own log group |
+
+The ingest queue keeps messages 14 days; after 5 deliveries they move to the
+DLQ. EventBridge Scheduler sends `{kind: "plan_daily"}` at 06:00 UTC; its state
+is a variable, `DISABLED` in `envs/local.tfvars` so a real plan never races
+integration tests (locally: `make plan`).
 
 `SignUp`, `ConfirmSignUp` and `InitiateAuth` are public Cognito operations that
 IAM does not govern, so the api role needs no permission for them (verified on
@@ -513,7 +591,13 @@ environment variables from OpenTofu; `database_url` is a sensitive variable.
   `timestamp`, `level`, `message`, `logger` and `requestId`, plus any `extra=`
   fields as top-level keys. An exception is one record with `errorType`,
   `errorMessage` and `stackTrace`. No logging library and no formatter of our
-  own. Application level from the `log_level` variable (default `INFO`); system
+  own.
+- **Size cap:** a log record factory (`logs.py`) truncates the message, the
+  exception message and the stack trace to 16 KB each, with a marker; an
+  oversized stack keeps its innermost frames and notes how many were dropped.
+  No line can exceed CloudWatch's 256 KB event limit or break its JSON. The
+  engine runs with `hide_parameters=True`, so SQL errors never carry their
+  bind parameters. Application level from the `log_level` variable (default `INFO`); system
   level `INFO`, which keeps the platform `REPORT` line (duration, memory, init)
   on AWS. Locally, uvicorn and the migrate CLI print plain text.
 - **Access line:** the API logs one record per request (`trialradar.access`):
@@ -527,8 +611,8 @@ environment variables from OpenTofu; `database_url` is a sensitive variable.
   or request bodies. A user appears only as our internal `users.id`. A unit test
   runs the auth flow and searches every log record for these values.
 - **Correlation:** the ingest run id (`sync_runs.id`) travels as an SQS message
-  attribute and is logged by both ingest and explain, so one change can be
-  traced end to end (see Ingestion).
+  attribute and is logged with every page (`sync_run_id`, `page_seq`); explain
+  will log it too, so one change can be traced end to end (see Ingestion).
 - **Noise:** `trialradar/logs.py` mutes libraries that log at INFO without
   value (Alembic plugins, botocore, Mangum's own access line). It runs when the
   `trialradar` package is imported, because Alembic logs while it is imported.
@@ -541,8 +625,9 @@ src/trialradar/
 ├── handlers/        Lambda entry points: api, ingest, explain, migrate
 ├── api/             FastAPI app, routers (incl. /auth) and dependencies
 ├── auth/            access token validation (framework-free)
-├── areas/           area presets (data) and the follow service
-├── ingest/          ingestion service (fetch, version, diff, enqueue)
+├── bundles/         bundle presets (data)
+├── topics/          topic search, follows and bundles (service)
+├── ingest/          ingestion service (sync runs, page by page)
 ├── explain/         change explanation and watchlist matching
 ├── agent/           assistant loop and tools
 ├── domain/          pure logic (normalization, hashing, diffing, trial card, filters)
@@ -562,6 +647,7 @@ Layer rules, enforced by import-linter in CI:
 - `ingest` and `explain` must not import each other; they meet only through
   the queue message and the database.
 - `domain` imports nothing from the rest of the package.
+- Services (`ingest`, `topics`, `explain`, `agent`) depend only on ports.
 - Only `handlers` and `api` may import FastAPI or Lambda-specific code;
   `auth` stays framework-free.
 
@@ -586,19 +672,21 @@ Application code is identical in both; only configuration differs.
 
 ## Sizing Constraints
 
-Design limits per area. They keep every Lambda invocation well inside its time
-budget and keep watchlists meaningful; they were validated against real
-ClinicalTrials.gov data before phase 1.
+Measured on real ClinicalTrials.gov data on 2026-12-10. All limits are
+settings, so they can follow the data without code changes.
 
 | Constraint | Limit | Effect |
 |---|---|---|
-| Active trials per area | 5,000 | A preset must stay below it; a first load above it fails its sync run with a clear error instead of running long. |
-| First-load chunk | 2,000 trials (2 API pages) per invocation | A larger first load checkpoints its page token in the sync run and continues in a follow-up invocation. |
-| Daily sync | all statuses, updated since the last sync | Small by nature; no chunking needed below the area limit. |
-| Watchlist preview | exact match count + up to 5 examples; soft limit 200 matches | Above 200 the preview flags the watchlist as broad and the assistant suggests narrowing it; saving is still allowed. 0 matches is flagged too. |
-| Feed backfill for a new watchlist | 30 days | Configurable. |
+| Studies per followed topic | `topic_max_studies` 25,000 | 37 of 6,055 topics are above; they cannot be followed (422). |
+| Page | 1,000 studies, one SQS message | About 110 s at worst with retries, inside the 180 s timeout. |
+| Pages per run | first load and daily 60, backfill 50, catalog 1,400 | A run that would exceed it fails with a clear error instead of running long. The catalog is about 616 pages (16 min locally). |
+| Backfill | 20,000 IDs per run, 400 per request | The rest waits for the next run. |
+| Followed topics per user | 50 direct follows | A noise limit. |
+| Trial-topic links per trial | average 12, p99 46, max 415 (Vasculitis trials average 38) | Statement sizes do not depend on it (array parameters). |
+| Watchlist preview (phase 4) | exact match count + up to 5 examples; soft limit 200 matches | Above 200 the preview flags the watchlist as broad; 0 matches is flagged too. |
+| Feed backfill for a new watchlist (phase 4) | 30 days | Configurable. |
 
-All limits are settings, so they can follow the data without code changes.
+Rheumatology (10 topics) holds 8,100 trials with 103,214 trial-topic links.
 
 ## Key Decisions
 
@@ -611,8 +699,8 @@ All limits are settings, so they can follow the data without code changes.
    same locally and on AWS.
 4. **One container image, all functions.** One build and one deploy; shared
    code needs no separate packaging.
-5. **One pipeline per area, shared by all users.** Cost and load grow with the
-   number of areas, not users or watchlists. Watchlists are a matching step at
+5. **One pipeline for all followed topics, shared by all users.** Cost and
+   load grow with the number of followed topics, not users or watchlists. Watchlists are a matching step at
    the end.
 6. **Versioned snapshots with content hashes, diffed in the domain.** A new
    version only when the normalized content changes; changes are classified by
@@ -637,15 +725,36 @@ All limits are settings, so they can follow the data without code changes.
     emulator and AWS.
 14. **Async I/O throughout.** SQLAlchemy with asyncpg, async ports and services.
     The gain on Lambda comes from concurrency inside one invocation: ingestion
-    fetches pages concurrently, the explain worker processes a batch
+    runs pages concurrently up to the queue mapping's limit, the explain worker processes a batch
     concurrently (bounded), and the agent can run independent tool calls in
     parallel. boto3 is synchronous, so AWS adapters wrap it in
     `asyncio.to_thread`.
+15. **MeSH topics instead of hand-made areas** (2026-12-10). Users follow what
+    ClinicalTrials.gov itself indexes; bundles give curated starting points.
+16. **One page per SQS message with a database checkpoint.** A run survives
+    timeouts, retries and outages; duplicates are detected in the page's
+    transaction, and a poison page fails its run on the last delivery.
 
 ## Known Limits and Risks
 
 - **History starts at the first load.** The source API does not provide earlier
-  versions, so a new area has an overview but no changes yet.
+  versions, so a newly followed topic has trials but no changes yet.
+- **MeSH coverage.** 21% of all studies (130,826 of 615,411) and 22% of active
+  ones have no condition MeSH term, so no topic covers them and they are not
+  ingested. Rheumatology loses about 6-7% against a free-text query (7,675 vs
+  8,268 studies).
+- **Search quality.** Typos rank the intended term behind related ones
+  ("diabetis" lists Diabetic Foot first): ranking is similarity, then study
+  count. Abbreviations (SLE, RA) are not found; that needs MeSH entry terms.
+- **NLM-derived references.** NLM adds PubMed references (type `DERIVED`) to
+  records; 25% of stored trials carry them. If they change a record's hash,
+  they create versions nobody edited. `make version-noise` counts new versions
+  that differ only in these; it needs daily runs first. If the share is
+  significant, normalization drops them (a removed field: stored documents are
+  re-normalized, no new baseline).
+- **Outages.** A page survives about 110 s of source errors per delivery and 5
+  deliveries (about 90 min); then its run fails and the next `plan_daily`
+  starts what is still due.
 - **Freshness.** The data is only as current as sponsors keep their records.
 - **Demo data.** The demo needs a fixture with a synthetic significant change
   (for example, a trial moving to "terminated"), so it does not depend on real
@@ -676,9 +785,9 @@ All limits are settings, so they can follow the data without code changes.
 ## Phases
 
 Done: local environment, Cognito auth, migrations, API on Lambda behind API
-Gateway. Then:
+Gateway, phase 1. Then:
 
-1. Areas and ingest per area with versions (includes measuring real numbers).
+1. Topics, bundles and ingest with versions (done 2026-12-10).
 2. Diff and classification, change explanations.
 3. Embeddings and the assistant over an area.
 4. Watchlists via the assistant, matching and the feed.
@@ -689,6 +798,11 @@ Gateway. Then:
 - *Open:* where trial card embeddings are computed (in ingest or a separate
   queue consumer), decided in phase 3.
 - *Open:* AWS account for a final deployment (sandbox) and RDS sizing.
+- *Open:* how the ingest Lambda reaches both the internet (ClinicalTrials.gov)
+  and a private RDS in a VPC. Options: a NAT gateway (simplest, a fixed
+  monthly cost); a fetch Lambda outside the VPC handing pages to a writer
+  inside it (no NAT; pages above the 256 KB SQS limit need S3); a public RDS
+  endpoint with TLS and IAM auth (no VPC, a wider attack surface). Undecided.
 - *Open:* source of `TRIALRADAR_DATABASE_URL` on AWS (Secrets Manager or RDS
   IAM auth). Locally it is a plain environment variable from OpenTofu; the
   Lambda reads the same variable name in both environments.
